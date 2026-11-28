@@ -59,7 +59,7 @@
   justify-content: center;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(ellipse closest-side, var(--surface) 20%, rgba(255, 255, 255, .82) 55%, transparent);
+  background: radial-gradient(ellipse closest-side, var(--surface) 20%, var(--intro-glow) 55%, transparent);
 }
 
 .logo .lk {

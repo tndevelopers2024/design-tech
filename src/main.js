@@ -148,11 +148,14 @@ async function main() {
     intro: 0,
     exp: 0.85,
     inside: 0,
+    dark: document.documentElement.dataset.theme === 'dark' ? 1 : 0,
     mx: 0,
     my: 0,
     active: true,
     introDone: false,
   };
+  const dayFog = new THREE.Color(0xdde2dd);
+  const nightFog = new THREE.Color(0x0d0f12);
   addEventListener('pointermove', (e) => {
     state.mx = e.clientX / innerWidth - 0.5;
     state.my = e.clientY / innerHeight - 0.5;
@@ -205,11 +208,20 @@ async function main() {
 
     const inside = camP.x > -9 && camP.x < 12.2 && camP.z > -6 && camP.z < 7.1 && camP.y < 8 ? 1 : 0;
     state.inside += (inside - state.inside) * (1 - Math.exp(-dt * 1.6));
-    renderer.toneMappingExposure = state.exp * (1 + state.inside * 0.08);
+    const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
+    state.dark = reduceMotion ? darkTarget : THREE.MathUtils.damp(state.dark, darkTarget, 6, dt);
+
+    renderer.toneMappingExposure = state.exp * (1 + state.inside * 0.08) * (1 - state.dark * 0.12);
 
     skyMat.uniforms.level.value = levels.sky;
-    for (const r of reg) r.o[r.p] = r.b * levels[r.g];
-    for (const m of envMats) m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky);
+    skyMat.uniforms.dark.value = state.dark;
+    scene.fog.color.copy(dayFog).lerp(nightFog, state.dark);
+
+    for (const r of reg) {
+      const dim = r.g === 'sky' ? 1 - state.dark * 0.72 : 1 + state.dark * 0.45;
+      r.o[r.p] = r.b * levels[r.g] * dim;
+    }
+    for (const m of envMats) m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky) * (1 - state.dark * 0.62);
 
     const flame = root.userData.flame;
     flame.uniforms.time.value = time;

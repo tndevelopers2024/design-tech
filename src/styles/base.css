@@ -1,12 +1,63 @@
-:root {
+:root,
+:root[data-theme='light'] {
   color-scheme: light;
   --surface: #ffffff;
+  --surface-elevated: #f6f5f2;
+  --surface-input: #fafafa;
   --foreground: #242621;
   --body-text: #454740;
   --mute: #5b5d53;
   --line: rgba(36, 38, 33, .21);
   --brass: #79562f;
+  --brass-border: rgba(121, 86, 47, .32);
+  --danger: #b42318;
+  --hover-tint: rgba(0, 0, 0, .035);
+  --nav-bg: rgba(255, 255, 255, .94);
+  --nav-grad-mid: rgba(255, 255, 255, .78);
+  --nav-grad-low: rgba(255, 255, 255, .3);
+  --intro-glow: rgba(255, 255, 255, .82);
+  --cap-bg: rgba(255, 255, 255, .91);
+  --cap-blur: linear-gradient(140deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .62));
+  --cap-border: rgba(255, 255, 255, .78);
+  --cap-shadow: 0 12px 36px rgba(21, 25, 22, .14), inset 0 1px rgba(255, 255, 255, .55);
+  --cap-brass: #56391f;
+  --cap-body: #33352f;
+  --frame-shade-a: rgba(255, 255, 255, .97);
+  --frame-shade-b: rgba(255, 255, 255, .83);
+  --fab-bg: rgba(255, 255, 255, .92);
+  --shadow-soft: 0 12px 32px rgba(21, 25, 22, .12);
+  --scrim: rgba(24, 26, 22, .45);
   --sans: 'Open Sans', system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #0b0b0a;
+  --surface-elevated: #141412;
+  --surface-input: #161614;
+  --foreground: #ece8e1;
+  --body-text: #c2beb5;
+  --mute: #8e8a80;
+  --line: rgba(236, 232, 225, .17);
+  --brass: #c99d66;
+  --brass-border: rgba(201, 157, 102, .35);
+  --danger: #f97066;
+  --hover-tint: rgba(236, 232, 225, .045);
+  --nav-bg: rgba(11, 11, 10, .92);
+  --nav-grad-mid: rgba(11, 11, 10, .78);
+  --nav-grad-low: rgba(11, 11, 10, .3);
+  --intro-glow: rgba(11, 11, 10, .86);
+  --cap-bg: rgba(16, 17, 15, .88);
+  --cap-blur: linear-gradient(140deg, rgba(20, 20, 18, .78), rgba(14, 15, 13, .66));
+  --cap-border: rgba(236, 232, 225, .16);
+  --cap-shadow: 0 18px 42px rgba(0, 0, 0, .5), inset 0 1px rgba(236, 232, 225, .08);
+  --cap-brass: #d4aa75;
+  --cap-body: #d6d2c9;
+  --frame-shade-a: rgba(11, 11, 10, .97);
+  --frame-shade-b: rgba(11, 11, 10, .82);
+  --fab-bg: rgba(20, 20, 18, .92);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, .48);
+  --scrim: rgba(0, 0, 0, .68);
 }
 
 * {
@@ -20,10 +71,12 @@ html {
   color: var(--foreground);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
 }
 
 body {
   overflow-x: hidden;
+  background: var(--surface);
 }
 
 body.locked {

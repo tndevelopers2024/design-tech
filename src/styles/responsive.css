@@ -54,6 +54,10 @@
     display: none;
   }
 
+  .nav-actions {
+    gap: 10px;
+  }
+
   .menu-btn {
     display: inline-block;
   }
@@ -68,6 +72,11 @@
 
   .brand small {
     display: none;
+  }
+
+  .brand b {
+    white-space: nowrap;
+    letter-spacing: .22em;
   }
 
   .cap {

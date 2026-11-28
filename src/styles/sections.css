@@ -211,7 +211,7 @@
 .cs-fig {
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #f6f5f2;
+  background: var(--surface-elevated);
 }
 
 .cs-fig img {
@@ -249,7 +249,7 @@
 .frame .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--surface) 0%, rgba(255, 255, 255, .97) 15%, rgba(255, 255, 255, .83) 24%, transparent 43%);
+  background: linear-gradient(to top, var(--surface) 0%, var(--frame-shade-a) 15%, var(--frame-shade-b) 24%, transparent 43%);
 }
 
 .frame .ft {
@@ -364,7 +364,7 @@
 }
 
 .proj-badge {
-  border: 1px solid rgba(121, 86, 47, .35);
+  border: 1px solid var(--brass-border);
   padding: 4px 8px;
   font-size: 9px;
   color: var(--brass);
@@ -540,7 +540,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, .035);
+  background: var(--hover-tint);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform .6s cubic-bezier(.7, 0, .2, 1);
@@ -833,7 +833,7 @@
 .founders-photo {
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #f6f5f2;
+  background: var(--surface-elevated);
   aspect-ratio: 4 / 5;
   max-height: 460px;
 }
@@ -891,7 +891,7 @@
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(121, 86, 47, .28);
+  border: 1px solid var(--brass-border);
 }
 
 .person h4 {
@@ -1023,16 +1023,16 @@ footer {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .92);
+  background: var(--fab-bg);
   color: var(--foreground);
-  box-shadow: 0 6px 20px rgba(21, 25, 22, .12);
+  box-shadow: var(--shadow-soft);
   display: grid;
   place-items: center;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
-  transition: opacity .3s ease, transform .3s ease;
+  transition: opacity .3s ease, transform .3s ease, background-color .3s ease;
 }
 
 .fab.is-in {
@@ -1087,7 +1087,7 @@ footer {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(24, 26, 22, .45);
+  background: var(--scrim);
   opacity: 0;
   transition: opacity .35s ease;
   cursor: pointer;
@@ -1211,21 +1211,21 @@ footer {
   width: 100%;
   font: 400 15px/1.5 var(--sans);
   color: var(--foreground);
-  background: #fafafa;
+  background: var(--surface-input);
   border: 1px solid var(--line);
   padding: 12px 14px;
   resize: vertical;
 }
 
 .fld.has-err input {
-  border-color: #b42318;
+  border-color: var(--danger);
 }
 
 .fld-err {
   display: block;
   font: 400 12px/1.4 var(--sans);
   font-style: normal;
-  color: #b42318;
+  color: var(--danger);
   margin-top: 6px;
 }
 
