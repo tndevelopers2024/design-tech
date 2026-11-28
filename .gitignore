@@ -1,0 +1,10 @@
+# Logs
+logs/
+*.log
+
+# Editor & OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.local

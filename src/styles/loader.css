@@ -1,0 +1,108 @@
+/* Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 1.2s ease;
+}
+
+#loader.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loader .lmark {
+  width: 54px;
+  height: 54px;
+  opacity: .9;
+}
+
+#loader .bar {
+  width: min(240px, 50vw);
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+#loader .bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--foreground);
+  transition: width .3s ease;
+}
+
+#loader .lt {
+  font: 400 10px/1 var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* Intro logo */
+#introLogo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse closest-side, var(--surface) 20%, rgba(255, 255, 255, .82) 55%, transparent);
+}
+
+.logo .lk {
+  fill: var(--foreground);
+}
+
+.logo .lr {
+  fill: #d4252b;
+}
+
+#introLogo svg {
+  width: min(108px, 22vw);
+  height: auto;
+  overflow: visible;
+}
+
+.founders {
+  margin-top: 10px;
+  color: var(--mute);
+}
+
+.wordmark {
+  margin-top: 30px;
+  font: 700 clamp(18px, 2.6vw, 30px)/1 var(--sans);
+  letter-spacing: .42em;
+  padding-left: .42em;
+  text-transform: uppercase;
+  display: flex;
+}
+
+.wordmark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.tagline {
+  margin-top: 18px;
+  font: 400 10px/1.6 var(--sans);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--mute);
+  opacity: 0;
+  text-align: center;
+  padding: 0 20px;
+}

@@ -1,0 +1,264 @@
+import * as THREE from 'three';
+import { NK, INTRO_FROM, createCameraPath } from './config/cameraPath.js';
+import { PORTFOLIO_SHOTS, CHAPTERS } from './data/portfolio.js';
+import { createRenderer, enableNoGLFallback } from './engine/renderer.js';
+import { createTextures } from './engine/textures.js';
+import { createSky } from './engine/sky.js';
+import { createPostProcessing } from './engine/postprocessing.js';
+import { createMaterials, noAO } from './scene/materials.js';
+import { createGeometryHelpers } from './scene/geometry.js';
+import { buildTerrain } from './scene/terrain.js';
+import { createVegetationBuilders } from './scene/vegetation.js';
+import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js';
+import { buildInteriors } from './scene/interiors.js';
+import { buildLandscape } from './scene/landscape.js';
+import { buildLighting } from './scene/lighting.js';
+import { buildWordmark3D } from './scene/wordmark.js';
+import { startIntro } from './ui/intro.js';
+import { setupScrollWalkthrough } from './ui/scroll.js';
+import { buildFrames, buildTypologies, wireSections } from './ui/sections.js';
+import { $, progress, reduceMotion, tick } from './utils/dom.js';
+
+async function main() {
+  const canvas = $('#gl');
+  const glContext = createRenderer(canvas);
+  if (!glContext) {
+    enableNoGLFallback();
+    buildTypologies();
+    return;
+  }
+
+  const { renderer, maxAniso } = glContext;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xdde2dd, 0.0042);
+
+  const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.06, 1200);
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const textures = await createTextures(maxAniso);
+  const materials = createMaterials(textures);
+  const { mat, liveGlass, envMats, levels, reg, registerLight } = materials;
+
+  const { skyMat, sunDir } = createSky(scene, renderer, noAO);
+  buildTerrain(scene, root, mat);
+
+  const helpers = createGeometryHelpers(root, textures.tBlob, mat);
+  const vegetation = createVegetationBuilders(root, textures, mat, helpers, ARCH_LEVELS.FL);
+
+  const arch = await buildArchitecture({
+    scene,
+    root,
+    renderer,
+    camera,
+    textures,
+    materials,
+    helpers,
+  });
+
+  buildInteriors({ root, arch, materials, helpers, vegetation });
+  await buildLandscape({ root, materials, vegetation });
+  buildLighting(scene, root, sunDir, arch, registerLight);
+  await buildWordmark3D(root, maxAniso);
+
+  const { composer, stripStillsPasses } = createPostProcessing(renderer, scene, camera);
+  const sample = createCameraPath();
+
+  // Develop portfolio snapshots at maximum quality before switching to walkthrough settings.
+  for (const r of reg) r.o[r.p] = r.b;
+  root.userData.flame.uniforms.level.value = 1;
+  root.userData.flame.uniforms.time.value = 3;
+  skyMat.uniforms.level.value = 1;
+  renderer.toneMappingExposure = 1;
+  for (const m of envMats) m.envMapIntensity = m.userData.envI;
+
+  progress(0.92, 'Developing photographs');
+  await tick();
+
+  const imgs = [];
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  for (const s of PORTFOLIO_SHOTS) {
+    camera.position.set(...s.p);
+    camera.lookAt(...s.t);
+    camera.fov = s.f;
+    camera.updateProjectionMatrix();
+    renderer.toneMappingExposure = s.ex;
+    if (root.userData.word) root.userData.word.visible = false;
+    if (root.userData.reflRender) root.userData.reflRender();
+    composer.render(0.016);
+    imgs.push(canvas.toDataURL('image/jpeg', 0.86));
+    await tick();
+  }
+  buildFrames(PORTFOLIO_SHOTS, imgs);
+
+  stripStillsPasses(root, mat, liveGlass, envMats);
+
+  const reflector = root.userData.refl;
+  function sizeWalkthrough() {
+    const ratio = Math.min(1, devicePixelRatio, Math.sqrt(1500000 / (innerWidth * innerHeight)));
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setDrawingBufferSize(innerWidth, innerHeight, ratio);
+    composer.setPixelRatio(ratio);
+    composer.setSize(innerWidth, innerHeight);
+    reflector?.getRenderTarget().setSize(
+      Math.max(1, Math.round(innerWidth * ratio * 0.4)),
+      Math.max(1, Math.round(innerHeight * ratio * 0.4)),
+    );
+  }
+  sizeWalkthrough();
+
+  // Reset scene illumination for the opening intro sequence.
+  if (root.userData.word) root.userData.word.visible = true;
+  for (const r of reg) r.o[r.p] = 0;
+  renderer.toneMappingExposure = 0.85;
+
+  const state = {
+    target: 0,
+    p: 0,
+    intro: 0,
+    exp: 0.85,
+    inside: 0,
+    mx: 0,
+    my: 0,
+    active: true,
+    introDone: false,
+  };
+  addEventListener('pointermove', (e) => {
+    state.mx = e.clientX / innerWidth - 0.5;
+    state.my = e.clientY / innerHeight - 0.5;
+  });
+
+  const caps = [...document.querySelectorAll('.cap')].map((el) => ({
+    el,
+    k: +el.dataset.k,
+    hero: el.classList.contains('hero'),
+    fin: el.classList.contains('finale'),
+    opacity: 0,
+  }));
+  const ticks = [...document.querySelectorAll('.ticks span')];
+  let lastCh = -1;
+  const clock = new THREE.Clock();
+  const camP = new THREE.Vector3();
+  const camT = new THREE.Vector3();
+  const rail = $('#rail');
+  const chapterNumber = $('#chN');
+  const chapterTitle = $('#chT');
+  const cameraLabel = $('#cam');
+  const poolBounds = reflector && new THREE.Box3().setFromObject(reflector);
+  const frustum = new THREE.Frustum();
+  const viewProjection = new THREE.Matrix4();
+
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.1);
+    const time = clock.elapsedTime;
+    state.p = reduceMotion ? state.target : THREE.MathUtils.damp(state.p, state.target, 10, dt);
+
+    let fov = sample(state.p, camP, camT);
+    if (state.intro < 1) {
+      const e = state.intro;
+      camP.lerpVectors(INTRO_FROM.p, camP, e);
+      camT.lerpVectors(INTRO_FROM.t, camT, e);
+      fov = 30 + (fov - 30) * e;
+    }
+    if (!reduceMotion) {
+      const amp = 0.035;
+      camP.x += Math.sin(time * 0.31) * amp;
+      camP.y += Math.sin(time * 0.43 + 1) * amp * 0.7;
+      camT.x += state.mx * 0.5;
+      camT.y -= state.my * 0.3;
+    }
+
+    camera.position.copy(camP);
+    camera.lookAt(camT);
+    camera.fov = THREE.MathUtils.damp(camera.fov, fov, 14, dt);
+    camera.updateProjectionMatrix();
+
+    const inside = camP.x > -9 && camP.x < 12.2 && camP.z > -6 && camP.z < 7.1 && camP.y < 8 ? 1 : 0;
+    state.inside += (inside - state.inside) * (1 - Math.exp(-dt * 1.6));
+    renderer.toneMappingExposure = state.exp * (1 + state.inside * 0.08);
+
+    skyMat.uniforms.level.value = levels.sky;
+    for (const r of reg) r.o[r.p] = r.b * levels[r.g];
+    for (const m of envMats) m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky);
+
+    const flame = root.userData.flame;
+    flame.uniforms.time.value = time;
+    flame.uniforms.level.value = levels.interior;
+    root.userData.fireLight.intensity = 9 * levels.interior * (0.8 + 0.2 * Math.sin(time * 9) * Math.sin(time * 5.3));
+    mat.water.normalMap.offset.set(time * 0.012, time * 0.008);
+
+    if (reflector) {
+      reflector.material.uniforms.time.value = time;
+      camera.updateMatrixWorld();
+      frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      if (frustum.intersectsBox(poolBounds)) root.userData.reflRender();
+    }
+    if (root.userData.word) {
+      root.userData.word.material.opacity = 0.3 * levels.sky * (1 - Math.min(1, state.p / 0.05));
+    }
+
+    composer.render(dt);
+
+    // Update floating architectural captions and HUD telemetry
+    const f = state.p * NK;
+    for (const c of caps) {
+      let d = Math.abs(f - c.k);
+      if (c.hero && f < 0) d = 0;
+      let o = 1 - Math.max(0, d - 0.14) / 0.32;
+      o = Math.max(0, Math.min(1, o));
+      if (c.hero) o *= state.heroIn ?? 0;
+      const dir = f < c.k ? 1 : -1;
+      if (o === 0 && c.opacity === 0) continue;
+      if ((o === 0) !== (c.opacity === 0)) c.el.style.visibility = o > 0 ? 'inherit' : 'hidden';
+      c.opacity = o;
+      c.el.style.opacity = o.toFixed(3);
+      const ty = (1 - o) * 26 * dir;
+      c.el.style.transform = c.hero
+        ? `translateY(${ty}px)`
+        : c.fin
+          ? `translate(-50%, calc(-50% + ${ty}px))`
+          : `translateY(${ty}px)`;
+    }
+
+    rail.style.transform = `scaleX(${state.p})`;
+    let ch = 0;
+    for (let i = 0; i < CHAPTERS.length; i++) if (f >= CHAPTERS[i][0]) ch = i;
+    if (ch !== lastCh) {
+      lastCh = ch;
+      chapterNumber.textContent = CHAPTERS[ch][1];
+      chapterTitle.textContent = CHAPTERS[ch][2];
+      ticks.forEach((t, i) => t.classList.toggle('on', i === ch));
+    }
+
+    const label = `${Math.round(18 / Math.tan((camera.fov * Math.PI) / 360))}mm · ${camP.x.toFixed(1)} ${camP.y.toFixed(1)} ${camP.z.toFixed(1)}`;
+    if (cameraLabel.textContent !== label) cameraLabel.textContent = label;
+  }
+
+  renderer.setAnimationLoop(frame);
+  addEventListener('resize', sizeWalkthrough);
+
+  setupScrollWalkthrough({ state, clock, frame, renderer });
+  wireSections();
+
+  progress(1, 'Ready');
+  await tick();
+  $('#loader').classList.add('gone');
+
+  const tl = startIntro({ state, levels });
+
+  window.__dt = {
+    skip: () => tl.progress(1),
+    setP: (p) => {
+      state.target = state.p = p;
+    },
+    render: () => frame(),
+  };
+}
+
+main().catch((err) => {
+  console.error(err);
+  enableNoGLFallback();
+  buildTypologies();
+});

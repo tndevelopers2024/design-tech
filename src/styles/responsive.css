@@ -1,0 +1,108 @@
+@media (max-width: 820px) {
+  .links {
+    display: none;
+  }
+
+  .chapter {
+    font-size: 9px;
+  }
+
+  .chapter .dash {
+    display: none;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .cap {
+    --caption-gutter: 20px;
+    bottom: 120px;
+  }
+
+  .cap p {
+    font-size: 14px;
+  }
+
+  .cap.hero .sub {
+    gap: 8px 16px;
+  }
+
+  .cap .spec {
+    display: none;
+  }
+
+  .cap.right {
+    left: 20px;
+    right: 20px;
+    text-align: left;
+  }
+
+  .cap.right .eb {
+    justify-content: flex-start;
+  }
+
+  .cap.right p {
+    margin-left: 0;
+  }
+
+  .meta {
+    display: none;
+  }
+
+  .work-head,
+  .studio-grid,
+  .firms,
+  .pgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .firm,
+  .firm + .firm {
+    padding: 8vh 0;
+    border-right: 0;
+  }
+
+  .firm + .firm {
+    border-top: 1px solid var(--line);
+  }
+
+  .trow {
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+  }
+
+  .trow p,
+  .trow .k {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .person {
+    grid-template-columns: 1fr;
+  }
+
+  .cgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .frame {
+    height: 80vh;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
