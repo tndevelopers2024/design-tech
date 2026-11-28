@@ -16,7 +16,7 @@ import { buildLighting } from './scene/lighting.js';
 import { buildWordmark3D } from './scene/wordmark.js';
 import { startIntro } from './ui/intro.js';
 import { setupScrollWalkthrough } from './ui/scroll.js';
-import { buildFrames, buildTypologies, wireSections } from './ui/sections.js';
+import { buildFrames, renderStaticSections, wireNavigation, wireSections } from './ui/sections.js';
 import { $, progress, reduceMotion, tick } from './utils/dom.js';
 
 async function main() {
@@ -24,7 +24,8 @@ async function main() {
   const glContext = createRenderer(canvas);
   if (!glContext) {
     enableNoGLFallback();
-    buildTypologies();
+    renderStaticSections();
+    wireNavigation();
     return;
   }
 
@@ -260,5 +261,6 @@ async function main() {
 main().catch((err) => {
   console.error(err);
   enableNoGLFallback();
-  buildTypologies();
+  renderStaticSections();
+  wireNavigation();
 });

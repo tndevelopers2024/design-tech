@@ -24,6 +24,10 @@ export function enableNoGLFallback() {
       'position:relative;opacity:1;transform:none;left:auto;right:auto;top:auto;bottom:auto;margin:18vh 6vw;max-width:720px;text-align:left';
   });
 
+  document.querySelectorAll('[data-n]').forEach((el) => {
+    el.textContent = el.dataset.n;
+  });
+
   if (nav) nav.style.opacity = 1;
   if (skip) skip.style.display = 'none';
 }

@@ -1,6 +1,46 @@
+@media (max-width: 1080px) {
+  .proj-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .proj-facts {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 16px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services-grid,
+  .firms,
+  .pgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .firm,
+  .firm + .firm,
+  .firm:last-child {
+    padding: 7vh 0;
+    border-right: 0;
+  }
+
+  .firm + .firm {
+    border-top: 1px solid var(--line);
+  }
+
+  .cgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 820px) {
   .links {
     display: none;
+  }
+
+  .menu-btn {
+    display: inline-block;
   }
 
   .chapter {
@@ -51,20 +91,13 @@
   }
 
   .work-head,
-  .studio-grid,
-  .firms,
-  .pgrid {
+  .services-head,
+  .studio-grid {
     grid-template-columns: 1fr;
   }
 
-  .firm,
-  .firm + .firm {
-    padding: 8vh 0;
-    border-right: 0;
-  }
-
-  .firm + .firm {
-    border-top: 1px solid var(--line);
+  .proj-facts {
+    grid-template-columns: 1fr;
   }
 
   .trow {
@@ -87,10 +120,6 @@
 
   .stat:nth-child(-n+2) {
     border-bottom: 1px solid var(--line);
-  }
-
-  .person {
-    grid-template-columns: 1fr;
   }
 
   .cgrid {

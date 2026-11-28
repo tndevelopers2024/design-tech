@@ -15,7 +15,8 @@ design-tech/
     │   ├── cameraPath.js       # Walkthrough spline keyframes & interpolation
     │   └── quality.js          # Device tier configuration & DPR scaling
     ├── data/
-    │   └── portfolio.js        # Portfolio shots, typologies & chapter markers
+    │   ├── portfolio.js        # Concept stills, typologies & chapter markers
+    │   └── projects.js         # Built/ongoing project archive & services data
     ├── engine/
     │   ├── postprocessing.js   # EffectComposer (GTAO, Bloom, ACES, Color Grade)
     │   ├── renderer.js         # WebGL2 initialization & no-GL fallback

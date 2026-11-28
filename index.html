@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design Tech — Architecture · Interior Design · Project Management</title>
+  <title>Design Tech — Architects, Interior Designers &amp; Management Consultants</title>
+  <meta name="description" content="Design Tech (Est. 1991) — Over 35 years of turnkey consultancy across Architecture, Interior Design, Project Management, Construction, Renovation, and Consultancy.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,8 +43,8 @@
       <path class="lr" d="M385 250H517L385 517Z" />
     </svg>
     <div class="wordmark" id="wm"></div>
-    <div class="tagline" id="tg">Architecture &nbsp;|&nbsp; Interior Design &nbsp;|&nbsp; Project Management</div>
-    <div class="tagline founders" id="tf">Ar. Sarath C Kanth &amp; Ar. Yalini Kanth &nbsp;·&nbsp; 30+ years of experience</div>
+    <div class="tagline" id="tg">Architects &nbsp;|&nbsp; Interior Designers &nbsp;|&nbsp; Management Consultants</div>
+    <div class="tagline founders" id="tf">Ar. Sarath Chandrakanth &amp; Ar. Selvayalini Chandrakanth &nbsp;·&nbsp; Est. 1991 &nbsp;·&nbsp; 35 Years</div>
   </div>
 
   <header class="nav" id="nav">
@@ -52,15 +53,26 @@
         <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
         <path class="lr" d="M385 250H517L385 517Z" />
       </svg>
-      <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1993</small></div>
+      <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
     </a>
     <div class="chapter"><em id="chN">00</em><span class="dash"></span><span id="chT">Arrival</span></div>
-    <nav class="links">
+    <nav class="links" aria-label="Primary navigation">
       <a data-go="#work">Work</a>
+      <a data-go="#services">Services</a>
       <a data-go="#studio">Studio</a>
+      <a data-go="#practices">Practices</a>
       <a data-go="#contact">Contact</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">Menu</button>
   </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a data-go="#work">Work</a>
+    <a data-go="#services">Services</a>
+    <a data-go="#studio">Studio</a>
+    <a data-go="#practices">Practices</a>
+    <a data-go="#contact">Contact</a>
+  </nav>
 
   <button id="skip">Skip intro</button>
 
@@ -79,7 +91,7 @@
 
   <div class="caps" id="caps">
     <div class="cap hero" data-k="0">
-      <div class="eb">Ar. Sarath C Kanth &amp; Ar. Yalini Kanth · 30+ Years</div>
+      <div class="eb">Est. 1991 · 35 Years of Turnkey Consultancy</div>
       <h2>Building your <i>dreams</i><br>into reality.</h2>
       <div class="sub"><span>Architecture</span><span>Interior Design</span><span>Project Management</span></div>
     </div>
@@ -148,8 +160,8 @@
     </div>
     <div class="cap finale" data-k="15">
       <div class="eb">Our philosophy</div>
-      <h2>Nothing too <i>small</i>.<br>Nothing too <i>large</i>.</h2>
-      <p>From product design to campus master plans: we are designers.</p>
+      <h2>Building today,<br>for a <i>better tomorrow</i>.</h2>
+      <p>Responsibility, accountability, integrity, and commitment across every brief and scale.</p>
     </div>
   </div>
 
@@ -161,9 +173,31 @@
         <div class="label rv">Selected Work</div>
         <h2 class="h1 rv" style="margin-top:28px">Spaces that <i>outlive</i><br>their drawings.</h2>
       </div>
-      <p class="lead rv">Over three decades, Design Tech has delivered homes, auditoria, an indoor stadium, schools and colleges, churches and temples, hospitals and commercial buildings across Tamil Nadu, Kerala, Andhra Pradesh and Karnataka.</p>
+      <p class="lead rv">Since 1991, Design Tech has delivered landmark projects for individual, corporate, and community clients—from convention centres and super-speciality hospitals to sacred spaces, industrial campuses, and private residences across India.</p>
     </div>
     <div id="frames"></div>
+
+    <div class="wrap archive" id="archive">
+      <div class="archive-head">
+        <div>
+          <div class="label rv">Project Portfolio</div>
+          <h3 class="h1 rv" style="margin-top:24px">Built &amp; ongoing <i>commissions</i>.</h3>
+        </div>
+        <div class="proj-filters rv" id="projFilters" role="tablist" aria-label="Filter projects by typology"></div>
+      </div>
+      <div class="proj-list" id="projList"></div>
+    </div>
+  </section>
+
+  <section class="sec services" id="services">
+    <div class="wrap">
+      <div class="label rv">Our Services</div>
+      <div class="services-head">
+        <h2 class="h1 rv">End-to-end <i>turnkey</i><br>consultancy &amp; build.</h2>
+        <p class="lead rv">Combining innovative design with cutting-edge engineering, we guide every commission from initial concept through construction and interior execution.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
   </section>
 
   <section class="sec typ">
@@ -176,74 +210,92 @@
 
   <section class="sec studio" id="studio">
     <div class="wrap">
-      <div class="label rv">The Studio</div>
+      <div class="label rv">About Us</div>
       <div class="studio-grid">
         <div>
-          <h2 class="h1 rv">Three decades.<br><i>Two cities.</i><br>One vision.</h2>
-          <p class="lead rv" style="margin-top:40px">An architect with a background in construction management, and an interior design specialist. Together they offer clients the whole range of design services, end to end, under one roof.</p>
+          <h2 class="h1 rv">Thirty-five years.<br><i>Two cities.</i><br>One vision.</h2>
+          <p class="lead rv" style="margin-top:40px">Formed in 1991 at New Delhi and headquartered in Chennai since 1996, Design Tech unites architectural graduates specializing in Construction Management and Interior Design to deliver lasting, functional environments.</p>
         </div>
         <div class="timeline">
           <div class="tl rv">
-            <div class="y">1993</div>
+            <div class="y">1991</div>
             <div class="t">New Delhi</div>
-            <p>Design Tech is founded by Ar. Sarath C Kanth and Ar. Yalini Kanth. The studio completes 20 to 25 projects across Delhi, Uttar Pradesh and beyond.</p>
+            <p>Design Tech is formed in New Delhi, offering professional consultancy in Architecture, Interior Design, and Project Management across Delhi and North India.</p>
           </div>
           <div class="tl rv">
             <div class="y">1996</div>
             <div class="t">Chennai</div>
-            <p>The practice moves its base to Chennai and is re-established there, with a promise of seamless, end-to-end service.</p>
+            <p>In May 1996, the studio shifts its main office to Saidapet, Chennai, retaining a smaller Delhi presence to oversee ongoing projects in the capital.</p>
           </div>
           <div class="tl rv">
-            <div class="y">Two firms</div>
-            <div class="t">Design + Execution</div>
-            <p>Design Tech handles architecture, design and construction management. Design Tech Projects delivers interior execution.</p>
+            <div class="y">2000–2007</div>
+            <div class="t">Limca Book of Records</div>
+            <p>The pillar-free CODISSIA Trade Fair Complex in Coimbatore enters the Limca Book of Records (August 2007), alongside published recognition for COINDIA Complex.</p>
           </div>
           <div class="tl rv">
             <div class="y">Today</div>
-            <div class="t">South India</div>
-            <p>A team of 8 to 10 architects, with specialist engineering consultants chosen for each project's size, scale and complexity.</p>
+            <div class="t">Three Group Practices</div>
+            <p>Operating as Design Tech, Design Tech Projects, and DC Executions across residential, healthcare, convention, sacred, industrial, and commercial briefs.</p>
           </div>
         </div>
       </div>
       <div class="stats">
-        <div class="stat rv"><b data-n="30">0</b><span>+ Years of practice</span></div>
-        <div class="stat rv"><b data-n="4">0</b><span>States served</span></div>
-        <div class="stat rv"><b data-n="10">0</b><span>Architects in studio</span></div>
-        <div class="stat rv"><b data-n="8">0</b><span>+ Building typologies</span></div>
+        <div class="stat rv"><b data-n="35">0</b><span>+ Years of turnkey practice</span></div>
+        <div class="stat rv"><b data-n="3">0</b><span>Specialized group firms</span></div>
+        <div class="stat rv"><b data-n="53">0</b><span>Acre CODISSIA master plan</span></div>
+        <div class="stat rv"><b data-n="500">0</b><span>Bed super-speciality hospital</span></div>
       </div>
     </div>
   </section>
 
   <section class="sec philo">
     <div class="wrap">
-      <div class="label rv">Philosophy</div>
-      <q class="rv">We challenge ourselves with every kind of brief. <i>We are designers.</i></q>
-      <div class="by rv">Ar. Sarath C Kanth · Founder &amp; Principal Architect</div>
+      <div class="label rv">Our Philosophy</div>
+      <q class="rv">Building today, for a <i>better tomorrow</i>.</q>
+      <p class="philo-mission rv">At the heart of Design Tech’s ethos is a mission centered on client satisfaction, long-term support, and sustainable, affordable, comprehensive solutions for the built environment through technology and innovation.</p>
+      <div class="philo-values rv" aria-label="Core values">
+        <span>Responsibility</span>
+        <span>Accountability</span>
+        <span>Integrity</span>
+        <span>Commitment</span>
+      </div>
+      <div class="by rv">Design Tech · Est. 1991</div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="practices">
     <div class="wrap firms">
       <div class="firm rv">
-        <div class="label">Practice</div>
+        <div class="label">Architecture · Consultancy</div>
         <h3>Design Tech</h3>
-        <p class="lead">Architecture, design and construction management, from first sketch to handover.</p>
+        <p class="lead">Headed by Ar. Sarath Chandrakanth, providing comprehensive architectural design consultancy—combining creative vision with technical expertise for context-responsive buildings.</p>
         <ul>
           <li>Architectural Design<span>01</span></li>
           <li>Master Planning<span>02</span></li>
-          <li>Construction Management<span>03</span></li>
-          <li>Product Design<span>04</span></li>
+          <li>Structural &amp; Site Consultancy<span>03</span></li>
+          <li>Construction Management<span>04</span></li>
         </ul>
       </div>
       <div class="firm rv">
-        <div class="label">Execution</div>
+        <div class="label">Interior Design · Execution</div>
         <h3>Design Tech Projects</h3>
-        <p class="lead">Interior design and turnkey interior execution, delivered by the same team that drew it.</p>
+        <p class="lead">Headed by Ar. Selvayalini Chandrakanth, specializing exclusively in bespoke interior design and execution—from conceptual space planning to crafted on-site delivery.</p>
         <ul>
-          <li>Interior Design<span>01</span></li>
-          <li>Interior Execution<span>02</span></li>
-          <li>Furniture &amp; Joinery<span>03</span></li>
-          <li>Project Management<span>04</span></li>
+          <li>Conceptual Interior Design<span>01</span></li>
+          <li>Space Planning &amp; Detailing<span>02</span></li>
+          <li>Bespoke Joinery &amp; Materials<span>03</span></li>
+          <li>On-site Interior Execution<span>04</span></li>
+        </ul>
+      </div>
+      <div class="firm rv">
+        <div class="label">Commercial Design &amp; Build</div>
+        <h3>DC Executions</h3>
+        <p class="lead">Founded by Ar. Dipen Chandrakanth and Ar. Selvayalini Chandrakanth, delivering end-to-end commercial interior design-and-build solutions with hands-on technical execution.</p>
+        <ul>
+          <li>Commercial Design &amp; Build<span>01</span></li>
+          <li>Design Development<span>02</span></li>
+          <li>Hands-on Site Execution<span>03</span></li>
+          <li>Turnkey Project Delivery<span>04</span></li>
         </ul>
       </div>
     </div>
@@ -251,22 +303,30 @@
 
   <section class="sec people">
     <div class="wrap">
-      <div class="label rv">Principals</div>
+      <div class="label rv">Leadership</div>
       <div class="pgrid">
         <div class="person rv">
-          <div class="mono">SK</div>
+          <div class="mono">SC</div>
           <div>
-            <h4>Ar. Sarath C Kanth</h4>
-            <div class="r">Founder · Principal Architect</div>
-            <p>An architect with a background in construction management. He leads design and delivery on every Design Tech project, from independent homes to auditoria and campuses.</p>
+            <h4>Ar. Sarath Chandrakanth</h4>
+            <div class="r">Founder &amp; Principal Architect · Design Tech</div>
+            <p>Architectural graduate specialized in Construction Management. He leads Design Tech’s architectural practice across landmark convention halls, hospitals, churches, and industrial campuses.</p>
           </div>
         </div>
         <div class="person rv">
-          <div class="mono">YK</div>
+          <div class="mono">SY</div>
           <div>
-            <h4>Ar. Yalini Kanth</h4>
-            <div class="r">Co-founder · Interior Design</div>
-            <p>An interior design specialist who shapes the inside of every project, from material palettes to execution through Design Tech Projects.</p>
+            <h4>Ar. Selvayalini Chandrakanth</h4>
+            <div class="r">Co-Founder · Design Tech Projects &amp; DC Executions</div>
+            <p>Architectural graduate specialized in Interior Design. She heads Design Tech Projects and co-manages DC Executions, guiding material palettes, detailing, and end-to-end interior execution.</p>
+          </div>
+        </div>
+        <div class="person rv">
+          <div class="mono">DC</div>
+          <div>
+            <h4>Ar. Dipen Chandrakanth</h4>
+            <div class="r">Partner · DC Executions</div>
+            <p>Co-founder and managing partner of DC Executions, combining creative design thinking with technical expertise and hands-on site execution for commercial interiors.</p>
           </div>
         </div>
       </div>
@@ -277,29 +337,38 @@
     <div class="wrap">
       <div class="label rv">Begin a project</div>
       <h2 class="h1 rv" style="margin-top:30px">Let’s build<br>your <i>dream</i>.</h2>
-      <a class="cta rv" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">
-        <span>Start a conversation</span><span>→</span>
-      </a>
+      <div class="cta-row rv">
+        <a class="cta" href="mailto:designtechennai@gmail.com">
+          <span>Email our studio</span><span>→</span>
+        </a>
+        <a class="cta cta-ghost" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">
+          <span>@designtech_chennai</span><span>→</span>
+        </a>
+      </div>
       <div class="cgrid">
         <div class="rv">
-          <h5>Studio</h5>
-          <p>18, Abdul Razzak St, Saidapet<br>Chennai 600 015, India<br><a href="https://www.google.com/maps/search/?api=1&query=18+Abdul+Razzak+St+Saidapet+Chennai+600015" target="_blank" rel="noopener" style="color:var(--brass)">Open in Maps →</a></p>
+          <h5>Studio Address</h5>
+          <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu<br><a href="https://www.google.com/maps/search/?api=1&query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener" style="color:var(--brass)">Open in Maps →</a></p>
         </div>
         <div class="rv">
-          <h5>Follow</h5>
-          <p><a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">@designtech_chennai</a></p>
+          <h5>Direct Contact</h5>
+          <p><a href="tel:+914442010687">+044 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a href="mailto:designtechennai@gmail.com" style="color:var(--brass)">designtechennai@gmail.com</a></p>
         </div>
         <div class="rv">
-          <h5>Regions</h5>
-          <p>Tamil Nadu · Kerala<br>Andhra Pradesh · Karnataka</p>
+          <h5>Social</h5>
+          <p><a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">@designtech_chennai</a><br>Design Tech Architects</p>
+        </div>
+        <div class="rv">
+          <h5>Regions Served</h5>
+          <p>Tamil Nadu · Kerala<br>Andhra Pradesh · Karnataka · New Delhi</p>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <span>© Design Tech · 18, Abdul Razzak St, Saidapet, Chennai 600015</span>
-    <span>Prototype · Aranya House is a concept design</span>
+    <span>© Design Tech · GC, Srivari Apartments, Saidapet, Chennai 600 015</span>
+    <span>Architects · Interior Designers · Management Consultants · Est. 1991</span>
   </footer>
 
   <script type="module" src="src/main.js"></script>
