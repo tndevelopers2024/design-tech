@@ -174,8 +174,6 @@ async function main() {
   const camP = new THREE.Vector3();
   const camT = new THREE.Vector3();
   const rail = $('#rail');
-  const chapterNumber = $('#chN');
-  const chapterTitle = $('#chT');
   const cameraLabel = $('#cam');
   const poolBounds = reflector && new THREE.Box3().setFromObject(reflector);
   const frustum = new THREE.Frustum();
@@ -267,8 +265,6 @@ async function main() {
     for (let i = 0; i < CHAPTERS.length; i++) if (f >= CHAPTERS[i][0]) ch = i;
     if (ch !== lastCh) {
       lastCh = ch;
-      chapterNumber.textContent = CHAPTERS[ch][1];
-      chapterTitle.textContent = CHAPTERS[ch][2];
       ticks.forEach((t, i) => t.classList.toggle('on', i === ch));
     }
 

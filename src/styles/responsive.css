@@ -79,14 +79,6 @@
     display: inline-block;
   }
 
-  .chapter {
-    font-size: 9px;
-  }
-
-  .chapter .dash {
-    display: none;
-  }
-
   .brand {
     gap: 10px;
   }
@@ -234,11 +226,5 @@
   footer {
     flex-direction: column;
     gap: 10px;
-  }
-}
-
-@media (max-width: 560px) {
-  .chapter {
-    display: none;
   }
 }

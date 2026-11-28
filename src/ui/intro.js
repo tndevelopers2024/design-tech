@@ -25,7 +25,6 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     const hud = $('#hud');
     const caps = $('#caps');
     const skip = $('#skip');
-    const chapter = document.querySelector('.chapter');
     const work = $('#work');
 
     if (introLogo) {
@@ -39,7 +38,6 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     const pastWalkthrough = work ? window.scrollY >= work.offsetTop - window.innerHeight * 0.4 : false;
     if (hud) hud.style.opacity = pastWalkthrough ? 0 : 1;
     if (caps) caps.style.opacity = pastWalkthrough ? 0 : 1;
-    if (chapter) chapter.style.opacity = pastWalkthrough ? 0 : 1;
 
     ScrollTrigger.refresh();
   }
