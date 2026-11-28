@@ -44,15 +44,8 @@
     grid-template-columns: 1fr;
   }
 
-  .firm,
-  .firm + .firm,
-  .firm:last-child {
-    padding: 7vh 0;
-    border-right: 0;
-  }
-
-  .firm + .firm {
-    border-top: 1px solid var(--line);
+  .firm-body {
+    padding: 24px 20px 28px;
   }
 
   .cgrid {
