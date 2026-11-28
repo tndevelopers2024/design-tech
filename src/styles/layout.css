@@ -412,6 +412,7 @@
 /* Story spacer */
 #story {
   position: relative;
+  height: 1420vh;
   z-index: 2;
   pointer-events: none;
 }

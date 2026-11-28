@@ -13,11 +13,6 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     });
   }
 
-  gsap.set('#introLogo .lk', { opacity: 0, y: 60, svgOrigin: '258 258' });
-  gsap.set('#introLogo .lr', { opacity: 0, x: 60 });
-  gsap.set('#tf', { opacity: 0 });
-  state.heroIn = 0;
-
   function finishIntro() {
     state.introDone = true;
     state.intro = 1;
@@ -28,6 +23,7 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     const introLogo = $('#introLogo');
     const nav = $('#nav');
     const hud = $('#hud');
+    const caps = $('#caps');
     const skip = $('#skip');
     const chapter = document.querySelector('.chapter');
     const work = $('#work');
@@ -42,10 +38,21 @@ export function startIntro({ state, levels, skipImmediately = false }) {
 
     const pastWalkthrough = work ? window.scrollY >= work.offsetTop - window.innerHeight * 0.4 : false;
     if (hud) hud.style.opacity = pastWalkthrough ? 0 : 1;
+    if (caps) caps.style.opacity = pastWalkthrough ? 0 : 1;
     if (chapter) chapter.style.opacity = pastWalkthrough ? 0 : 1;
 
     ScrollTrigger.refresh();
   }
+
+  if (skipImmediately) {
+    finishIntro();
+    return { progress: () => {} };
+  }
+
+  gsap.set('#introLogo .lk', { opacity: 0, y: 60, svgOrigin: '258 258' });
+  gsap.set('#introLogo .lr', { opacity: 0, x: 60 });
+  gsap.set('#tf', { opacity: 0 });
+  state.heroIn = 0;
 
   const tl = gsap.timeline({ delay: 0.4, onComplete: finishIntro });
   tl.to(state, { exp: 1, duration: 5, ease: 'power2.inOut' }, 0)
@@ -69,9 +76,6 @@ export function startIntro({ state, levels, skipImmediately = false }) {
   const skipBtn = $('#skip');
   if (skipBtn) {
     skipBtn.onclick = () => tl.progress(1);
-  }
-  if (skipImmediately) {
-    tl.progress(1);
   }
 
   return tl;

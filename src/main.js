@@ -29,9 +29,14 @@ async function main() {
   renderStaticSections();
   wireNavigation();
 
-  let skipRequested = false;
+  const restoredScroll = window.scrollY > 40 || Boolean(location.hash);
+  let skipRequested = restoredScroll;
+  if (restoredScroll) {
+    document.body.classList.remove('locked');
+  }
   const skipBtn = $('#skip');
   if (skipBtn) {
+    if (restoredScroll) skipBtn.style.display = 'none';
     skipBtn.onclick = () => {
       skipRequested = true;
     };
@@ -262,7 +267,8 @@ async function main() {
   await tick();
   $('#loader').classList.add('gone');
 
-  const tl = startIntro({ state, levels, skipImmediately: skipRequested });
+  const skipOnStart = skipRequested || window.scrollY > 40 || Boolean(location.hash);
+  const tl = startIntro({ state, levels, skipImmediately: skipOnStart });
   setBeforeNavigate(() => {
     if (!state.introDone) tl.progress(1);
   });
