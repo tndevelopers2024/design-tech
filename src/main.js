@@ -29,14 +29,21 @@ async function main() {
   renderStaticSections();
   wireNavigation();
 
+  let introSeen = false;
+  try {
+    introSeen = sessionStorage.getItem('dt_intro_seen') === '1';
+  } catch {
+    introSeen = false;
+  }
+
   const restoredScroll = window.scrollY > 40 || Boolean(location.hash);
-  let skipRequested = restoredScroll;
-  if (restoredScroll) {
+  let skipRequested = restoredScroll || introSeen;
+  if (skipRequested) {
     document.body.classList.remove('locked');
   }
   const skipBtn = $('#skip');
   if (skipBtn) {
-    if (restoredScroll) skipBtn.style.display = 'none';
+    if (skipRequested) skipBtn.style.display = 'none';
     skipBtn.onclick = () => {
       skipRequested = true;
     };

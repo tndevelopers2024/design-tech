@@ -49,6 +49,12 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     return { progress: () => {} };
   }
 
+  try {
+    sessionStorage.setItem('dt_intro_seen', '1');
+  } catch {
+    // Ignore storage errors in restricted contexts.
+  }
+
   gsap.set('#introLogo .lk', { opacity: 0, y: 60, svgOrigin: '258 258' });
   gsap.set('#introLogo .lr', { opacity: 0, x: 60 });
   gsap.set('#tf', { opacity: 0 });
