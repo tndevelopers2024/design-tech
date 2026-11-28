@@ -1,9 +1,89 @@
-import { TYPOLOGIES } from '../data/portfolio.js';
-import { FEATURED_PROJECTS, PROJECT_CATEGORIES, SERVICES } from '../data/projects.js';
+import { ARCHITECTURAL_PLATES, SCALES, TYPOLOGIES } from '../data/portfolio.js';
+import {
+  CASE_STUDIES,
+  ENQUIRY_TYPES,
+  FEATURED_PROJECTS,
+  PROCESS_STEPS,
+  PROJECT_CATEGORIES,
+  SERVICES,
+} from '../data/projects.js';
 import { $, reduceMotion } from '../utils/dom.js';
 
 let navWired = false;
+let interactiveWired = false;
 let beforeNavigate = null;
+
+function renderScales() {
+  const host = $('#scaleList');
+  if (!host) return;
+  host.innerHTML = SCALES.map(
+    (s) => `
+      <li class="scale-item rv">
+        <span class="scale-ratio">${s.ratio}</span>
+        <span class="scale-name">${s.name}</span>
+      </li>`,
+  ).join('');
+}
+
+function renderPlate(selector, plate) {
+  const host = $(selector);
+  if (!host || !plate) return;
+  host.innerHTML = `
+    <div class="plate-img" style="background-image:url('${plate.src}')"></div>
+    <div class="plate-shade"></div>
+    <div class="plate-cap">
+      <span>${plate.caption}</span>
+      <span>${plate.line}</span>
+    </div>`;
+}
+
+function renderCaseStudies() {
+  const host = $('#caseStudies');
+  if (!host) return;
+  host.innerHTML = CASE_STUDIES.map((cs) => {
+    const [lead, ...rest] = cs.images;
+    return `
+      <article class="cs-item">
+        <div class="cs-grid">
+          <div class="rv">
+            <span class="cs-n">${cs.num}</span>
+            <h3 class="cs-title">${cs.title}</h3>
+            <dl class="cs-meta">
+              ${cs.meta
+                .map(
+                  ([label, val]) => `
+                <div>
+                  <dt>${label}</dt>
+                  <dd>${val}</dd>
+                </div>`,
+                )
+                .join('')}
+            </dl>
+            <p class="cs-body">${cs.body}</p>
+          </div>
+          <div class="cs-media">
+            <figure class="cs-fig rv">
+              <img src="${lead.src}" alt="${lead.alt}" loading="lazy" decoding="async">
+            </figure>
+            ${
+              rest.length > 0
+                ? `<div class="cs-rest${rest.length === 1 ? ' cs-rest-1' : ''}">
+                    ${rest
+                      .map(
+                        (img) => `
+                      <figure class="cs-fig rv">
+                        <img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async">
+                      </figure>`,
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
 
 function renderProjectList(categoryId = 'all') {
   const list = $('#projList');
@@ -48,15 +128,28 @@ function renderProjectList(categoryId = 'all') {
 
 function renderServices() {
   const host = $('#servicesGrid');
-  if (!host) return;
-  host.innerHTML = SERVICES.map(
-    (s) => `
+  if (host) {
+    host.innerHTML = SERVICES.map(
+      (s) => `
       <div class="sitem rv">
         <span class="si">${s.index}</span>
         <h3>${s.title}</h3>
         <p>${s.description}</p>
       </div>`,
-  ).join('');
+    ).join('');
+  }
+
+  const processHost = $('#processGrid');
+  if (processHost) {
+    processHost.innerHTML = PROCESS_STEPS.map(
+      (step) => `
+      <li class="process-step rv">
+        <span>${step.num}</span>
+        <h4>${step.title}</h4>
+        <p>${step.description}</p>
+      </li>`,
+    ).join('');
+  }
 }
 
 function renderProjectFilters() {
@@ -82,7 +175,7 @@ function renderProjectFilters() {
   });
 }
 
-/** Render typology rows into the typologies grid. */
+/** Render typology rows into the typologies grid with interactive hover focus. */
 export function buildTypologies() {
   const host = $('#typ');
   if (!host) return;
@@ -90,14 +183,31 @@ export function buildTypologies() {
     (t, i) =>
       `<div class="trow rv"><span class="i">${String(i + 1).padStart(2, '0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><span class="k">${t[2]}</span></div>`,
   ).join('');
+
+  const rows = host.querySelectorAll('.trow');
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => {
+      host.classList.add('has-hover');
+      rows.forEach((r) => r.classList.toggle('is-on', r === row));
+    });
+  });
+  host.addEventListener('mouseleave', () => {
+    host.classList.remove('has-hover');
+    rows.forEach((r) => r.classList.remove('is-on'));
+  });
 }
 
-/** Render all data-driven HTML sections (archive, services, typologies). */
+/** Render all data-driven HTML sections. */
 export function renderStaticSections() {
+  renderScales();
+  renderPlate('#plateTop', ARCHITECTURAL_PLATES[0]);
+  renderCaseStudies();
+  renderPlate('#plateMid', ARCHITECTURAL_PLATES[1]);
   renderProjectFilters();
   renderProjectList('all');
   renderServices();
   buildTypologies();
+  wireInteractiveControls();
 }
 
 /** Populate portfolio frame cards with captured 3D concept stills. */
@@ -117,6 +227,160 @@ export function buildFrames(shots, imgs) {
 /** Set callback invoked before smooth scrolling (used to finish intro if still running). */
 export function setBeforeNavigate(fn) {
   beforeNavigate = fn;
+}
+
+/** Wire the enquiry slide-over drawer and floating back-to-top button. */
+function wireInteractiveControls() {
+  if (interactiveWired) return;
+  interactiveWired = true;
+
+  const panel = $('#cpanel');
+  const openBtn = $('#openEnquiry');
+  const closeBtn = $('#cpanelClose');
+  const scrim = $('#cpanelScrim');
+  const typesHost = $('#enquiryTypes');
+  const form = $('#enquiryForm');
+  const doneBox = $('#enquiryDone');
+  const doneClose = $('#enquiryDoneClose');
+  const nameInput = $('#fldName');
+  const phoneInput = $('#fldPhone');
+  const emailInput = $('#fldEmail');
+  const locationInput = $('#fldLocation');
+  const msgInput = $('#fldMessage');
+  const nameWrap = $('#fldNameWrap');
+  const phoneWrap = $('#fldPhoneWrap');
+  const emailWrap = $('#fldEmailWrap');
+  const errName = $('#errName');
+  const errEmail = $('#errEmail');
+  const errContact = $('#errContact');
+
+  let selectedType = ENQUIRY_TYPES[0];
+
+  if (typesHost) {
+    typesHost.innerHTML = ENQUIRY_TYPES.map(
+      (type, idx) =>
+        `<button type="button" class="${idx === 0 ? 'is-on' : ''}" aria-pressed="${idx === 0}" data-type="${type}">${type}</button>`,
+    ).join('');
+
+    typesHost.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedType = btn.dataset.type;
+        typesHost.querySelectorAll('button').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-on', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+  }
+
+  const resetErrors = () => {
+    [nameWrap, phoneWrap, emailWrap].forEach((w) => w?.classList.remove('has-err'));
+    if (errName) errName.textContent = '';
+    if (errEmail) errEmail.textContent = '';
+    if (errContact) errContact.textContent = '';
+  };
+
+  const openPanel = () => {
+    if (!panel) return;
+    panel.classList.add('is-open');
+    panel.setAttribute('aria-hidden', 'false');
+    updateFab();
+    setTimeout(() => nameInput?.focus(), 250);
+  };
+
+  const closePanel = () => {
+    if (!panel) return;
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    updateFab();
+    setTimeout(() => {
+      if (form) form.hidden = false;
+      if (doneBox) doneBox.hidden = true;
+      resetErrors();
+    }, 350);
+  };
+
+  openBtn?.addEventListener('click', openPanel);
+  closeBtn?.addEventListener('click', closePanel);
+  scrim?.addEventListener('click', closePanel);
+  doneClose?.addEventListener('click', closePanel);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel?.classList.contains('is-open')) {
+      closePanel();
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    resetErrors();
+
+    const name = nameInput?.value.trim() || '';
+    const phone = phoneInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const siteLocation = locationInput?.value.trim() || '';
+    const message = msgInput?.value.trim() || '';
+
+    let valid = true;
+    if (!name) {
+      valid = false;
+      nameWrap?.classList.add('has-err');
+      if (errName) errName.textContent = 'Please tell us your name';
+    }
+    if (!phone && !email) {
+      valid = false;
+      phoneWrap?.classList.add('has-err');
+      emailWrap?.classList.add('has-err');
+      if (errContact) errContact.textContent = 'A phone number or email, so we can reply';
+    }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+      valid = false;
+      emailWrap?.classList.add('has-err');
+      if (errEmail) errEmail.textContent = 'That email doesn’t look right';
+    }
+    if (!valid) return;
+
+    const body = [
+      `Name: ${name}`,
+      `Phone: ${phone || '—'}`,
+      `Email: ${email || '—'}`,
+      `Project: ${selectedType}`,
+      `Location: ${siteLocation || '—'}`,
+      '',
+      message,
+    ].join('\n');
+
+    const subject = `Project enquiry — ${selectedType} — ${name}`;
+    const mailUrl = `mailto:designtechennai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    form.hidden = true;
+    if (doneBox) doneBox.hidden = false;
+    window.location.href = mailUrl;
+  });
+
+  const fab = $('#backToTop');
+  const fabRing = $('#fabRing');
+  function updateFab() {
+    if (!fab) return;
+    const work = $('#work');
+    const threshold = work ? work.offsetTop - window.innerHeight * 0.25 : window.innerHeight;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const drawerOpen = panel?.classList.contains('is-open');
+    fab.classList.toggle('is-in', window.scrollY > threshold && !drawerOpen);
+    if (fabRing) {
+      fabRing.style.strokeDashoffset = String(100 - ratio * 100);
+    }
+  }
+
+  window.addEventListener('scroll', updateFab, { passive: true });
+  window.addEventListener('resize', updateFab, { passive: true });
+  fab?.addEventListener('click', () => {
+    beforeNavigate?.();
+    scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  updateFab();
 }
 
 /** Wire smooth anchor scrolling and mobile navigation drawer (idempotent). */

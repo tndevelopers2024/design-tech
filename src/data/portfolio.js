@@ -7,15 +7,38 @@ export const PORTFOLIO_SHOTS = [
   { p: [32, 19, 44], t: [-1.5, 3.0, 6], f: 34, ex: 1.0, title: 'Site <i>&amp; Water</i>', meta: 'Aerial<br>Reflecting pool · Stone' },
 ];
 
+export const SCALES = [
+  { ratio: '1 : 1', name: 'Product' },
+  { ratio: '1 : 20', name: 'Interior' },
+  { ratio: '1 : 100', name: 'Residence' },
+  { ratio: '1 : 500', name: 'Institution' },
+  { ratio: '1 : 2000', name: 'Campus' },
+];
+
+export const ARCHITECTURAL_PLATES = [
+  {
+    src: 'assets/images/render-1.jpg',
+    caption: 'Studio vision piece',
+    line: 'A pavilion of stone, concrete and light',
+  },
+  {
+    src: 'assets/images/render-3.jpg',
+    caption: 'Material study',
+    line: 'Board-formed concrete · split-face stone · timber',
+  },
+];
+
 export const TYPOLOGIES = [
-  ['Convention & Exhibition', 'Large-span trade fair complexes, auditoria, marriage halls, and exhibition centres engineered for column-free assembly.', 'Civic · Commercial'],
-  ['Healthcare & Hospitals', 'Super-speciality hospitals planned around natural ventilation, north lighting, internal courtyards, and trauma care workflows.', 'Healthcare'],
-  ['Sacred Architecture', 'Churches, shrines, chapels, and temples shaped around daylight, symbolism, water thresholds, and serene acoustics.', 'Religious'],
-  ['Industrial & Logistics', 'Manufacturing campuses and industrial sheds designed for worker thermal comfort, daylighting, and operational flow.', 'Industrial'],
-  ['Individual Residences', 'Custom villas, courtyard homes, and residential renovations crafted for multi-generational living and climate response.', 'Private'],
-  ['Education & Institutions', 'Schools, universities, and multi-block institutional master plans built to support learning and campus life.', 'Education'],
-  ['Sports & Cultural', 'Outdoor and indoor sports arenas, acoustic auditoria, and community halls engineered for sightlines and span.', 'Sports · Culture'],
-  ['Commercial & Corporate', 'Turnkey office, food-tech, and commercial interiors delivered from conceptual space planning through execution.', 'Interior · Turnkey'],
+  ['Independent Houses', 'Custom villas, courtyard homes, and residential renovations crafted for terrain, daylight, and multi-generational living.', 'Residential'],
+  ['Convention & Exhibition', 'Large-span trade fair complexes, exhibition halls, and convention centres engineered for column-free assembly.', 'Civic · Commercial'],
+  ['Auditoria', 'Campus and public performance halls shaped for tensile roofs, acoustics, sightlines, and civic gathering.', 'Cultural'],
+  ['Indoor Stadium', 'Long-span indoor and outdoor sports arenas engineered for athletic clearances and spectator flow.', 'Sport'],
+  ['Schools & Colleges', 'Educational buildings and multi-block institutional master plans that put learning and campus life first.', 'Institutional'],
+  ['Churches & Temples', 'Sacred architecture shaped around daylight, symbolism, water thresholds, and serene acoustics.', 'Religious'],
+  ['Hospitals', 'Super-speciality healthcare buildings planned around natural ventilation, north lighting, internal courtyards, and clinical flow.', 'Healthcare'],
+  ['Commercial & Industrial', 'Factories, corporate offices, food-tech facilities, and retail spaces balancing worker comfort and operational efficiency.', 'Workplace · Industrial'],
+  ['Crematorium', 'Civic architecture composed with dignity, landscape restraint, and natural ventilation.', 'Civic'],
+  ['Product & Campus Planning', 'From bespoke 1:1 furniture and product detailing to 53-acre master plans across South India.', 'Object · Masterplan'],
 ];
 
 export const CHAPTERS = [

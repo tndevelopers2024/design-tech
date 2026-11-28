@@ -1,3 +1,93 @@
+export const CASE_STUDIES = [
+  {
+    num: '01',
+    title: 'Krishnagiri Residence',
+    meta: [
+      ['Typology', 'Farmhouse retreat'],
+      ['Location', 'Krishnagiri, Tamil Nadu'],
+      ['Scope', 'Architecture'],
+    ],
+    body: 'A farmhouse on naturally contoured, hilly ground that falls gently to a river. The plan steps with the terrain to frame uninterrupted views of hills, farmland and water, while the design works with the slope — tiered forms, natural drainage, retained edges and cooler air moving through the site — to build strong indoor–outdoor relationships.',
+    images: [
+      {
+        src: 'assets/images/krishnagiri-aerial.jpg',
+        alt: 'Aerial render of the Krishnagiri Residence among trees, with tiled courtyard and terracotta roofs',
+        main: true,
+      },
+      {
+        src: 'assets/images/krishnagiri-site.jpg',
+        alt: 'Site plan of the Krishnagiri Residence beside the river with a 6 m approach road',
+      },
+    ],
+  },
+  {
+    num: '02',
+    title: 'Veltech University Auditorium',
+    meta: [
+      ['Typology', 'Institutional · Auditorium'],
+      ['Location', 'Avadi, Chennai'],
+      ['Stage', 'Concept, massing & master plan (7.2 Acres · 21,558 Sq.ft)'],
+    ],
+    body: 'A campus auditorium off the Chennai Outer Ring Road. Hand sketches of a tensile, sweeping roof grew into a sculpted massing over a fan-shaped hall, with a plaza, drop-off, food court and an open-air theatre around a water body arranged in the master plan.',
+    images: [
+      {
+        src: 'assets/images/veltech-concept.jpg',
+        alt: 'Concept sketches and massing models for the Veltech University Auditorium',
+        main: true,
+      },
+      {
+        src: 'assets/images/veltech-siteplan.jpg',
+        alt: 'Site plan and ground floor plan of the Veltech University Auditorium',
+      },
+      {
+        src: 'assets/images/veltech-masterplan.jpg',
+        alt: 'Master plan and zoning on an aerial view of the Veltech campus, Avadi',
+      },
+    ],
+  },
+  {
+    num: '03',
+    title: 'Healthcare Interiors',
+    meta: [
+      ['Typology', 'Hospital'],
+      ['Scope', 'Healthcare interiors'],
+      ['Sector', 'Healthcare'],
+    ],
+    body: 'Calm, practical clinical spaces: clear bed layouts, medical services built into the walls, and hard-wearing, easy-to-clean finishes, all in a quiet palette that puts patient comfort first.',
+    wide: true,
+    images: [
+      {
+        src: 'assets/images/healthcare-interior.jpg',
+        alt: 'A hospital ward interior by Design Tech Projects',
+        main: true,
+      },
+    ],
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Listen',
+    description: 'Your brief, site and ambitions — the vision every space starts with.',
+  },
+  {
+    num: '02',
+    title: 'Design',
+    description: 'Concepts, massing and detailed design, tested against budget and climate.',
+  },
+  {
+    num: '03',
+    title: 'Coordinate',
+    description: 'The right consultants, drawings and approvals, brought together.',
+  },
+  {
+    num: '04',
+    title: 'Build',
+    description: 'Construction and interiors managed through to handover.',
+  },
+];
+
 export const SERVICES = [
   {
     index: '01',
@@ -200,11 +290,26 @@ export const FEATURED_PROJECTS = [
     location: 'Erode & Chennai, Tamil Nadu',
     status: 'Ongoing & Conceptual',
     summary:
-      'Portfolio of large-format auditoria and exhibition centres including Nandha Auditorium (37,920 sq.ft, Erode), Tex-Valley (2 Lakhs sq.ft on 5.5 acres), SIDCO Guindy (52,420 sq.ft), Veltech Auditorium (21,558 sq.ft), and India Habitat Centre (New Delhi).',
+      'Portfolio of large-format auditoria and exhibition centres including Nandha Auditorium (37,920 sq.ft, Erode), Tex-Valley (2 Lakhs sq.ft on 5.5 acres), SIDCO Guindy (52,420 sq.ft), Veltech Auditorium (21,558 sq.ft on 7.2 acres), and India Habitat Centre (New Delhi).',
     facts: [
       { label: 'Nandha Auditorium', value: '37,920 Sq.ft (Ongoing)' },
       { label: 'Tex-Valley Erode', value: '2 Lakhs Sq.ft · 5.5 Acres' },
       { label: 'SIDCO Guindy', value: '52,420 Sq.ft · 3 Acres' },
+    ],
+  },
+  {
+    id: 'krishnagiri-res',
+    category: 'residential',
+    categoryLabel: 'Individual Residence',
+    title: 'Krishnagiri Residence',
+    location: 'Krishnagiri, Tamil Nadu',
+    status: 'Completed / Concept Study',
+    summary:
+      'Stepped farmhouse retreat on contoured riverside terrain, pairing tiled courtyards, terracotta roofs, natural drainage, and cross-ventilated hillside views.',
+    facts: [
+      { label: 'Typology', value: 'Farmhouse Retreat' },
+      { label: 'Site Context', value: 'Contoured Riverside Terrain' },
+      { label: 'Approach', value: '6m Access Road' },
     ],
   },
   {
@@ -237,4 +342,14 @@ export const FEATURED_PROJECTS = [
       { label: 'Completion', value: '2024' },
     ],
   },
+];
+
+export const ENQUIRY_TYPES = [
+  'Residence',
+  'Interiors',
+  'Institutional',
+  'Commercial',
+  'Religious',
+  'Healthcare',
+  'Other',
 ];

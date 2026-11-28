@@ -1,7 +1,21 @@
 @media (max-width: 1080px) {
+  .scale-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .scale-item:nth-child(3) {
+    border-right: 0;
+  }
+
+  .scale-item:nth-child(-n+3) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cs-grid,
+  .founders-banner,
   .proj-item {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
   }
 
   .proj-facts {
@@ -13,6 +27,7 @@
   }
 
   .services-grid,
+  .process-grid,
   .firms,
   .pgrid {
     grid-template-columns: 1fr;
@@ -90,9 +105,47 @@
     display: none;
   }
 
+  .scale-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scale-item:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .scale-item:nth-child(even) {
+    border-right: 0;
+  }
+
+  .scale-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scale-item:last-child {
+    border-bottom: 0;
+  }
+
+  .plate {
+    height: 54vh;
+    min-height: 320px;
+  }
+
+  .plate-cap {
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: 24px;
+  }
+
+  .plate-cap span:last-child {
+    text-align: left;
+  }
+
   .work-head,
   .services-head,
-  .studio-grid {
+  .typ-head,
+  .studio-grid,
+  .cs-rest,
+  .cpanel-row {
     grid-template-columns: 1fr;
   }
 
