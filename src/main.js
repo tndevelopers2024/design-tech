@@ -16,16 +16,31 @@ import { buildLighting } from './scene/lighting.js';
 import { buildWordmark3D } from './scene/wordmark.js';
 import { startIntro } from './ui/intro.js';
 import { setupScrollWalkthrough } from './ui/scroll.js';
-import { buildFrames, renderStaticSections, wireNavigation, wireSections } from './ui/sections.js';
+import {
+  buildFrames,
+  renderStaticSections,
+  setBeforeNavigate,
+  wireNavigation,
+  wireSections,
+} from './ui/sections.js';
 import { $, progress, reduceMotion, tick } from './utils/dom.js';
 
 async function main() {
+  renderStaticSections();
+  wireNavigation();
+
+  let skipRequested = false;
+  const skipBtn = $('#skip');
+  if (skipBtn) {
+    skipBtn.onclick = () => {
+      skipRequested = true;
+    };
+  }
+
   const canvas = $('#gl');
   const glContext = createRenderer(canvas);
   if (!glContext) {
     enableNoGLFallback();
-    renderStaticSections();
-    wireNavigation();
     return;
   }
 
@@ -247,7 +262,10 @@ async function main() {
   await tick();
   $('#loader').classList.add('gone');
 
-  const tl = startIntro({ state, levels });
+  const tl = startIntro({ state, levels, skipImmediately: skipRequested });
+  setBeforeNavigate(() => {
+    if (!state.introDone) tl.progress(1);
+  });
 
   window.__dt = {
     skip: () => tl.progress(1),

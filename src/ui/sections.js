@@ -2,6 +2,9 @@ import { TYPOLOGIES } from '../data/portfolio.js';
 import { FEATURED_PROJECTS, PROJECT_CATEGORIES, SERVICES } from '../data/projects.js';
 import { $, reduceMotion } from '../utils/dom.js';
 
+let navWired = false;
+let beforeNavigate = null;
+
 function renderProjectList(categoryId = 'all') {
   const list = $('#projList');
   if (!list) return;
@@ -97,24 +100,30 @@ export function renderStaticSections() {
   buildTypologies();
 }
 
-/** Populate portfolio frame cards with captured stills and build data-driven sections. */
+/** Populate portfolio frame cards with captured 3D concept stills. */
 export function buildFrames(shots, imgs) {
   const host = $('#frames');
-  if (host) {
-    shots.forEach((s, i) => {
-      const f = document.createElement('div');
-      f.className = 'frame';
-      f.innerHTML = `<div class="img" style="background-image:url(${imgs[i]})"></div><div class="shade"></div>
-        <div class="tag">Real-time render · Aranya House Concept</div>
-        <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
-      host.appendChild(f);
-    });
-  }
-  renderStaticSections();
+  if (!host) return;
+  shots.forEach((s, i) => {
+    const f = document.createElement('div');
+    f.className = 'frame';
+    f.innerHTML = `<div class="img" style="background-image:url(${imgs[i]})"></div><div class="shade"></div>
+      <div class="tag">Real-time render · Aranya House Concept</div>
+      <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
+    host.appendChild(f);
+  });
 }
 
-/** Wire smooth anchor scrolling and mobile navigation drawer. */
+/** Set callback invoked before smooth scrolling (used to finish intro if still running). */
+export function setBeforeNavigate(fn) {
+  beforeNavigate = fn;
+}
+
+/** Wire smooth anchor scrolling and mobile navigation drawer (idempotent). */
 export function wireNavigation() {
+  if (navWired) return;
+  navWired = true;
+
   const menuBtn = $('#menuBtn');
   const mobileNav = $('#mobileNav');
 
@@ -136,6 +145,7 @@ export function wireNavigation() {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       closeMenu();
+      beforeNavigate?.();
       const behavior = reduceMotion ? 'auto' : 'smooth';
       const target = a.dataset.go;
       if (target === 'top') scrollTo({ top: 0, behavior });
@@ -150,31 +160,32 @@ export function wireSections() {
 
   document.querySelectorAll('.frame').forEach((f) => {
     gsap.from(f.querySelector('h3'), {
-      y: 80,
+      y: 60,
       opacity: 0,
-      duration: 1.4,
+      duration: 1.0,
       ease: 'power3.out',
-      scrollTrigger: { trigger: f, start: 'top 55%' },
+      scrollTrigger: { trigger: f, start: 'top 65%', once: true },
     });
   });
 
-  document.querySelectorAll('.rv').forEach((el) =>
+  document.querySelectorAll('.rv').forEach((el) => {
+    const triggerEl = el.closest('.cgrid') || el;
     gsap.to(el, {
       opacity: 1,
       y: 0,
-      duration: 1.3,
+      duration: 0.75,
       ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%' },
-    }),
-  );
+      scrollTrigger: { trigger: triggerEl, start: 'top 97%', once: true },
+    });
+  });
 
   document.querySelectorAll('[data-n]').forEach((el) => {
     const o = { v: 0 };
     gsap.to(o, {
       v: +el.dataset.n,
-      duration: 2,
+      duration: 1.6,
       ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 85%' },
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
       onUpdate: () => {
         el.textContent = Math.round(o.v);
       },

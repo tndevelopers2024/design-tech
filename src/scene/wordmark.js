@@ -7,7 +7,10 @@ export async function buildWordmark3D(root, maxAniso) {
   const fontFamily = getComputedStyle(document.documentElement).getPropertyValue('--sans').trim();
   const wordmarkFont = `700 380px ${fontFamily}`;
   try {
-    await document.fonts.load(wordmarkFont, 'DREAMS');
+    await Promise.race([
+      document.fonts.load(wordmarkFont, 'DREAMS'),
+      new Promise((resolve) => setTimeout(resolve, 800)),
+    ]);
   } catch {
     // Fallback font still renders safely on canvas.
   }

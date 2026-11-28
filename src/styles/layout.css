@@ -118,8 +118,8 @@
   top: 76px;
   left: 20px;
   right: 20px;
-  z-index: 49;
-  background: rgba(255, 255, 255, .96);
+  z-index: 55;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 18px 22px;
   display: flex;

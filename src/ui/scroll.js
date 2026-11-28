@@ -35,15 +35,22 @@ export function setupScrollWalkthrough({ state, clock, frame, renderer }) {
     onRefresh: syncWalkthrough,
   });
 
+  const setHudOpacity = (progress) => {
+    const hud = $('#hud');
+    const chapter = document.querySelector('.chapter');
+    const o = state.introDone ? Math.max(0, 1 - progress) : 0;
+    if (hud) hud.style.opacity = o;
+    if (chapter) chapter.style.opacity = state.introDone ? o : 1;
+  };
+
   ScrollTrigger.create({
     trigger: '#work',
     start: 'top bottom',
     end: 'top 40%',
     scrub: true,
-    onUpdate: (s) => {
-      const o = state.introDone ? 1 - s.progress : 0;
-      $('#hud').style.opacity = o;
-      document.querySelector('.chapter').style.opacity = state.introDone ? o : 1;
-    },
+    onUpdate: (s) => setHudOpacity(s.progress),
+    onLeave: () => setHudOpacity(1),
+    onEnterBack: (s) => setHudOpacity(s.progress),
+    onLeaveBack: () => setHudOpacity(0),
   });
 }

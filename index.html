@@ -371,6 +371,24 @@
     <span>Architects · Interior Designers · Management Consultants · Est. 1991</span>
   </footer>
 
+  <script>
+    if (location.protocol === 'file:') {
+      document.documentElement.classList.add('nogl');
+      addEventListener('DOMContentLoaded', function () {
+        document.body.classList.remove('locked');
+        var loader = document.getElementById('loader');
+        var gl = document.getElementById('gl');
+        var nav = document.getElementById('nav');
+        var skip = document.getElementById('skip');
+        var story = document.getElementById('story');
+        if (loader) loader.classList.add('gone');
+        if (gl) gl.style.display = 'none';
+        if (nav) nav.style.opacity = 1;
+        if (skip) skip.style.display = 'none';
+        if (story) story.style.display = 'none';
+      });
+    }
+  </script>
   <script type="module" src="src/main.js"></script>
 </body>
 

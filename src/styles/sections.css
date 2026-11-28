@@ -516,6 +516,8 @@
 }
 
 .firm {
+  display: flex;
+  flex-direction: column;
   padding: 9vh clamp(20px, 3vw, 44px) 10vh 0;
   border-right: 1px solid var(--line);
 }
@@ -541,7 +543,8 @@
 
 .firm ul {
   list-style: none;
-  margin-top: 34px;
+  margin-top: auto;
+  padding-top: 34px;
 }
 
 .firm li {
@@ -720,7 +723,7 @@ footer {
 
 .rv {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(24px);
 }
 
 .nogl .rv {
