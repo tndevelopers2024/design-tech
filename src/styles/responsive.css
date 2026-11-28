@@ -35,7 +35,10 @@
   }
 
   .services-grid,
-  .process-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .firms,
   .pgrid {
     grid-template-columns: 1fr;
@@ -177,6 +180,8 @@
 
   .work-head,
   .services-head,
+  .services-grid,
+  .process-grid,
   .studio-grid,
   .cs-rest,
   .cpanel-row {

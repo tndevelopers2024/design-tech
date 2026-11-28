@@ -168,11 +168,16 @@ function renderServices() {
   if (host) {
     host.innerHTML = SERVICES.map(
       (s) => `
-      <div class="sitem rv">
-        <span class="si">${s.index}</span>
-        <h3>${s.title}</h3>
-        <p>${s.description}</p>
-      </div>`,
+      <article class="sitem rv">
+        <figure class="sitem-media">
+          <img src="${s.image}" alt="${s.alt}" loading="lazy" decoding="async">
+        </figure>
+        <div class="sitem-body">
+          <span class="si">${s.index}</span>
+          <h3>${s.title}</h3>
+          <p>${s.description}</p>
+        </div>
+      </article>`,
     ).join('');
   }
 

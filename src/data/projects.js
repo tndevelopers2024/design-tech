@@ -93,31 +93,43 @@ export const SERVICES = [
     index: '01',
     title: 'Architecture',
     description: 'Crafting visionary and functional designs that transcend spaces.',
+    image: 'assets/images/service-architecture.jpg',
+    alt: 'Cantilevered architectural scale model with brass drafting instruments in studio light',
   },
   {
     index: '02',
     title: 'Interior Design',
     description: 'Elevating interiors with creative flair and personalized aesthetics.',
+    image: 'assets/images/service-interiors.jpg',
+    alt: 'Contemporary living room interior with ribbed oak ceiling, travertine floor, and sculpted brass pendant',
   },
   {
     index: '03',
     title: 'Project Management',
     description: 'Navigating projects with precision, ensuring timelines and budgets are met seamlessly.',
+    image: 'assets/images/service-pm.jpg',
+    alt: 'Architectural project management desk with rolled blueprints, schedule charts, brass ruler, and stone samples',
   },
   {
     index: '04',
     title: 'Construction',
     description: 'Building dreams into reality with quality craftsmanship and attention to detail.',
+    image: 'assets/images/service-construction.jpg',
+    alt: 'Contemporary concrete and steel building construction illuminated at twilight',
   },
   {
     index: '05',
     title: 'Renovation',
     description: 'Transforming spaces with a blend of modernity and preservation, revitalizing the old into the new.',
+    image: 'assets/images/service-renovation.jpg',
+    alt: 'Adaptive courtyard renovation blending carved heritage timber and brick with steel-framed glass',
   },
   {
     index: '06',
     title: 'Consultancy',
     description: 'Providing expert guidance, leveraging industry insights for informed decision-making in the realm of architecture and design.',
+    image: 'assets/images/service-consultancy.jpg',
+    alt: 'Architectural consultancy material palette with travertine, slate, walnut, brass hardware, and drawings',
   },
 ];
 
