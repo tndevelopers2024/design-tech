@@ -1088,6 +1088,127 @@
   color: var(--body-text);
 }
 
+/* Client Testimonials & Highlights */
+.testimonials {
+  padding: 18vh 0;
+  border-top: 1px solid var(--line);
+}
+
+.test-head {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+  align-items: end;
+  margin-top: 28px;
+}
+
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 9vh;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.2vw, 44px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  transition: background .35s ease, opacity .35s ease;
+}
+
+.tcard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brass);
+  transition: width .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.test-grid.has-hover .tcard:not(.is-on) {
+  opacity: .55;
+}
+
+.tcard:hover,
+.tcard.is-on {
+  background: var(--surface-elevated);
+}
+
+.tcard:hover::before,
+.tcard.is-on::before {
+  width: 100%;
+}
+
+.tcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 24px;
+}
+
+.tcard-num {
+  font: 400 10px/1.3 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.tcard-badge {
+  font: 400 9px/1.2 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px solid var(--brass-border);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.tcard-quote {
+  font: 500 clamp(20px, 1.9vw, 27px)/1.32 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--foreground);
+  quotes: none;
+  margin-bottom: 18px;
+}
+
+.tcard-detail {
+  font: 400 14px/1.7 var(--sans);
+  color: var(--body-text);
+  margin-bottom: 28px;
+}
+
+.tcard-foot {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.tcard-client {
+  font: 500 14px/1.3 var(--sans);
+  color: var(--foreground);
+}
+
+.tcard-meta {
+  font: 400 10px/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
 /* Contact & Footer */
 .contact {
   padding: 22vh 0 12vh;

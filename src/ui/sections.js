@@ -6,6 +6,7 @@ import {
   PROCESS_STEPS,
   PROJECT_CATEGORIES,
   SERVICES,
+  TESTIMONIAL_HIGHLIGHTS,
 } from '../data/projects.js';
 import { $, reduceMotion } from '../utils/dom.js';
 
@@ -194,6 +195,39 @@ function renderServices() {
   }
 }
 
+function renderTestimonials() {
+  const host = $('#testimonialsGrid');
+  if (!host) return;
+
+  host.innerHTML = TESTIMONIAL_HIGHLIGHTS.map(
+    (item) => `
+      <article class="tcard rv">
+        <div class="tcard-top">
+          <span class="tcard-num">${item.num} · ${item.sector}</span>
+          <span class="tcard-badge">${item.badge}</span>
+        </div>
+        <blockquote class="tcard-quote">${item.highlight}</blockquote>
+        <p class="tcard-detail">${item.detail}</p>
+        <div class="tcard-foot">
+          <strong class="tcard-client">${item.client}</strong>
+          <span class="tcard-meta">${item.meta}</span>
+        </div>
+      </article>`,
+  ).join('');
+
+  const cards = host.querySelectorAll('.tcard');
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      host.classList.add('has-hover');
+      cards.forEach((c) => c.classList.toggle('is-on', c === card));
+    });
+  });
+  host.addEventListener('mouseleave', () => {
+    host.classList.remove('has-hover');
+    cards.forEach((c) => c.classList.remove('is-on'));
+  });
+}
+
 function renderProjectFilters() {
   const host = $('#projFilters');
   if (!host) return;
@@ -249,6 +283,7 @@ export function renderStaticSections() {
   renderProjectList('all');
   renderServices();
   buildTypologies();
+  renderTestimonials();
   wireInteractiveControls();
 }
 
