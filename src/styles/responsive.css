@@ -12,10 +12,17 @@
   }
 
   .cs-grid,
+  .typ-layout,
   .founders-banner,
   .proj-item {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .cs-text,
+  .typ-intro,
+  .studio-sticky {
+    position: static;
   }
 
   .proj-facts {
@@ -151,7 +158,6 @@
 
   .work-head,
   .services-head,
-  .typ-head,
   .studio-grid,
   .cs-rest,
   .cpanel-row {

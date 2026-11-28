@@ -28,6 +28,7 @@ function renderScales() {
 function renderPlate(selector, plate) {
   const host = $(selector);
   if (!host || !plate) return;
+  host.setAttribute('data-plate', '');
   host.innerHTML = `
     <div class="plate-img" style="background-image:url('${plate.src}')"></div>
     <div class="plate-shade"></div>
@@ -45,7 +46,7 @@ function renderCaseStudies() {
     return `
       <article class="cs-item">
         <div class="cs-grid">
-          <div class="rv">
+          <div class="cs-text rv">
             <span class="cs-n">${cs.num}</span>
             <h3 class="cs-title">${cs.title}</h3>
             <dl class="cs-meta">
@@ -62,7 +63,7 @@ function renderCaseStudies() {
             <p class="cs-body">${cs.body}</p>
           </div>
           <div class="cs-media">
-            <figure class="cs-fig rv">
+            <figure class="cs-fig" data-frame>
               <img src="${lead.src}" alt="${lead.alt}" loading="lazy" decoding="async">
             </figure>
             ${
@@ -71,7 +72,7 @@ function renderCaseStudies() {
                     ${rest
                       .map(
                         (img) => `
-                      <figure class="cs-fig rv">
+                      <figure class="cs-fig" data-frame>
                         <img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async">
                       </figure>`,
                       )
@@ -469,6 +470,48 @@ export function wireSections() {
       scrollTrigger: { trigger: f, start: 'top 65%', once: true },
     });
   });
+
+  if (!reduceMotion) {
+    document.querySelectorAll('[data-frame]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { clipPath: 'inset(16% 10% 16% 10%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 38%', scrub: true },
+        },
+      );
+      const img = el.querySelector('img');
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.14, yPercent: -3 },
+          {
+            scale: 1,
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: true },
+          },
+        );
+      }
+    });
+
+    document.querySelectorAll('[data-plate]').forEach((el) => {
+      const plateImg = el.querySelector('.plate-img');
+      if (!plateImg) return;
+      gsap.fromTo(
+        plateImg,
+        { yPercent: -10, scale: 1.12 },
+        {
+          yPercent: 10,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+        },
+      );
+    });
+  }
 
   document.querySelectorAll('.rv').forEach((el) => {
     const triggerEl = el.closest('.cgrid') || el;

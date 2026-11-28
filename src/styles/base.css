@@ -70,12 +70,13 @@ html {
   background: var(--surface);
   color: var(--foreground);
   font-family: var(--sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color .3s ease, color .3s ease;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--surface);
 }
 
