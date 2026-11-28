@@ -39,13 +39,48 @@
 
 <body class="locked">
 
-  <div id="loader">
-    <svg class="lmark logo" viewBox="0 0 517 517">
-      <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-      <path class="lr" d="M385 250H517L385 517Z" />
-    </svg>
-    <div class="bar"><i id="lbar"></i></div>
-    <div class="lt" id="ltext">Composing the residence</div>
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading Design Tech studio experience">
+    <div class="loader-grid" aria-hidden="true"></div>
+    <div class="loader-glow" aria-hidden="true"></div>
+
+    <div class="loader-top" aria-hidden="true">
+      <span>Design Tech · Chennai</span>
+      <span>Est. 1991 · Architecture &amp; Interiors</span>
+    </div>
+
+    <div class="loader-core">
+      <div class="loader-emblem">
+        <svg class="loader-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="ring-orbit" cx="80" cy="80" r="76" pathLength="100" />
+          <circle class="ring-track" cx="80" cy="80" r="64" />
+          <circle class="ring-prog" id="lring" cx="80" cy="80" r="64" pathLength="100" />
+        </svg>
+        <svg class="lmark logo" viewBox="0 0 517 517" aria-hidden="true">
+          <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
+          <path class="lr" d="M385 250H517L385 517Z" />
+        </svg>
+      </div>
+
+      <div class="loader-brand">Design Tech</div>
+      <div class="loader-pct" id="lpct">00<span>%</span></div>
+
+      <div class="loader-meter">
+        <div class="loader-ticks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="bar"><i id="lbar"></i></div>
+      </div>
+
+      <div class="loader-status">
+        <span class="loader-dot" aria-hidden="true"></span>
+        <span class="lt" id="ltext">Composing the residence</span>
+      </div>
+    </div>
+
+    <div class="loader-foot" aria-hidden="true">
+      <span>35 Years of Practice</span>
+      <span>Spatial Portfolio · South India</span>
+    </div>
   </div>
 
   <canvas id="gl"></canvas>
