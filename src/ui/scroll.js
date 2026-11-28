@@ -35,11 +35,13 @@ export function setupScrollWalkthrough({ state, clock, frame, renderer }) {
     onRefresh: syncWalkthrough,
   });
 
-  const setHudOpacity = (progress) => {
+  const setWorkTransition = (progress) => {
     const hud = $('#hud');
+    const caps = $('#caps');
     const chapter = document.querySelector('.chapter');
     const o = state.introDone ? Math.max(0, 1 - progress) : 0;
     if (hud) hud.style.opacity = o;
+    if (caps) caps.style.opacity = Math.max(0, 1 - progress * 1.4);
     if (chapter) chapter.style.opacity = state.introDone ? o : 1;
   };
 
@@ -48,9 +50,9 @@ export function setupScrollWalkthrough({ state, clock, frame, renderer }) {
     start: 'top bottom',
     end: 'top 40%',
     scrub: true,
-    onUpdate: (s) => setHudOpacity(s.progress),
-    onLeave: () => setHudOpacity(1),
-    onEnterBack: (s) => setHudOpacity(s.progress),
-    onLeaveBack: () => setHudOpacity(0),
+    onUpdate: (s) => setWorkTransition(s.progress),
+    onLeave: () => setWorkTransition(1),
+    onEnterBack: (s) => setWorkTransition(s.progress),
+    onLeaveBack: () => setWorkTransition(0),
   });
 }

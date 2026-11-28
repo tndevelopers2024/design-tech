@@ -229,7 +229,7 @@
 .caps {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 3;
   pointer-events: none;
 }
 
