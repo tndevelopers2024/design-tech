@@ -88,6 +88,7 @@ function renderCaseStudies() {
 
 function renderProjectList(categoryId = 'all') {
   const list = $('#projList');
+  const countEl = $('#projCount');
   if (!list) return;
 
   const items =
@@ -95,36 +96,71 @@ function renderProjectList(categoryId = 'all') {
       ? FEATURED_PROJECTS
       : FEATURED_PROJECTS.filter((p) => p.category === categoryId);
 
+  if (countEl) {
+    countEl.textContent = `${items.length} ${items.length === 1 ? 'Commission' : 'Commissions'}`;
+  }
+
   list.innerHTML = items
-    .map(
-      (p) => `
-      <article class="proj-item">
-        <div>
-          <div class="proj-meta">
-            <span>${p.categoryLabel}</span>
-            ${p.badge ? `<span class="proj-badge">${p.badge}</span>` : ''}
+    .map((p, idx) => {
+      const open = idx === 0;
+      const panelId = `proj-panel-${p.id}`;
+      return `
+      <article class="proj-item${open ? ' is-open' : ''}">
+        <button class="proj-trigger" type="button" aria-expanded="${open}" aria-controls="${panelId}">
+          <span class="proj-idx">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="proj-head-main">
+            <h4>${p.title}</h4>
+            <div class="proj-subline">
+              <span class="proj-loc">${p.location}</span>
+              ${p.badge ? `<span class="proj-badge">${p.badge}</span>` : ''}
+            </div>
           </div>
-          <h4>${p.title}</h4>
-          <div class="proj-loc">${p.location}</div>
-        </div>
-        <div>
+          <div class="proj-head-right">
+            <span class="proj-cat">${p.categoryLabel}</span>
+            <span class="proj-toggle" aria-hidden="true"></span>
+          </div>
+        </button>
+        <div class="proj-panel" id="${panelId}"${open ? '' : ' hidden'}>
           <p class="proj-summary">${p.summary}</p>
           <div class="proj-status">${p.status}</div>
+          <dl class="proj-facts">
+            ${p.facts
+              .map(
+                (f) => `
+              <div class="proj-fact">
+                <dt><span>${f.label}</span></dt>
+                <dd><b>${f.value}</b></dd>
+              </div>`,
+              )
+              .join('')}
+          </dl>
         </div>
-        <dl class="proj-facts">
-          ${p.facts
-            .map(
-              (f) => `
-            <div class="proj-fact">
-              <dt><span>${f.label}</span></dt>
-              <dd><b>${f.value}</b></dd>
-            </div>`,
-            )
-            .join('')}
-        </dl>
-      </article>`,
-    )
+      </article>`;
+    })
     .join('');
+
+  const rows = list.querySelectorAll('.proj-item');
+  rows.forEach((item) => {
+    const trigger = item.querySelector('.proj-trigger');
+    const panel = item.querySelector('.proj-panel');
+
+    item.addEventListener('mouseenter', () => {
+      list.classList.add('has-hover');
+      rows.forEach((r) => r.classList.toggle('is-on', r === item));
+    });
+
+    trigger?.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (panel) panel.hidden = !isOpen;
+      globalThis.ScrollTrigger?.refresh();
+    });
+  });
+
+  list.onmouseleave = () => {
+    list.classList.remove('has-hover');
+    rows.forEach((r) => r.classList.remove('is-on'));
+  };
 }
 
 function renderServices() {
