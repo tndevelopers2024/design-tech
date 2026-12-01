@@ -1,5 +1,5 @@
-@import './base.css';
-@import './loader.css';
-@import './layout.css';
-@import './sections.css';
-@import './responsive.css';
+@import './base.css?v=17';
+@import './loader.css?v=17';
+@import './layout.css?v=17';
+@import './sections.css?v=17';
+@import './responsive.css?v=17';

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Services — Design Tech · Architecture, Interiors, Project Management &amp; Build</title>
+  <meta name="description" content="End-to-end architecture, interior design, project management, construction, renovation, and architectural consultancy across 10 building typologies.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dt_theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0b0b0a' : '#ffffff';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css?v=17">
+  <link rel="stylesheet" href="src/styles/pages.css?v=16">
+</head>
+
+<body class="page-sub page-services">
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
+        <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
+        <path class="lr" d="M385 250H517L385 517Z" />
+      </svg>
+      <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
+    </a>
+    <div class="nav-actions">
+      <nav class="links" aria-label="Primary navigation">
+        <a href="portfolio.html">Portfolio</a>
+        <a href="services.html" class="is-active" aria-current="page">Services</a>
+        <a href="about.html">About</a>
+        <a href="studio.html">Studio</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="services.html" class="is-active" aria-current="page">Services</a>
+    <a href="about.html">About</a>
+    <a href="studio.html">Studio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="sec page-hero">
+      <div class="wrap">
+        <div class="hero-banner">
+          <div class="hero-banner-copy">
+            <nav class="hero-crumb rv" aria-label="Breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>Services</span>
+            </nav>
+            <h1 class="h1 rv page-hero-title">End-to-end <i>turnkey</i><br>consultancy &amp; build.</h1>
+            <p class="lead rv page-hero-lead">From first concept to site handover.</p>
+            <div class="hero-actions rv">
+              <a class="hero-btn hero-btn-primary" href="#services"><span>View Services</span><span aria-hidden="true">↓</span></a>
+              <a class="hero-btn hero-btn-secondary" href="contact.html"><span>Request Brief</span></a>
+            </div>
+          </div>
+          <div class="hero-banner-media">
+            <img src="assets/images/service-architecture.jpg" alt="Architectural scale model and technical drawings" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec services" id="services">
+      <div class="wrap">
+        <div class="services-grid" id="servicesGrid"></div>
+
+        <div class="process-wrap">
+          <div class="label rv">How we deliver</div>
+          <ol class="process-grid" id="processGrid"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec typ" id="typologies">
+      <div class="wrap typ-layout">
+        <div class="typ-intro">
+          <div class="label rv">Typologies</div>
+          <h2 class="h1 rv">Nothing too <i>small</i>.<br>Nothing too <i>large</i>.</h2>
+          <p class="lead rv">South India &amp; New Delhi — every scale, every typology.</p>
+        </div>
+        <div class="typ-grid" id="typ"></div>
+      </div>
+    </section>
+
+    <section class="sec page-cta">
+      <div class="wrap page-cta-row">
+        <div>
+          <div class="label rv">Discuss your scope</div>
+          <h2 class="h1 rv page-cta-title">Consultancy, interiors, or<br><i>full turnkey build</i>.</h2>
+        </div>
+        <div class="cta-row rv">
+          <a class="cta" href="contact.html"><span>Send an enquiry</span><span>→</span></a>
+          <a class="cta cta-ghost" href="portfolio.html"><span>Explore Portfolio</span><span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Design Tech · GC, Srivari Apartments, Saidapet, Chennai 600 015</span>
+    <span>Building your dreams into reality — Est. 1991</span>
+  </footer>
+
+  <div class="corner-dock">
+    <button class="fab" id="backToTop" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="fab-track" cx="18" cy="18" r="16" pathLength="100"></circle>
+        <circle class="fab-ring" id="fabRing" cx="18" cy="18" r="16" pathLength="100"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+
+  <script type="module" src="src/ui/pages.js"></script>
+</body>
+
+</html>

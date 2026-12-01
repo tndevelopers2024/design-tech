@@ -29,16 +29,16 @@ export const ARCHITECTURAL_PLATES = [
 ];
 
 export const TYPOLOGIES = [
-  ['Independent Houses', 'Custom villas, courtyard homes, and residential renovations crafted for terrain, daylight, and multi-generational living.', 'Residential'],
-  ['Convention & Exhibition', 'Large-span trade fair complexes, exhibition halls, and convention centres engineered for column-free assembly.', 'Civic · Commercial'],
-  ['Auditoria', 'Campus and public performance halls shaped for tensile roofs, acoustics, sightlines, and civic gathering.', 'Cultural'],
-  ['Indoor Stadium', 'Long-span indoor and outdoor sports arenas engineered for athletic clearances and spectator flow.', 'Sport'],
-  ['Schools & Colleges', 'Educational buildings and multi-block institutional master plans that put learning and campus life first.', 'Institutional'],
-  ['Churches & Temples', 'Sacred architecture shaped around daylight, symbolism, water thresholds, and serene acoustics.', 'Religious'],
-  ['Hospitals', 'Super-speciality healthcare buildings planned around natural ventilation, north lighting, internal courtyards, and clinical flow.', 'Healthcare'],
-  ['Commercial & Industrial', 'Factories, corporate offices, food-tech facilities, and retail spaces balancing worker comfort and operational efficiency.', 'Workplace · Industrial'],
-  ['Crematorium', 'Civic architecture composed with dignity, landscape restraint, and natural ventilation.', 'Civic'],
-  ['Product & Campus Planning', 'From bespoke 1:1 furniture and product detailing to 53-acre master plans across South India.', 'Object · Masterplan'],
+  ['Independent Houses', 'Custom villas and courtyard residences crafted for climate and terrain.', 'Residential'],
+  ['Convention & Exhibition', 'Column-free exhibition halls and large-span convention complexes.', 'Civic · Commercial'],
+  ['Auditoria', 'Performance and assembly halls tuned for acoustics and sightlines.', 'Cultural'],
+  ['Indoor Stadium', 'Long-span athletic arenas and spectator facilities.', 'Sport'],
+  ['Schools & Colleges', 'Institutional buildings and cohesive campus master plans.', 'Institutional'],
+  ['Churches & Temples', 'Sacred spaces shaped by natural light, water, and acoustics.', 'Religious'],
+  ['Hospitals', 'Super-speciality hospitals designed for daylight and clinical flow.', 'Healthcare'],
+  ['Commercial & Industrial', 'Offices, factories, and turnkey workplaces built for efficiency.', 'Workplace · Industrial'],
+  ['Crematorium', 'Civic sanctuaries composed with landscape restraint and ventilation.', 'Civic'],
+  ['Product & Master Plans', 'From 1:1 bespoke furniture detailing to 53-acre campus plans.', 'Object · Masterplan'],
 ];
 
 export const CHAPTERS = [

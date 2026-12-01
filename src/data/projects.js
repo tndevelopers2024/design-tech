@@ -1,5 +1,6 @@
 export const CASE_STUDIES = [
   {
+    id: 'krishnagiri-res',
     num: '01',
     title: 'Krishnagiri Residence',
     meta: [
@@ -7,7 +8,7 @@ export const CASE_STUDIES = [
       ['Location', 'Krishnagiri, Tamil Nadu'],
       ['Scope', 'Architecture'],
     ],
-    body: 'A farmhouse on naturally contoured, hilly ground that falls gently to a river. The plan steps with the terrain to frame uninterrupted views of hills, farmland and water, while the design works with the slope — tiered forms, natural drainage, retained edges and cooler air moving through the site — to build strong indoor–outdoor relationships.',
+    body: 'Stepped hillside farmhouse framing river and mountain views with natural cross-ventilation.',
     images: [
       {
         src: 'assets/images/krishnagiri-aerial.jpg',
@@ -21,6 +22,7 @@ export const CASE_STUDIES = [
     ],
   },
   {
+    id: 'veltech-auditorium',
     num: '02',
     title: 'Veltech University Auditorium',
     meta: [
@@ -28,7 +30,7 @@ export const CASE_STUDIES = [
       ['Location', 'Avadi, Chennai'],
       ['Stage', 'Concept, massing & master plan (7.2 Acres · 21,558 Sq.ft)'],
     ],
-    body: 'A campus auditorium off the Chennai Outer Ring Road. Hand sketches of a tensile, sweeping roof grew into a sculpted massing over a fan-shaped hall, with a plaza, drop-off, food court and an open-air theatre around a water body arranged in the master plan.',
+    body: 'Fan-shaped campus hall with a sweeping tensile roof, plaza, and open-air water theatre.',
     images: [
       {
         src: 'assets/images/veltech-concept.jpg',
@@ -46,6 +48,7 @@ export const CASE_STUDIES = [
     ],
   },
   {
+    id: 'healthcare-interiors',
     num: '03',
     title: 'Healthcare Interiors',
     meta: [
@@ -53,7 +56,7 @@ export const CASE_STUDIES = [
       ['Scope', 'Healthcare interiors'],
       ['Sector', 'Healthcare'],
     ],
-    body: 'Calm, practical clinical spaces: clear bed layouts, medical services built into the walls, and hard-wearing, easy-to-clean finishes, all in a quiet palette that puts patient comfort first.',
+    body: 'Calm clinical wards integrating medical services, clear bed layouts, and durable finishes.',
     wide: true,
     images: [
       {
@@ -69,22 +72,22 @@ export const PROCESS_STEPS = [
   {
     num: '01',
     title: 'Listen',
-    description: 'Your brief, site and ambitions — the vision every space starts with.',
+    description: 'Site, brief, and project vision.',
   },
   {
     num: '02',
     title: 'Design',
-    description: 'Concepts, massing and detailed design, tested against budget and climate.',
+    description: 'Concepts tested for climate and budget.',
   },
   {
     num: '03',
     title: 'Coordinate',
-    description: 'The right consultants, drawings and approvals, brought together.',
+    description: 'Consultants, drawings, and approvals aligned.',
   },
   {
     num: '04',
     title: 'Build',
-    description: 'Construction and interiors managed through to handover.',
+    description: 'Construction and interiors through handover.',
   },
 ];
 
@@ -92,42 +95,42 @@ export const SERVICES = [
   {
     index: '01',
     title: 'Architecture',
-    description: 'Crafting visionary and functional designs that transcend spaces.',
+    description: 'Context-responsive buildings and master planning.',
     image: 'assets/images/service-architecture.jpg',
     alt: 'Cantilevered architectural scale model with brass drafting instruments in studio light',
   },
   {
     index: '02',
     title: 'Interior Design',
-    description: 'Elevating interiors with creative flair and personalized aesthetics.',
+    description: 'Bespoke spatial planning, joinery, and finishes.',
     image: 'assets/images/service-interiors.jpg',
     alt: 'Contemporary living room interior with ribbed oak ceiling, travertine floor, and sculpted brass pendant',
   },
   {
     index: '03',
     title: 'Project Management',
-    description: 'Navigating projects with precision, ensuring timelines and budgets are met seamlessly.',
+    description: 'Schedule, cost, and site execution control.',
     image: 'assets/images/service-pm.jpg',
     alt: 'Architectural project management desk with rolled blueprints, schedule charts, brass ruler, and stone samples',
   },
   {
     index: '04',
     title: 'Construction',
-    description: 'Building dreams into reality with quality craftsmanship and attention to detail.',
+    description: 'Turnkey civil and interior build delivery.',
     image: 'assets/images/service-construction.jpg',
     alt: 'Contemporary concrete and steel building construction illuminated at twilight',
   },
   {
     index: '05',
     title: 'Renovation',
-    description: 'Transforming spaces with a blend of modernity and preservation, revitalizing the old into the new.',
+    description: 'Adaptive reuse preserving structure and light.',
     image: 'assets/images/service-renovation.jpg',
     alt: 'Adaptive courtyard renovation blending carved heritage timber and brick with steel-framed glass',
   },
   {
     index: '06',
     title: 'Consultancy',
-    description: 'Providing expert guidance, leveraging industry insights for informed decision-making in the realm of architecture and design.',
+    description: 'Advisory across structural and MEP planning.',
     image: 'assets/images/service-consultancy.jpg',
     alt: 'Architectural consultancy material palette with travertine, slate, walnut, brass hardware, and drawings',
   },
@@ -365,3 +368,110 @@ export const ENQUIRY_TYPES = [
   'Healthcare',
   'Other',
 ];
+
+const EXTRA_PROJECT_ENTRIES = [
+  {
+    id: 'veltech-auditorium',
+    category: 'convention',
+    categoryLabel: 'Institutional · Auditorium',
+    title: 'Veltech University Auditorium',
+    location: 'Avadi, Chennai',
+    status: 'Concept, Massing & Master Plan',
+    summary:
+      'A campus auditorium off the Chennai Outer Ring Road. Hand sketches of a tensile, sweeping roof grew into a sculpted massing over a fan-shaped hall, with a plaza, drop-off, food court and an open-air theatre around a water body arranged in the master plan.',
+    facts: [
+      { label: 'Site Area', value: '7.2 Acres' },
+      { label: 'Built-up Area', value: '21,558 Sq.ft' },
+      { label: 'Stage', value: 'Concept, Massing & Master Plan' },
+    ],
+  },
+  {
+    id: 'healthcare-interiors',
+    category: 'hospital',
+    categoryLabel: 'Healthcare Interiors',
+    title: 'Healthcare Interiors',
+    location: 'South India',
+    status: 'Completed · Design Tech Projects',
+    summary:
+      'Calm, practical clinical spaces: clear bed layouts, medical services built into the walls, and hard-wearing, easy-to-clean finishes, all in a quiet palette that puts patient comfort first.',
+    facts: [
+      { label: 'Typology', value: 'Hospital' },
+      { label: 'Scope', value: 'Healthcare Interiors' },
+      { label: 'Practice', value: 'Design Tech Projects' },
+    ],
+  },
+  {
+    id: 'aranya-house',
+    category: 'residential',
+    categoryLabel: 'Concept Residence · Prototype',
+    title: 'Aranya House Concept',
+    location: 'Chennai Context',
+    status: 'Interactive 3D Architectural Prototype',
+    badge: '3D Walkthrough',
+    summary:
+      'A 640 m² two-level concept residence imagined for the Design Tech interactive experience. Deep white concrete frames hold glowing rooms stacked and shifted around a long reflecting pool, oak soffits, honed marble floors, and a cantilevered stair.',
+    facts: [
+      { label: 'Built-up Area', value: '640 m²' },
+      { label: 'Levels', value: '2 Levels · 4.0 m Ceiling' },
+      { label: 'Palette', value: 'Concrete · Oak · Marble' },
+    ],
+    images: [
+      { src: 'assets/images/render-0.jpg', alt: 'Axial twilight view of Aranya House across the front reflecting pool' },
+      { src: 'assets/images/render-1.jpg', alt: 'Oblique exterior view showing cantilevered suite box and stone plinth' },
+      { src: 'assets/images/render-2.jpg', alt: 'Close-up of white concrete overhang, slatted oak louvers, and warm lighting' },
+      { src: 'assets/images/render-3.jpg', alt: 'Side flank wall and recessed canopy soffit in daylight-twilight transition' },
+      { src: 'assets/images/render-4.jpg', alt: 'Aerial view of Aranya House green roof, causeway, and landscape' },
+    ],
+  },
+];
+
+const CATEGORY_ENQUIRY_MAP = {
+  convention: { type: 'Institutional', practice: 'Design Tech · Architecture' },
+  hospital: { type: 'Healthcare', practice: 'Design Tech · Architecture' },
+  sacred: { type: 'Religious', practice: 'Design Tech · Architecture' },
+  industrial: { type: 'Commercial', practice: 'Design Tech · Architecture' },
+  residential: { type: 'Residence', practice: 'Design Tech · Architecture' },
+};
+
+const PRACTICE_OVERRIDES = {
+  meenakshi: { type: 'Healthcare', practice: 'Design Tech Projects · Interiors' },
+  'healthcare-interiors': { type: 'Healthcare', practice: 'Design Tech Projects · Interiors' },
+  qualfis: { type: 'Commercial', practice: 'DC Executions · Commercial' },
+};
+
+/** Return all portfolio commissions and case studies with normalized metadata and images. */
+export function getAllPortfolioEntries() {
+  const caseById = new Map(CASE_STUDIES.filter((cs) => cs.id).map((cs) => [cs.id, cs]));
+  const combined = [...FEATURED_PROJECTS, ...EXTRA_PROJECT_ENTRIES];
+
+  return combined.map((entry, idx) => {
+    const cs = caseById.get(entry.id);
+    const images = entry.images || cs?.images || [];
+    const enquiry = PRACTICE_OVERRIDES[entry.id] || CATEGORY_ENQUIRY_MAP[entry.category] || {
+      type: 'Other',
+      practice: 'Design Tech · Architecture',
+    };
+    return {
+      ...entry,
+      indexLabel: String(idx + 1).padStart(2, '0'),
+      images,
+      caseStudyNum: cs?.num || null,
+      caseStudyMeta: cs?.meta || null,
+      enquiryType: enquiry.type,
+      practiceScope: enquiry.practice,
+    };
+  });
+}
+
+/** Look up a single project entry by slug id along with previous and next entries. */
+export function getProjectById(id) {
+  const entries = getAllPortfolioEntries();
+  const idx = entries.findIndex((item) => item.id === id);
+  const currentIdx = idx >= 0 ? idx : 0;
+  return {
+    project: entries[currentIdx],
+    prev: entries[(currentIdx - 1 + entries.length) % entries.length],
+    next: entries[(currentIdx + 1) % entries.length],
+    total: entries.length,
+  };
+}

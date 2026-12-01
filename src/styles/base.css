@@ -27,6 +27,9 @@
   --fab-bg: rgba(255, 255, 255, .92);
   --shadow-soft: 0 12px 32px rgba(21, 25, 22, .12);
   --scrim: rgba(24, 26, 22, .45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
   --sans: 'Open Sans', system-ui, sans-serif;
 }
 

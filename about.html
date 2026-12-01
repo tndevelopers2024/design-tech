@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>About — Design Tech · Story, Philosophy &amp; Leadership</title>
+  <meta name="description" content="Established in 1991 in New Delhi and headquartered in Saidapet, Chennai since 1996. Learn about Design Tech's 35-year journey, philosophy, and principals.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dt_theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0b0b0a' : '#ffffff';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css?v=17">
+  <link rel="stylesheet" href="src/styles/pages.css?v=16">
+</head>
+
+<body class="page-sub page-about">
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
+        <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
+        <path class="lr" d="M385 250H517L385 517Z" />
+      </svg>
+      <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
+    </a>
+    <div class="nav-actions">
+      <nav class="links" aria-label="Primary navigation">
+        <a href="portfolio.html">Portfolio</a>
+        <a href="services.html">Services</a>
+        <a href="about.html" class="is-active" aria-current="page">About</a>
+        <a href="studio.html">Studio</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="services.html">Services</a>
+    <a href="about.html" class="is-active" aria-current="page">About</a>
+    <a href="studio.html">Studio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="sec page-hero">
+      <div class="wrap">
+        <div class="hero-banner">
+          <div class="hero-banner-copy">
+            <nav class="hero-crumb rv" aria-label="Breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>About</span>
+            </nav>
+            <h1 class="h1 rv page-hero-title">Building since 1991.<br><i>Rooted</i> in craft.</h1>
+            <p class="lead rv page-hero-lead">Founded in New Delhi and headquartered in Chennai, creating enduring spaces across five Indian states.</p>
+            <div class="hero-actions rv">
+              <a class="hero-btn hero-btn-primary" href="#journey"><span>Our Journey</span><span aria-hidden="true">↓</span></a>
+              <a class="hero-btn hero-btn-secondary" href="studio.html#practices"><span>Group Practices</span></a>
+            </div>
+          </div>
+          <div class="hero-banner-media">
+            <img src="assets/images/plate-material.jpg" alt="Architectural material study of stone, timber, brass, and drawings" decoding="async">
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat rv"><b data-n="35">0</b><span>+ Years of practice</span></div>
+          <div class="stat rv"><b data-n="5">0</b><span>Indian states served</span></div>
+          <div class="stat rv"><b data-n="53">0</b><span>Acre CODISSIA master plan</span></div>
+          <div class="stat rv"><b data-n="3">0</b><span>Specialized group firms</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec studio" id="journey">
+      <div class="wrap studio-grid">
+        <div class="studio-sticky">
+          <div class="label rv">Our Story</div>
+          <h2 class="h1 rv" style="margin-top:24px">Delhi origins.<br><i>Chennai</i> home.</h2>
+          <p class="lead rv" style="margin-top:28px">Three and a half decades across civic campuses, healthcare facilities, shrines, and private residences.</p>
+          <div class="studio-team rv">
+            <p class="studio-coords">13.0213° N · 80.2231° E — Saidapet, Chennai</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl rv">
+            <div class="y">1991</div>
+            <div class="t">New Delhi</div>
+            <p>Founded in New Delhi; 20+ architectural and interior commissions.</p>
+          </div>
+          <div class="tl rv">
+            <div class="y">1996</div>
+            <div class="t">Saidapet, Chennai</div>
+            <p>Headquartered in Chennai while retaining a Delhi branch office.</p>
+          </div>
+          <div class="tl rv">
+            <div class="y">2000–2007</div>
+            <div class="t">Limca Book of Records</div>
+            <p>Recognized in August 2007 for the pillar-free CODISSIA complex.</p>
+          </div>
+          <div class="tl rv">
+            <div class="y">Today</div>
+            <div class="t">Three Practices</div>
+            <p>Operating across five Indian states from Chennai and New Delhi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec philo" id="philosophy">
+      <div class="wrap">
+        <div class="label rv">Our Philosophy</div>
+        <q class="rv">Building today, for a <i>better tomorrow</i>.</q>
+        <p class="philo-mission rv">Climate-responsive, functional architecture built for generations.</p>
+        <div class="philo-values rv" aria-label="Core values">
+          <span>Responsibility</span>
+          <span>Accountability</span>
+          <span>Integrity</span>
+          <span>Commitment</span>
+        </div>
+        <div class="by rv">Design Tech · Est. 1991</div>
+      </div>
+    </section>
+
+    <section class="sec people" id="leadership">
+      <div class="wrap">
+        <div class="label rv">Leadership</div>
+        <div class="founders-banner">
+          <blockquote class="founders-quote rv">“Every great space and design <i>has a vision</i>.”</blockquote>
+          <figure class="founders-figure rv">
+            <div class="founders-photo" data-frame>
+              <img src="assets/images/founders.jpg" alt="Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders of Design Tech" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <span>Ar. Selvayalini Chandrakanth &amp; Ar. Sarath Chandrakanth</span>
+              <span>Founders · Est. 1991</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="pgrid">
+          <div class="person rv">
+            <div class="mono">SC</div>
+            <div>
+              <h4>Ar. Sarath Chandrakanth</h4>
+              <div class="r">Founder · Design Tech</div>
+              <p>Leads civic, hospital, sacred, and industrial commissions.</p>
+            </div>
+          </div>
+          <div class="person rv">
+            <div class="mono">SY</div>
+            <div>
+              <h4>Ar. Selvayalini Chandrakanth</h4>
+              <div class="r">Co-Founder · DT Projects &amp; DC Executions</div>
+              <p>Guides interiors, material palettes, and turnkey execution.</p>
+            </div>
+          </div>
+          <div class="person rv">
+            <div class="mono">DC</div>
+            <div>
+              <h4>Ar. Dipen Chandrakanth</h4>
+              <div class="r">Managing Partner · DC Executions</div>
+              <p>Leads technical design-build execution for commercial interiors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec page-cta">
+      <div class="wrap page-cta-row">
+        <div>
+          <div class="label rv">Explore Further</div>
+          <h2 class="h1 rv page-cta-title">Meet our practices or<br><i>view selected work</i>.</h2>
+        </div>
+        <div class="cta-row rv">
+          <a class="cta" href="portfolio.html"><span>View Portfolio</span><span>→</span></a>
+          <a class="cta cta-ghost" href="studio.html"><span>Our Group Practices</span><span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Design Tech · GC, Srivari Apartments, Saidapet, Chennai 600 015</span>
+    <span>Building your dreams into reality — Est. 1991</span>
+  </footer>
+
+  <div class="corner-dock">
+    <button class="fab" id="backToTop" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="fab-track" cx="18" cy="18" r="16" pathLength="100"></circle>
+        <circle class="fab-ring" id="fabRing" cx="18" cy="18" r="16" pathLength="100"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+
+  <script type="module" src="src/ui/pages.js"></script>
+</body>
+
+</html>

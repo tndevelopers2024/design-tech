@@ -1,4 +1,14 @@
 @media (max-width: 1080px) {
+  .brand small {
+    display: none;
+  }
+
+  .links {
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: .14em;
+  }
+
   .scale-list {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -26,6 +36,17 @@
     position: static;
   }
 
+  .founders-figure {
+    order: -1;
+    max-width: none;
+    min-height: clamp(280px, 40vh, 380px);
+  }
+
+  .founders-photo img {
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .6) 18%, #000 46%);
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .6) 18%, #000 46%);
+  }
+
   .proj-facts {
     border-left: 0;
     border-top: 1px solid var(--line);
@@ -48,14 +69,15 @@
     padding: 24px 20px 28px;
   }
 
-  .cgrid {
+  .cgrid,
+  .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 820px) {
   .nav {
-    padding: 18px 16px;
+    padding: 14px 16px;
     gap: 10px;
   }
 
@@ -68,14 +90,16 @@
     margin-left: auto;
   }
 
-  .theme-btn,
-  .menu-btn {
-    padding: 8px 10px;
-    font-size: 9px;
+  .theme-btn {
+    padding: 8px 11px;
+    font-size: 10px;
     letter-spacing: .14em;
   }
 
   .menu-btn {
+    padding: 8px 10px;
+    font-size: 10px;
+    letter-spacing: .14em;
     display: inline-block;
   }
 
@@ -88,7 +112,7 @@
   }
 
   .brand b {
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
     letter-spacing: .16em;
   }
@@ -99,7 +123,7 @@
   }
 
   .cap p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .cap.hero .sub {
@@ -129,7 +153,22 @@
   }
 
   .scale-list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scale-item {
+    min-width: 0;
+    padding: 22px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scale-ratio {
+    font-size: 10px;
+    letter-spacing: .14em;
+  }
+
+  .scale-name {
+    font-size: clamp(19px, 4.8vw, 25px);
   }
 
   .scale-item:nth-child(3) {
@@ -138,10 +177,6 @@
 
   .scale-item:nth-child(even) {
     border-right: 0;
-  }
-
-  .scale-item {
-    border-bottom: 1px solid var(--line);
   }
 
   .scale-item:last-child {
@@ -213,7 +248,8 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .cgrid {
+  .cgrid,
+  .footer-grid {
     grid-template-columns: 1fr;
   }
 
@@ -221,8 +257,13 @@
     height: 80vh;
   }
 
-  footer {
+  .footer-bottom {
     flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
+  }
+
+  .footer-mega-word {
+    font-size: clamp(38px, 13.5vw, 72px);
   }
 }

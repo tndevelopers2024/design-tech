@@ -1,17 +1,17 @@
 import { ARCHITECTURAL_PLATES, SCALES, TYPOLOGIES } from '../data/portfolio.js';
 import {
   CASE_STUDIES,
-  ENQUIRY_TYPES,
   FEATURED_PROJECTS,
   PROCESS_STEPS,
   PROJECT_CATEGORIES,
   SERVICES,
 } from '../data/projects.js';
 import { $, reduceMotion } from '../utils/dom.js';
+import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js';
 
-let navWired = false;
+export { setBeforeNavigate, wireNavigation };
+
 let interactiveWired = false;
-let beforeNavigate = null;
 
 function renderScales() {
   const host = $('#scaleList');
@@ -61,6 +61,11 @@ function renderCaseStudies() {
                 .join('')}
             </dl>
             <p class="cs-body">${cs.body}</p>
+            ${
+              cs.id
+                ? `<div class="cs-action"><a class="firm-link" href="project.html?id=${encodeURIComponent(cs.id)}">View project dossier →</a></div>`
+                : ''
+            }
           </div>
           <div class="cs-media">
             <figure class="cs-fig" data-frame>
@@ -134,6 +139,9 @@ function renderProjectList(categoryId = 'all') {
               )
               .join('')}
           </dl>
+          <div class="cs-action">
+            <a class="firm-link" href="project.html?id=${encodeURIComponent(p.id)}">View project dossier →</a>
+          </div>
         </div>
       </article>`;
     })
@@ -266,236 +274,11 @@ export function buildFrames(shots, imgs) {
   });
 }
 
-/** Set callback invoked before smooth scrolling (used to finish intro if still running). */
-export function setBeforeNavigate(fn) {
-  beforeNavigate = fn;
-}
-
-/** Wire the enquiry slide-over drawer and floating back-to-top button. */
+/** Wire floating back-to-top button. */
 function wireInteractiveControls() {
   if (interactiveWired) return;
   interactiveWired = true;
-
-  const panel = $('#cpanel');
-  const openBtn = $('#openEnquiry');
-  const closeBtn = $('#cpanelClose');
-  const scrim = $('#cpanelScrim');
-  const typesHost = $('#enquiryTypes');
-  const form = $('#enquiryForm');
-  const doneBox = $('#enquiryDone');
-  const doneClose = $('#enquiryDoneClose');
-  const nameInput = $('#fldName');
-  const phoneInput = $('#fldPhone');
-  const emailInput = $('#fldEmail');
-  const locationInput = $('#fldLocation');
-  const msgInput = $('#fldMessage');
-  const nameWrap = $('#fldNameWrap');
-  const phoneWrap = $('#fldPhoneWrap');
-  const emailWrap = $('#fldEmailWrap');
-  const errName = $('#errName');
-  const errEmail = $('#errEmail');
-  const errContact = $('#errContact');
-
-  let selectedType = ENQUIRY_TYPES[0];
-
-  if (typesHost) {
-    typesHost.innerHTML = ENQUIRY_TYPES.map(
-      (type, idx) =>
-        `<button type="button" class="${idx === 0 ? 'is-on' : ''}" aria-pressed="${idx === 0}" data-type="${type}">${type}</button>`,
-    ).join('');
-
-    typesHost.querySelectorAll('button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedType = btn.dataset.type;
-        typesHost.querySelectorAll('button').forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-on', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-      });
-    });
-  }
-
-  const resetErrors = () => {
-    [nameWrap, phoneWrap, emailWrap].forEach((w) => w?.classList.remove('has-err'));
-    if (errName) errName.textContent = '';
-    if (errEmail) errEmail.textContent = '';
-    if (errContact) errContact.textContent = '';
-  };
-
-  const openPanel = () => {
-    if (!panel) return;
-    panel.classList.add('is-open');
-    panel.setAttribute('aria-hidden', 'false');
-    updateFab();
-    setTimeout(() => nameInput?.focus(), 250);
-  };
-
-  const closePanel = () => {
-    if (!panel) return;
-    panel.classList.remove('is-open');
-    panel.setAttribute('aria-hidden', 'true');
-    updateFab();
-    setTimeout(() => {
-      if (form) form.hidden = false;
-      if (doneBox) doneBox.hidden = true;
-      resetErrors();
-    }, 350);
-  };
-
-  openBtn?.addEventListener('click', openPanel);
-  closeBtn?.addEventListener('click', closePanel);
-  scrim?.addEventListener('click', closePanel);
-  doneClose?.addEventListener('click', closePanel);
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && panel?.classList.contains('is-open')) {
-      closePanel();
-    }
-  });
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    resetErrors();
-
-    const name = nameInput?.value.trim() || '';
-    const phone = phoneInput?.value.trim() || '';
-    const email = emailInput?.value.trim() || '';
-    const siteLocation = locationInput?.value.trim() || '';
-    const message = msgInput?.value.trim() || '';
-
-    let valid = true;
-    if (!name) {
-      valid = false;
-      nameWrap?.classList.add('has-err');
-      if (errName) errName.textContent = 'Please tell us your name';
-    }
-    if (!phone && !email) {
-      valid = false;
-      phoneWrap?.classList.add('has-err');
-      emailWrap?.classList.add('has-err');
-      if (errContact) errContact.textContent = 'A phone number or email, so we can reply';
-    }
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-      valid = false;
-      emailWrap?.classList.add('has-err');
-      if (errEmail) errEmail.textContent = 'That email doesn’t look right';
-    }
-    if (!valid) return;
-
-    const body = [
-      `Name: ${name}`,
-      `Phone: ${phone || '—'}`,
-      `Email: ${email || '—'}`,
-      `Project: ${selectedType}`,
-      `Location: ${siteLocation || '—'}`,
-      '',
-      message,
-    ].join('\n');
-
-    const subject = `Project enquiry — ${selectedType} — ${name}`;
-    const mailUrl = `mailto:designtechennai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    form.hidden = true;
-    if (doneBox) doneBox.hidden = false;
-    window.location.href = mailUrl;
-  });
-
-  const fab = $('#backToTop');
-  const fabRing = $('#fabRing');
-  function updateFab() {
-    if (!fab) return;
-    const work = $('#work');
-    const threshold = work ? work.offsetTop - window.innerHeight * 0.25 : window.innerHeight;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    const drawerOpen = panel?.classList.contains('is-open');
-    fab.classList.toggle('is-in', window.scrollY > threshold && !drawerOpen);
-    if (fabRing) {
-      fabRing.style.strokeDashoffset = String(100 - ratio * 100);
-    }
-  }
-
-  window.addEventListener('scroll', updateFab, { passive: true });
-  window.addEventListener('resize', updateFab, { passive: true });
-  fab?.addEventListener('click', () => {
-    beforeNavigate?.();
-    scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-  updateFab();
-}
-
-/** Wire smooth anchor scrolling, theme toggle, and mobile navigation drawer (idempotent). */
-export function wireNavigation() {
-  if (navWired) return;
-  navWired = true;
-
-  const themeBtn = $('#themeBtn');
-  const themeLabel = $('#themeLabel');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  const syncThemeUI = (theme) => {
-    const isDark = theme === 'dark';
-    document.documentElement.dataset.theme = theme;
-    if (themeMeta) themeMeta.content = isDark ? '#0b0b0a' : '#ffffff';
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
-  };
-
-  syncThemeUI(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-
-  themeBtn?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    syncThemeUI(next);
-    try {
-      localStorage.setItem('dt_theme', next);
-    } catch {
-      // Ignore storage errors in restricted contexts.
-    }
-  });
-
-  const colorSchemeMedia = matchMedia('(prefers-color-scheme: dark)');
-  colorSchemeMedia.addEventListener?.('change', (e) => {
-    try {
-      if (!localStorage.getItem('dt_theme')) {
-        syncThemeUI(e.matches ? 'dark' : 'light');
-      }
-    } catch {
-      syncThemeUI(e.matches ? 'dark' : 'light');
-    }
-  });
-
-  const menuBtn = $('#menuBtn');
-  const mobileNav = $('#mobileNav');
-
-  const closeMenu = () => {
-    if (!menuBtn || !mobileNav) return;
-    mobileNav.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
-  };
-
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const open = mobileNav.hidden;
-      mobileNav.hidden = !open;
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-  }
-
-  document.querySelectorAll('[data-go]').forEach((a) =>
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeMenu();
-      beforeNavigate?.();
-      const behavior = reduceMotion ? 'auto' : 'smooth';
-      const target = a.dataset.go;
-      if (target === 'top') scrollTo({ top: 0, behavior });
-      else $(target)?.scrollIntoView({ behavior });
-    }),
-  );
+  wireBackToTop();
 }
 
 /** Wire scroll-triggered reveals, number counters, and navigation links. */
