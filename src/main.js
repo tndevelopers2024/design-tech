@@ -22,7 +22,7 @@ import {
   enableNoGLFallback,
   setBeforeNavigate,
   wireSections,
-} from './ui/sections.js?v=30';
+} from './ui/sections.js?v=31';
 import { $, progress, reduceMotion, tick } from './utils/dom.js';
 
 export async function main() {

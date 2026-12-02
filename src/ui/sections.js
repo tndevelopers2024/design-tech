@@ -112,6 +112,7 @@ function renderProjectList(categoryId = 'all') {
     .map((p, idx) => {
       const open = idx === 0;
       const panelId = `proj-panel-${p.id}`;
+      const [cover] = p.images;
       return `
       <article class="proj-item${open ? ' is-open' : ''}">
         <button class="proj-trigger" type="button" aria-expanded="${open}" aria-controls="${panelId}">
@@ -129,6 +130,12 @@ function renderProjectList(categoryId = 'all') {
           </div>
         </button>
         <div class="proj-panel" id="${panelId}"${open ? '' : ' hidden'}>
+          ${cover ? `
+            <div class="proj-preview">
+              <img src="${cover.src}" alt="${cover.alt}" ${imgSizeAttrs(cover.src)}
+                ${cover.coverPosition ? `style="object-position: ${cover.coverPosition}"` : ''}
+                loading="lazy" decoding="async">
+            </div>` : ''}
           <p class="proj-summary">${p.summary}</p>
           <div class="proj-status">${p.status}</div>
           <dl class="proj-facts">

@@ -1204,3 +1204,19 @@ html:has(.project-viewer[open]) {
     margin-inline: auto;
   }
 }
+
+.proj-preview {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+}
+
+.proj-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
