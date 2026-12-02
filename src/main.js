@@ -1,33 +1,35 @@
 import * as THREE from 'three';
 import { NK, INTRO_FROM, createCameraPath } from './config/cameraPath.js';
 import { PORTFOLIO_SHOTS, CHAPTERS } from './data/portfolio.js';
-import { createRenderer, enableNoGLFallback } from './engine/renderer.js';
+import { getPixelRatio } from './config/quality.js?v=28';
+import { createRenderer } from './engine/renderer.js?v=28';
 import { createTextures } from './engine/textures.js';
 import { createSky } from './engine/sky.js';
-import { createPostProcessing } from './engine/postprocessing.js';
+import { createPostProcessing } from './engine/postprocessing.js?v=28';
 import { createMaterials, noAO } from './scene/materials.js';
 import { createGeometryHelpers } from './scene/geometry.js';
 import { buildTerrain } from './scene/terrain.js';
 import { createVegetationBuilders } from './scene/vegetation.js';
-import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js';
+import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js?v=28';
 import { buildInteriors } from './scene/interiors.js';
 import { buildLandscape } from './scene/landscape.js';
 import { buildLighting } from './scene/lighting.js';
 import { buildWordmark3D } from './scene/wordmark.js';
-import { startIntro } from './ui/intro.js';
-import { setupScrollWalkthrough } from './ui/scroll.js';
+import { startIntro } from './ui/intro.js?v=19';
+import { setupScrollWalkthrough } from './ui/scroll.js?v=28';
 import {
   buildFrames,
-  renderStaticSections,
+  enableNoGLFallback,
   setBeforeNavigate,
-  wireNavigation,
   wireSections,
-} from './ui/sections.js';
+} from './ui/sections.js?v=30';
 import { $, progress, reduceMotion, tick } from './utils/dom.js';
 
-async function main() {
-  renderStaticSections();
-  wireNavigation();
+export async function main() {
+  if (!globalThis.gsap || !globalThis.ScrollTrigger) {
+    enableNoGLFallback();
+    return;
+  }
 
   let introSeen = false;
   try {
@@ -57,10 +59,15 @@ async function main() {
   }
 
   const { renderer, maxAniso } = glContext;
+  // Keep the gallery framing consistent across portrait and landscape devices.
+  const stillWidth = Math.min(1920, Math.max(1, canvas.clientWidth, canvas.clientHeight));
+  const stillHeight = Math.max(1, Math.round(stillWidth * 10 / 16));
+  renderer.setDrawingBufferSize(stillWidth, stillHeight, getPixelRatio(stillWidth, stillHeight));
+
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0xdde2dd, 0.0042);
 
-  const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.06, 1200);
+  const camera = new THREE.PerspectiveCamera(38, stillWidth / stillHeight, 0.06, 1200);
   const root = new THREE.Group();
   scene.add(root);
 
@@ -107,6 +114,10 @@ async function main() {
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   for (const s of PORTFOLIO_SHOTS) {
+    if (renderer.getContext().isContextLost()) {
+      enableNoGLFallback();
+      return;
+    }
     camera.position.set(...s.p);
     camera.lookAt(...s.t);
     camera.fov = s.f;
@@ -123,16 +134,19 @@ async function main() {
   stripStillsPasses(root, mat, liveGlass, envMats);
 
   const reflector = root.userData.refl;
+  const bufferSize = new THREE.Vector2();
   function sizeWalkthrough() {
-    const ratio = Math.min(1, devicePixelRatio, Math.sqrt(1500000 / (innerWidth * innerHeight)));
-    camera.aspect = innerWidth / innerHeight;
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    const ratio = Math.min(1, devicePixelRatio, Math.sqrt(1500000 / (width * height)));
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setDrawingBufferSize(innerWidth, innerHeight, ratio);
-    composer.setPixelRatio(ratio);
-    composer.setSize(innerWidth, innerHeight);
+    renderer.setDrawingBufferSize(width, height, ratio);
+    renderer.getDrawingBufferSize(bufferSize);
+    composer.setSize(bufferSize.x, bufferSize.y);
     reflector?.getRenderTarget().setSize(
-      Math.max(1, Math.round(innerWidth * ratio * 0.4)),
-      Math.max(1, Math.round(innerHeight * ratio * 0.4)),
+      Math.max(1, Math.round(bufferSize.x * 0.4)),
+      Math.max(1, Math.round(bufferSize.y * 0.4)),
     );
   }
   sizeWalkthrough();
@@ -174,7 +188,6 @@ async function main() {
   const camP = new THREE.Vector3();
   const camT = new THREE.Vector3();
   const rail = $('#rail');
-  const cameraLabel = $('#cam');
   const poolBounds = reflector && new THREE.Box3().setFromObject(reflector);
   const frustum = new THREE.Frustum();
   const viewProjection = new THREE.Matrix4();
@@ -201,7 +214,8 @@ async function main() {
 
     camera.position.copy(camP);
     camera.lookAt(camT);
-    camera.fov = THREE.MathUtils.damp(camera.fov, fov, 14, dt);
+    const portraitFit = THREE.MathUtils.clamp(Math.sqrt(1 / camera.aspect), 1, 1.35);
+    camera.fov = THREE.MathUtils.damp(camera.fov, fov * portraitFit, 14, dt);
     camera.updateProjectionMatrix();
 
     const inside = camP.x > -9 && camP.x < 12.2 && camP.z > -6 && camP.z < 7.1 && camP.y < 8 ? 1 : 0;
@@ -239,7 +253,7 @@ async function main() {
 
     composer.render(dt);
 
-    // Update floating architectural captions and HUD telemetry
+    // Update floating architectural captions and chapter progress.
     const f = state.p * NK;
     for (const c of caps) {
       let d = Math.abs(f - c.k);
@@ -268,12 +282,11 @@ async function main() {
       ticks.forEach((t, i) => t.classList.toggle('on', i === ch));
     }
 
-    const label = `${Math.round(18 / Math.tan((camera.fov * Math.PI) / 360))}mm · ${camP.x.toFixed(1)} ${camP.y.toFixed(1)} ${camP.z.toFixed(1)}`;
-    if (cameraLabel.textContent !== label) cameraLabel.textContent = label;
   }
 
   renderer.setAnimationLoop(frame);
-  addEventListener('resize', sizeWalkthrough);
+  const viewportObserver = new ResizeObserver(sizeWalkthrough);
+  viewportObserver.observe(canvas);
 
   setupScrollWalkthrough({ state, clock, frame, renderer });
   wireSections();
@@ -288,6 +301,13 @@ async function main() {
     if (!state.introDone) tl.progress(1);
   });
 
+  canvas.addEventListener('webglcontextlost', () => {
+    viewportObserver.disconnect();
+    renderer.setAnimationLoop(null);
+    tl.kill();
+    enableNoGLFallback();
+  }, { once: true });
+
   window.__dt = {
     skip: () => tl.progress(1),
     setP: (p) => {
@@ -296,10 +316,3 @@ async function main() {
     render: () => frame(),
   };
 }
-
-main().catch((err) => {
-  console.error(err);
-  enableNoGLFallback();
-  renderStaticSections();
-  wireNavigation();
-});

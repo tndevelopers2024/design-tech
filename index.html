@@ -3,11 +3,56 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>Design Tech — Architects, Interior Designers &amp; Management Consultants</title>
-  <meta name="description" content="Design Tech (Est. 1991, Chennai). Architecture, interior design and project management across South India — residential, healthcare, convention, sacred, and industrial spaces.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Architects &amp; Interior Designers in Chennai | Design Tech</title>
+  <meta name="description" content="Design Tech (Est. 1991, Chennai) delivers residential, hospital, convention, sacred, and commercial architecture, interiors, and turnkey builds across India.">
+  <link rel="canonical" href="https://designtechchennai.com/">
+  <meta property="og:title" content="Architects &amp; Interior Designers in Chennai | Design Tech">
+  <meta property="og:description" content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991. Explore the Aranya House 3D walkthrough.">
+  <meta property="og:image" content="https://designtechchennai.com/assets/og-image.jpg">
+  <meta property="og:url" content="https://designtechchennai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Design Tech">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architects &amp; Interior Designers in Chennai | Design Tech">
+  <meta name="twitter:description" content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991.">
+  <meta name="twitter:image" content="https://designtechchennai.com/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon.ico?v=22" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=22">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=22">
+  <link rel="manifest" href="site.webmanifest?v=22">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ArchitectureFirm",
+      "name": "Design Tech",
+      "url": "https://designtechchennai.com/",
+      "logo": "https://designtechchennai.com/assets/icon-512.png?v=22",
+      "image": "https://designtechchennai.com/assets/design-tech-logo.jpg",
+      "foundingDate": "1991",
+      "email": "designtechennai@gmail.com",
+      "telephone": "+91-44-4201-0687",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "GC, Srivari Apartments, Saidapet",
+        "addressLocality": "Chennai",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "600015",
+        "addressCountry": "IN"
+      },
+      "areaServed": ["Tamil Nadu", "Kerala", "Andhra Pradesh", "Karnataka", "New Delhi"],
+      "founder": [
+        { "@type": "Person", "name": "Ar. Sarath Chandrakanth" },
+        { "@type": "Person", "name": "Ar. Selvayalini Chandrakanth" }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/designtechennai",
+        "https://www.instagram.com/designtech_chennai/",
+        "https://www.linkedin.com/company/design-tech-chennai/"
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -24,7 +69,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css?v=17">
+  <link rel="stylesheet" href="src/styles/main.css?v=32">
+  <link rel="stylesheet" href="src/styles/pages.css?v=35">
   <script type="importmap">
     {
       "imports": {
@@ -33,16 +79,16 @@
       }
     }
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 
 <body class="locked">
 
   <div id="loader" role="status" aria-live="polite" aria-label="Loading Design Tech studio experience">
     <svg class="lmark logo" viewBox="0 0 517 517" aria-hidden="true">
-      <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-      <path class="lr" d="M385 250H517L385 517Z" />
+      <use class="lk" href="assets/favicon.svg?v=22#ink" />
+      <use class="lr" href="assets/favicon.svg?v=22#accent" />
     </svg>
     <div class="loader-track">
       <div class="bar"><i id="lbar"></i></div>
@@ -51,47 +97,60 @@
         <span class="lpct" id="lpct">00%</span>
       </div>
     </div>
+    <button type="button" id="loaderSkip" style="margin-top:16px;background:none;border:1px solid currentColor;color:inherit;padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.75;">Skip</button>
   </div>
+  <script>
+    (function () {
+      var dismiss = function () {
+        var l = document.getElementById('loader');
+        if (l) l.classList.add('gone');
+        document.body.classList.remove('locked');
+      };
+      var btn = document.getElementById('loaderSkip');
+      if (btn) btn.addEventListener('click', dismiss);
+      setTimeout(dismiss, 6000);
+    })();
+  </script>
 
   <canvas id="gl"></canvas>
   <div class="veil"></div>
 
   <div id="introLogo">
-    <svg class="logo" viewBox="0 0 517 517">
-      <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-      <path class="lr" d="M385 250H517L385 517Z" />
+    <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
+      <use class="lk" href="assets/favicon.svg?v=22#ink" />
+      <use class="lr" href="assets/favicon.svg?v=22#accent" />
     </svg>
     <div class="wordmark" id="wm"></div>
     <div class="tagline" id="tg">Architects &nbsp;|&nbsp; Interior Designers &nbsp;|&nbsp; Management Consultants</div>
     <div class="tagline founders" id="tf">Ar. Sarath Chandrakanth &amp; Ar. Selvayalini Chandrakanth &nbsp;·&nbsp; Est. 1991 &nbsp;·&nbsp; 35 Years</div>
   </div>
 
-  <header class="nav" id="nav">
+  <header class="nav nav-transparent" id="nav">
     <a class="brand" href="#top" data-go="top">
-      <svg class="logo" viewBox="0 0 517 517">
-        <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-        <path class="lr" d="M385 250H517L385 517Z" />
+      <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
+        <use class="lk" href="assets/favicon.svg?v=22#ink" />
+        <use class="lr" href="assets/favicon.svg?v=22#accent" />
       </svg>
       <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
     </a>
     <div class="nav-actions">
       <nav class="links" aria-label="Primary navigation">
-        <a href="portfolio.html">Portfolio</a>
-        <a href="services.html">Services</a>
-        <a href="about.html">About</a>
-        <a href="studio.html">Studio</a>
-        <a href="contact.html">Contact</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="services">Services</a>
+        <a href="about">About</a>
+        <a href="studio">Studio</a>
+        <a href="contact">Contact</a>
       </nav>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </div>
   </header>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="services.html">Services</a>
-    <a href="about.html">About</a>
-    <a href="studio.html">Studio</a>
-    <a href="contact.html">Contact</a>
+    <a href="portfolio">Portfolio</a>
+    <a href="services">Services</a>
+    <a href="about">About</a>
+    <a href="studio">Studio</a>
+    <a href="contact">Contact</a>
   </nav>
 
   <button id="skip">Skip intro</button>
@@ -106,14 +165,36 @@
         <span data-c="3">Overview</span>
       </div>
     </div>
-    <div class="meta" id="meta">Aranya House · Concept<br><span id="cam">35mm · f/8 · 18:42 IST</span></div>
   </div>
+
+  <section class="sec page-hero home-hero" aria-labelledby="homeHeroTitle">
+    <div class="wrap">
+      <div class="hero-banner">
+        <div class="hero-banner-copy">
+          <div class="hero-crumb">Est. 1991 · 35 Years · New Delhi → Chennai</div>
+          <h1 class="h1 page-hero-title" id="homeHeroTitle">Building your <i>dreams</i><br>into reality.</h1>
+          <p class="lead page-hero-lead">Architecture · Interior Design · Project Management</p>
+          <div class="hero-actions">
+            <a class="hero-btn hero-btn-primary" href="portfolio">View Portfolio</a>
+            <a class="hero-btn hero-btn-secondary" href="#studio">About the Studio</a>
+          </div>
+        </div>
+        <div class="hero-banner-media">
+          <img src="assets/images/render-0.webp" width="1920" height="1080" alt="Aranya House architectural concept seen across its reflecting pool" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="caps" id="caps">
     <div class="cap hero" data-k="0">
       <div class="eb">Est. 1991 · 35 Years · New Delhi → Chennai</div>
-      <h2>Building your <i>dreams</i><br>into reality.</h2>
+      <h1>Building your <i>dreams</i><br>into reality.</h1>
       <div class="sub"><span>Architecture</span><span>Interior Design</span><span>Project Management</span></div>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="portfolio">View Portfolio</a>
+        <a class="hero-btn hero-btn-secondary" href="#studio">About the Studio</a>
+      </div>
     </div>
     <div class="cap" data-k="1">
       <div class="eb">01 — Exterior</div>
@@ -187,82 +268,25 @@
 
   <div id="story"></div>
 
-  <section class="sec" id="work">
-    <div class="wrap scales" id="scales">
-      <div class="label rv">Different scales · diverse typologies · one vision</div>
-      <ol class="scale-list" id="scaleList"></ol>
-    </div>
-
-    <div class="plate" id="plateTop"></div>
-
-    <div class="wrap work-head">
-      <div>
-        <div class="label rv">Selected Work</div>
-        <h2 class="h1 rv" style="margin-top:28px">Spaces, people,<br><i>communities</i>.</h2>
-      </div>
-      <p class="lead rv">Since 1991, Design Tech has delivered landmark projects for families, faiths, students, patients, athletes, and industries—from convention centres and super-speciality hospitals to sacred spaces and residences across India.</p>
-    </div>
-
-    <div class="wrap case-studies" id="caseStudies"></div>
-
-    <div class="plate" id="plateMid"></div>
-
-    <div id="frames"></div>
-
-    <div class="wrap archive" id="archive">
-      <div class="archive-layout">
-        <div class="archive-intro">
-          <div class="label rv">Project Portfolio</div>
-          <h3 class="h1 rv">Built &amp; ongoing<br><i>commissions</i>.</h3>
-          <p class="lead rv">Landmark convention complexes, super-speciality hospitals, sacred spaces, industrial campuses, and private residences across India.</p>
-          <div class="archive-count rv" id="projCount">14 Commissions</div>
-          <div class="proj-filters rv" id="projFilters" role="tablist" aria-label="Filter projects by typology"></div>
-          <div class="cs-action rv">
-            <a class="firm-link" href="portfolio.html">Open full Portfolio page →</a>
-          </div>
+  <section class="sec studio studio-home" id="studio" aria-labelledby="studioTitle">
+    <div class="wrap">
+      <div class="studio-intro">
+        <div>
+          <div class="label rv">About Us</div>
+          <h2 class="h1 rv" id="studioTitle">Thirty-five years.<br><i>Two cities.</i><br>One vision.</h2>
+          <p class="lead rv">Formed in 1991 at New Delhi and headquartered in Chennai since 1996, Design Tech unites architectural graduates specializing in Construction Management and Interior Design to deliver lasting, functional environments.</p>
+          <a class="firm-link rv" href="about">More about Design Tech →</a>
         </div>
-        <div class="proj-list" id="projList"></div>
+        <figure class="studio-portrait">
+          <img src="assets/images/founders-portrait.webp" width="1086" height="1448" alt="Design Tech founders Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth" loading="lazy" decoding="async">
+          <figcaption>Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
-
-  <section class="sec services" id="services">
-    <div class="wrap">
-      <div class="label rv">Our Services</div>
-      <div class="services-head">
-        <h2 class="h1 rv">End-to-end <i>turnkey</i><br>consultancy &amp; build.</h2>
-        <p class="lead rv">Combining innovative design with cutting-edge engineering, we guide every commission from initial concept through construction and interior execution.</p>
-      </div>
-      <div class="services-grid" id="servicesGrid"></div>
-
-      <div class="process-wrap">
-        <div class="label rv">How we deliver</div>
-        <ol class="process-grid" id="processGrid"></ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec typ">
-    <div class="wrap typ-layout">
-      <div class="typ-intro">
-        <div class="label rv">Typologies</div>
-        <h2 class="h1 rv">Nothing too <i>small</i>.<br>Nothing too <i>large</i>.</h2>
-        <p class="lead rv">Across Tamil Nadu, Kerala, Andhra Pradesh, Karnataka, and New Delhi, the studio has designed for families, faiths, students, patients, athletes, and entire campuses.</p>
-      </div>
-      <div class="typ-grid" id="typ"></div>
-    </div>
-  </section>
-
-  <section class="sec studio" id="studio">
-    <div class="wrap">
-      <div class="label rv">About Us</div>
       <div class="studio-grid">
         <div class="studio-sticky">
-          <h2 class="h1 rv">Thirty-five years.<br><i>Two cities.</i><br>One vision.</h2>
-          <p class="lead rv" style="margin-top:40px">Formed in 1991 at New Delhi and headquartered in Chennai since 1996, Design Tech unites architectural graduates specializing in Construction Management and Interior Design to deliver lasting, functional environments.</p>
           <div class="studio-team rv">
             <div class="label">How we work</div>
-            <p class="lead" style="margin-top:18px">A studio of eight to ten architects at any time. Structural, MEP and specialist engineering is brought in from trusted external consultants — chosen for each project’s size, magnitude and complexity, so every client gets the best team rather than a fixed one.</p>
+            <p class="lead mt-note">A studio of eight to ten architects at any time. Structural, MEP and specialist engineering is brought in from trusted external consultants — chosen for each project’s size, magnitude and complexity, so every client gets the best team rather than a fixed one.</p>
             <p class="studio-coords">13.0213° N · 80.2231° E — Saidapet, Chennai</p>
           </div>
         </div>
@@ -298,6 +322,71 @@
     </div>
   </section>
 
+  <section class="sec" id="work">
+    <div class="wrap scales" id="scales">
+      <div class="label rv">Different scales · diverse typologies · one vision</div>
+      <ol class="scale-list" id="scaleList"></ol>
+    </div>
+
+    <div class="wrap work-head">
+      <div>
+        <div class="label rv">Selected Work</div>
+        <h2 class="h1 rv mt-heading-md">Spaces, people,<br><i>communities</i>.</h2>
+      </div>
+      <p class="lead rv">Since 1991, Design Tech has delivered landmark projects for families, faiths, students, patients, athletes, and industries—from convention centres and super-speciality hospitals to sacred spaces and residences across India.</p>
+    </div>
+
+    <div class="wrap case-studies" id="caseStudies"></div>
+
+    <section class="render-stack" id="render-stack" aria-label="Material study and Aranya House renders">
+      <div class="plate" id="plateMid"></div>
+      <div id="frames"></div>
+    </section>
+
+    <div class="wrap archive" id="archive">
+      <div class="archive-layout">
+        <div class="archive-intro">
+          <div class="label rv">Project Portfolio</div>
+          <h3 class="h1 rv">Built &amp; ongoing<br><i>commissions</i>.</h3>
+          <p class="lead rv">Landmark convention complexes, super-speciality hospitals, sacred spaces, industrial campuses, and private residences across India.</p>
+          <div class="archive-count rv" id="projCount"></div>
+          <div class="proj-filters rv" id="projFilters" role="tablist" aria-label="Filter projects by typology"></div>
+          <div class="cs-action rv">
+            <a class="firm-link" href="portfolio">Open full Portfolio page →</a>
+          </div>
+        </div>
+        <div class="proj-list" id="projList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec services" id="services">
+    <div class="wrap">
+      <div class="label rv">Our Services</div>
+      <div class="services-head">
+        <h2 class="h1 rv">End-to-end <i>turnkey</i><br>consultancy &amp; build.</h2>
+        <p class="lead rv">Combining innovative design with cutting-edge engineering, we guide every commission from initial concept through construction and interior execution.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+
+      <div class="process-wrap">
+        <div class="label rv">How we deliver</div>
+        <ol class="process-grid" id="processGrid"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec typ">
+    <div class="wrap typ-layout">
+      <div class="typ-intro">
+        <div class="label rv">Typologies</div>
+        <h2 class="h1 rv">Nothing too <i>small</i>.<br>Nothing too <i>large</i>.</h2>
+        <p class="lead rv">Across Tamil Nadu, Kerala, Andhra Pradesh, Karnataka, and New Delhi, the studio has designed for families, faiths, students, patients, athletes, and entire campuses.</p>
+      </div>
+      <div class="typ-grid" id="typ"></div>
+    </div>
+  </section>
+
   <section class="sec philo">
     <div class="wrap">
       <div class="label rv">Our Philosophy</div>
@@ -315,10 +404,11 @@
 
   <section class="sec practices" id="practices">
     <div class="wrap">
+      <h2 class="sr-only">Group Practices</h2>
       <div class="firms">
         <article class="firm rv">
           <figure class="firm-media">
-            <img src="assets/images/practice-architecture.jpg" alt="Contemporary board-formed concrete and sandstone courtyard pavilion reflecting golden-hour light for Design Tech architectural consultancy" loading="lazy" decoding="async">
+            <img src="assets/images/practice-architecture.webp" alt="Contemporary board-formed concrete and sandstone courtyard pavilion reflecting golden-hour light for Design Tech architectural consultancy" width="1376" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="firm-body">
             <div class="label">Architecture</div>
@@ -333,7 +423,7 @@
         </article>
         <article class="firm rv">
           <figure class="firm-media">
-            <img src="assets/images/practice-interiors.jpg" alt="Bespoke fluted teak cabinetry, travertine dining table, and lime plaster interior crafted by Design Tech Projects" loading="lazy" decoding="async">
+            <img src="assets/images/practice-interiors.webp" alt="Bespoke fluted teak cabinetry, travertine dining table, and lime plaster interior crafted by Design Tech Projects" width="1376" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="firm-body">
             <div class="label">Interiors</div>
@@ -348,7 +438,7 @@
         </article>
         <article class="firm rv">
           <figure class="firm-media">
-            <img src="assets/images/practice-commercial.jpg" alt="Glass-enclosed commercial boardroom with ribbed oak acoustic baffles, terrazzo flooring, and blackened steel mullions by DC Executions" loading="lazy" decoding="async">
+            <img src="assets/images/practice-commercial.webp" alt="Glass-enclosed commercial boardroom with ribbed oak acoustic baffles, terrazzo flooring, and blackened steel mullions by DC Executions" width="1376" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="firm-body">
             <div class="label">Commercial</div>
@@ -365,14 +455,14 @@
     </div>
   </section>
 
-  <section class="sec people">
+  <section class="sec people home-leadership" id="leadership" aria-labelledby="leadershipTitle">
     <div class="wrap">
-      <div class="label rv">Leadership</div>
+      <h2 class="h1 rv" id="leadershipTitle">Leadership</h2>
       <div class="founders-banner">
-        <blockquote class="founders-quote rv">“Every great space and design <i>has a vision</i>.”</blockquote>
+        <blockquote class="founders-quote rv">“Every great space and design has a vision.”</blockquote>
         <figure class="founders-figure rv">
-          <div class="founders-photo" data-frame>
-            <img src="assets/images/founders.jpg" alt="Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders of Design Tech" loading="lazy" decoding="async">
+          <div class="founders-photo">
+            <img src="assets/images/founders-portrait.webp" alt="Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders of Design Tech" width="1086" height="1448" loading="lazy" decoding="async">
           </div>
           <figcaption>
             <span>Ar. Selvayalini Chandrakanth &amp; Ar. Sarath Chandrakanth</span>
@@ -382,25 +472,22 @@
       </div>
       <div class="pgrid">
         <div class="person rv">
-          <div class="mono">SC</div>
           <div>
-            <h4>Ar. Sarath Chandrakanth</h4>
+            <h3>Ar. Sarath Chandrakanth</h3>
             <div class="r">Founder · Design Tech</div>
             <p>Leads civic, hospital, sacred, and industrial commissions.</p>
           </div>
         </div>
         <div class="person rv">
-          <div class="mono">SY</div>
           <div>
-            <h4>Ar. Selvayalini Chandrakanth</h4>
+            <h3>Ar. Selvayalini Chandrakanth</h3>
             <div class="r">Co-Founder · DT Projects &amp; DC Executions</div>
             <p>Guides interiors, material palettes, and turnkey execution.</p>
           </div>
         </div>
         <div class="person rv">
-          <div class="mono">DC</div>
           <div>
-            <h4>Ar. Dipen Chandrakanth</h4>
+            <h3>Ar. Dipen Chandrakanth</h3>
             <div class="r">Partner · DC Executions</div>
             <p>Leads technical design-build execution for commercial interiors.</p>
           </div>
@@ -412,40 +499,48 @@
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="label rv">Begin a project</div>
-      <h2 class="h1 rv" style="margin-top:30px">Let’s build<br><i>together</i>.</h2>
+      <h2 class="h1 rv mt-heading-lg">Let’s build<br><i>together</i>.</h2>
       <div class="cta-row rv">
-        <a class="cta" href="contact.html">
+        <a class="cta" href="contact">
           <span>Send an enquiry</span><span>→</span>
         </a>
-        <a class="cta cta-ghost" href="mailto:designtechennai@gmail.com">
-          <span>designtechennai@gmail.com</span><span>↗</span>
+        <a class="cta cta-ghost" href="https://wa.me/919840334666?text=Hello%20Design%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp Studio</span>
         </a>
-        <a class="cta cta-ghost" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">
-          <span>@designtech_chennai</span><span>↗</span>
+        <a class="cta cta-ghost" href="mailto:designtechennai@gmail.com">
+          <span>designtechennai@gmail.com</span>
+        </a>
+        <a class="cta cta-ghost" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener noreferrer">
+          <span>@designtech_chennai</span>
         </a>
       </div>
       <div class="cgrid">
         <div class="rv">
-          <h5>Studio Address</h5>
-          <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu<br><a href="https://www.google.com/maps/search/?api=1&query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener" style="color:var(--brass)">Open in Maps →</a></p>
+          <h3>Studio Address</h3>
+          <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu<br><a class="text-brass" href="https://www.google.com/maps/search/?api=1&query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener noreferrer">Open in Maps →</a></p>
         </div>
         <div class="rv">
-          <h5>Direct Contact</h5>
-          <p><a href="tel:+914442010687">+91 44 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a href="mailto:designtechennai@gmail.com" style="color:var(--brass)">designtechennai@gmail.com</a></p>
+          <h3>Direct Contact</h3>
+          <p><a href="tel:+914442010687">+91 44 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a class="text-brass" href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
         </div>
         <div class="rv">
-          <h5>Follow &amp; Regions</h5>
-          <p><a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">@designtech_chennai ↗</a><br>Tamil Nadu · Kerala · Andhra Pradesh · Karnataka · New Delhi</p>
+          <h3>Follow &amp; Regions</h3>
+          <p>
+            <a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+            <a href="https://www.facebook.com/designtechennai" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+            <a href="https://www.linkedin.com/company/design-tech-chennai/" target="_blank" rel="noopener noreferrer">LinkedIn</a><br>
+            Tamil Nadu · Kerala · Andhra Pradesh · Karnataka · New Delhi
+          </p>
         </div>
         <div class="rv">
-          <h5>Careers</h5>
-          <p>Architects, interns &amp; draftspersons — portfolio first.<br><a href="contact.html#careers" style="color:var(--brass)">Send portfolio →</a></p>
+          <h3>Careers</h3>
+          <p>Architects, interns &amp; draftspersons — portfolio first.<br><a class="text-brass" href="contact#careers">Send portfolio →</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
+  <footer id="footer">
     <span>© Design Tech · GC, Srivari Apartments, Saidapet, Chennai 600 015</span>
     <span>Building your dreams into reality — Est. 1991</span>
   </footer>
@@ -483,7 +578,19 @@
       });
     }
   </script>
-  <script type="module" src="src/main.js"></script>
+  <script type="module">
+    import { enableNoGLFallback, renderStaticSections, wireNavigation } from './src/ui/sections.js?v=30';
+
+    renderStaticSections();
+    wireNavigation();
+
+    import('./src/main.js?v=31')
+      .then(({ main }) => main())
+      .catch((error) => {
+        console.error(error);
+        enableNoGLFallback();
+      });
+  </script>
 </body>
 
 </html>

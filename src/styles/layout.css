@@ -9,6 +9,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px clamp(20px, 4vw, 56px);
+  padding-top: calc(16px + var(--safe-top));
+  padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
   opacity: 0;
 }
 
@@ -21,6 +24,23 @@
   background: linear-gradient(to bottom, var(--surface) 62%, var(--nav-grad-mid) 82%, transparent);
 }
 
+.nav-transparent::before {
+  content: none;
+}
+
+.nav-transparent.is-scrolled {
+  --foreground: #151513;
+  --mute: #30302c;
+  --surface: #fff;
+  --line: rgba(21, 21, 19, .18);
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.nav-transparent.is-scrolled :is(.links, .menu-btn, .brand small) {
+  font-weight: 700;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -29,6 +49,7 @@
 }
 
 .brand svg {
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
 }
@@ -136,9 +157,13 @@
 
 .mobile-nav {
   position: fixed;
-  top: 76px;
-  left: 20px;
-  right: 20px;
+  top: var(--nav-clearance);
+  left: var(--page-inset-left);
+  right: var(--page-inset-right);
+  max-height: calc(100vh - var(--nav-clearance) - var(--safe-bottom) - 12px);
+  max-height: calc(100dvh - var(--nav-clearance) - var(--safe-bottom) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 55;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -155,6 +180,10 @@
 }
 
 .mobile-nav a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font: 600 13px/1 var(--sans);
@@ -169,8 +198,9 @@
 
 #skip {
   position: fixed;
-  right: clamp(20px, 4vw, 40px);
-  bottom: 78px;
+  right: max(clamp(20px, 4vw, 40px), env(safe-area-inset-right, 0px));
+  bottom: calc(78px + var(--safe-bottom));
+  min-height: 44px;
   z-index: 55;
   font: 600 11px/1 var(--sans);
   letter-spacing: .22em;
@@ -194,7 +224,7 @@
   position: fixed;
   left: clamp(20px, 4vw, 56px);
   right: calc(clamp(20px, 4vw, 40px) + 116px);
-  bottom: 24px;
+  bottom: calc(24px + var(--safe-bottom));
   z-index: 45;
   display: flex;
   align-items: flex-end;
@@ -257,12 +287,12 @@
 }
 
 .cap {
-  --caption-gutter: clamp(20px, 6vw, 96px);
+  --caption-gutter: max(var(--page-inset-left), var(--page-inset-right));
   --caption-padding: clamp(16px, 2.4vw, 32px);
   --caption-width: 584px;
   position: absolute;
   left: var(--caption-gutter);
-  bottom: clamp(110px, 18vh, 190px);
+  bottom: calc(clamp(110px, 18vh, 190px) + var(--safe-bottom));
   max-width: min(var(--caption-width), calc(100vw - 2 * var(--caption-gutter)));
   padding: var(--caption-padding);
   opacity: 0;
@@ -296,11 +326,6 @@
   }
 }
 
-.nogl .cap {
-  padding: 0;
-  visibility: visible;
-}
-
 .cap.right {
   left: auto;
   right: var(--caption-gutter);
@@ -328,13 +353,15 @@
   background: var(--brass);
 }
 
-.cap h2 {
+.cap h2,
+.cap.hero h1 {
   font: 600 clamp(30px, 3.2vw, 48px)/1.08 var(--sans);
   letter-spacing: -.01em;
   margin: 18px 0 16px;
 }
 
-.cap h2 i {
+.cap h2 i,
+.cap.hero h1 i {
   font-style: italic;
   color: var(--brass);
 }
@@ -350,11 +377,12 @@
 }
 
 .cap.hero {
-  bottom: clamp(100px, 15vh, 160px);
+  bottom: calc(clamp(100px, 15vh, 160px) + var(--safe-bottom));
   --caption-width: 924px;
 }
 
-.cap.hero h2 {
+.cap.hero h2,
+.cap.hero h1 {
   font-size: clamp(36px, 4.5vw, 66px);
   line-height: 1.05;
   margin: 20px 0 24px;
@@ -413,6 +441,7 @@
 .cap .spec {
   margin-top: 22px;
   display: flex;
+  flex-wrap: wrap;
   gap: 26px;
   font: 500 11px/1.6 var(--sans);
   letter-spacing: .18em;
@@ -435,7 +464,45 @@
 /* Story spacer */
 #story {
   position: relative;
-  height: 1420vh;
+  --story-length: 1420;
+  height: calc(var(--story-length) * 1vh);
+  height: calc(var(--story-length) * 1svh);
   z-index: 2;
   pointer-events: none;
+}
+
+.nogl :is(#gl, #hud, #story, #skip, #introLogo, .veil) {
+  display: none;
+}
+
+.nogl .nav,
+.nogl .caps,
+.nogl .cap {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.nogl .caps {
+  position: relative;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: calc(var(--nav-clearance) + 28px) var(--page-inset-right) 0 var(--page-inset-left);
+}
+
+.nogl .cap {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-height: none;
+  padding: 0 0 clamp(32px, 8vh, 100px);
+  text-align: left;
+  transform: none !important;
+}
+
+.nogl .cap .eb {
+  justify-content: flex-start;
+}
+
+.nogl .cap p {
+  margin-inline: 0;
 }

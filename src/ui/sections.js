@@ -1,17 +1,20 @@
 import { ARCHITECTURAL_PLATES, SCALES, TYPOLOGIES } from '../data/portfolio.js';
 import {
   CASE_STUDIES,
-  FEATURED_PROJECTS,
+  getAllPortfolioEntries,
+  getProjectById,
   PROCESS_STEPS,
   PROJECT_CATEGORIES,
   SERVICES,
-} from '../data/projects.js';
-import { $, reduceMotion } from '../utils/dom.js';
-import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js';
+} from '../data/projects.js?v=44';
+import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js';
+import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=24';
 
 export { setBeforeNavigate, wireNavigation };
 
 let interactiveWired = false;
+
+const PORTFOLIO_PROJECTS = getAllPortfolioEntries({ includeArchive: false });
 
 function renderScales() {
   const host = $('#scaleList');
@@ -63,13 +66,13 @@ function renderCaseStudies() {
             <p class="cs-body">${cs.body}</p>
             ${
               cs.id
-                ? `<div class="cs-action"><a class="firm-link" href="project.html?id=${encodeURIComponent(cs.id)}">View project dossier →</a></div>`
+                ? `<div class="cs-action"><a class="firm-link" href="project?id=${encodeURIComponent(cs.id)}">View project dossier →</a></div>`
                 : ''
             }
           </div>
           <div class="cs-media">
             <figure class="cs-fig" data-frame>
-              <img src="${lead.src}" alt="${lead.alt}" loading="lazy" decoding="async">
+              <img src="${lead.src}" alt="${lead.alt}" ${imgSizeAttrs(lead.src)} loading="lazy" decoding="async">
             </figure>
             ${
               rest.length > 0
@@ -78,7 +81,7 @@ function renderCaseStudies() {
                       .map(
                         (img) => `
                       <figure class="cs-fig" data-frame>
-                        <img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async">
+                        <img src="${img.src}" alt="${img.alt}" ${imgSizeAttrs(img.src)} loading="lazy" decoding="async">
                       </figure>`,
                       )
                       .join('')}
@@ -98,8 +101,8 @@ function renderProjectList(categoryId = 'all') {
 
   const items =
     categoryId === 'all'
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.category === categoryId);
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((p) => p.category === categoryId);
 
   if (countEl) {
     countEl.textContent = `${items.length} ${items.length === 1 ? 'Commission' : 'Commissions'}`;
@@ -140,7 +143,7 @@ function renderProjectList(categoryId = 'all') {
               .join('')}
           </dl>
           <div class="cs-action">
-            <a class="firm-link" href="project.html?id=${encodeURIComponent(p.id)}">View project dossier →</a>
+            <a class="firm-link" href="project?id=${encodeURIComponent(p.id)}">View project dossier →</a>
           </div>
         </div>
       </article>`;
@@ -178,7 +181,7 @@ function renderServices() {
       (s) => `
       <article class="sitem rv">
         <figure class="sitem-media">
-          <img src="${s.image}" alt="${s.alt}" loading="lazy" decoding="async">
+          <img src="${s.image}" alt="${s.alt}" ${imgSizeAttrs(s.image)} loading="lazy" decoding="async">
         </figure>
         <div class="sitem-body">
           <span class="si">${s.index}</span>
@@ -195,7 +198,7 @@ function renderServices() {
       (step) => `
       <li class="process-step rv">
         <span>${step.num}</span>
-        <h4>${step.title}</h4>
+        <h3>${step.title}</h3>
         <p>${step.description}</p>
       </li>`,
     ).join('');
@@ -206,7 +209,10 @@ function renderProjectFilters() {
   const host = $('#projFilters');
   if (!host) return;
 
-  host.innerHTML = PROJECT_CATEGORIES.map(
+  const categories = PROJECT_CATEGORIES.filter(
+    ({ id }) => id === 'all' || PORTFOLIO_PROJECTS.some((project) => project.category === id),
+  );
+  host.innerHTML = categories.map(
     (c, idx) =>
       `<button class="fbtn${idx === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === 0}" data-cat="${c.id}">${c.label}</button>`,
   ).join('');
@@ -231,7 +237,7 @@ export function buildTypologies() {
   if (!host) return;
   host.innerHTML = TYPOLOGIES.map(
     (t, i) =>
-      `<div class="trow rv"><span class="i">${String(i + 1).padStart(2, '0')}</span><h4>${t[0]}</h4><p>${t[1]}</p><span class="k">${t[2]}</span></div>`,
+      `<div class="trow rv"><span class="i">${String(i + 1).padStart(2, '0')}</span><h3>${t[0]}</h3><p>${t[1]}</p><span class="k">${t[2]}</span></div>`,
   ).join('');
 
   const rows = host.querySelectorAll('.trow');
@@ -260,18 +266,43 @@ export function renderStaticSections() {
   wireInteractiveControls();
 }
 
-/** Populate portfolio frame cards with captured 3D concept stills. */
-export function buildFrames(shots, imgs) {
+/** Populate the render stack with live captures or the supplied concept images. */
+export function buildFrames(shots, imgs, tag = 'Real-time render · Aranya House Concept') {
   const host = $('#frames');
   if (!host) return;
+  const frames = document.createDocumentFragment();
   shots.forEach((s, i) => {
     const f = document.createElement('div');
     f.className = 'frame';
-    f.innerHTML = `<div class="img" style="background-image:url(${imgs[i]})"></div><div class="shade"></div>
-      <div class="tag">Real-time render · Aranya House Concept</div>
+    f.style.setProperty('--stack-index', i + 1);
+    f.innerHTML = `<img class="img" src="${imgs[i]}" alt="${s.alt ?? ''}" decoding="async" loading="lazy"><div class="shade"></div>
+      <div class="tag">${tag}</div>
       <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
-    host.appendChild(f);
+    frames.appendChild(f);
   });
+  host.replaceChildren(frames);
+}
+
+/** Keep the site available when the optional 3D scene cannot run. */
+export function enableNoGLFallback() {
+  document.documentElement.classList.add('nogl');
+  document.body.classList.remove('locked');
+  $('#loader').classList.add('gone');
+  setBeforeNavigate(null);
+
+  document.querySelectorAll('[data-n]').forEach((el) => {
+    el.textContent = el.dataset.n;
+  });
+
+  if (!$('#frames').hasChildNodes()) {
+    const { project: { images } } = getProjectById('aranya-house');
+    const titles = ['Aranya House', 'The Cantilever', 'Material Detail', 'Side Elevation', 'Site &amp; Water'];
+    const shots = images.map(({ alt }, i) => ({ title: titles[i], meta: alt }));
+    buildFrames(shots, images.map(({ src }) => src), 'Concept render · Aranya House');
+  }
+
+  const anchor = document.getElementById(location.hash.slice(1));
+  anchor?.scrollIntoView();
 }
 
 /** Wire floating back-to-top button. */
@@ -284,16 +315,6 @@ function wireInteractiveControls() {
 /** Wire scroll-triggered reveals, number counters, and navigation links. */
 export function wireSections() {
   const { gsap } = globalThis;
-
-  document.querySelectorAll('.frame').forEach((f) => {
-    gsap.from(f.querySelector('h3'), {
-      y: 60,
-      opacity: 0,
-      duration: 1.0,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: f, start: 'top 65%', once: true },
-    });
-  });
 
   if (!reduceMotion) {
     document.querySelectorAll('[data-frame]').forEach((el) => {

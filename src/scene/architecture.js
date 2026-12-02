@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { Q, getPixelRatio } from '../config/quality.js';
+import { Q } from '../config/quality.js';
 import { progress, tick } from '../utils/dom.js';
 import { noAO } from './materials.js';
 
@@ -72,11 +72,11 @@ export async function buildArchitecture({ scene, root, renderer, camera, texture
         }
       `,
     };
-    const dpr = getPixelRatio();
+    const size = renderer.getDrawingBufferSize(new THREE.Vector2());
     const refl = noAO(
       new Reflector(new THREE.PlaneGeometry(24, 21), {
-        textureWidth: Math.round(innerWidth * dpr * 0.6),
-        textureHeight: Math.round(innerHeight * dpr * 0.6),
+        textureWidth: Math.max(1, Math.round(size.x * 0.6)),
+        textureHeight: Math.max(1, Math.round(size.y * 0.6)),
         clipBias: 0.003,
         multisample: 0,
         color: 0xc4cdd6,

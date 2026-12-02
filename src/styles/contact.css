@@ -292,3 +292,55 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* DPDP Consent Checkbox & Honeypot */
+.dpdp-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.dpdp-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font: 500 14px/1.55 var(--sans);
+  color: var(--body-text);
+  cursor: pointer;
+}
+
+.dpdp-check-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+
+.dpdp-check-label a {
+  color: var(--brass);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dpdp-consent.has-err .dpdp-check-label {
+  color: var(--danger);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-wa-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

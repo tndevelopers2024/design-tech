@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 517 517">
   <style>
-    .lk { fill: #242621; }
+    .ink { fill: #151513; }
     @media (prefers-color-scheme: dark) {
-      .lk { fill: #ece8e1; }
+      .ink { fill: #ece8e1; }
     }
   </style>
-  <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-  <path fill="#d4252b" d="M385 250H517L385 517Z" />
+  <defs>
+    <path id="ink" fill-rule="evenodd" d="M264 0H386V128H517V250H389V517H0V128H264Z M127 254H264V391H127Z" />
+    <path id="accent" d="M389 250H517L389 517Z" />
+  </defs>
+  <use class="ink" href="#ink" />
+  <use fill="#d4252b" href="#accent" />
 </svg>

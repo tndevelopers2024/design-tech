@@ -17,12 +17,12 @@ export const SCALES = [
 
 export const ARCHITECTURAL_PLATES = [
   {
-    src: 'assets/images/plate-pavilion.jpg',
+    src: 'assets/images/plate-pavilion.webp',
     caption: 'Studio vision piece',
     line: 'A pavilion of stone, concrete and light',
   },
   {
-    src: 'assets/images/plate-material.jpg',
+    src: 'assets/images/plate-material.webp',
     caption: 'Material study',
     line: 'Board-formed concrete · split-face stone · timber',
   },

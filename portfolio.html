@@ -3,11 +3,35 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>Portfolio — Design Tech · Selected Work, Case Studies &amp; Commissions</title>
-  <meta name="description" content="Selected case studies, built and ongoing commissions, and architectural prototypes by Design Tech (Est. 1991, Chennai) across India.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Architecture &amp; Interior Portfolio India | Design Tech</title>
+  <meta name="description" content="Explore Design Tech's built and ongoing commissions across India—convention halls, hospitals, sacred spaces, campuses, and residences since 1991.">
+  <link rel="canonical" href="https://designtechchennai.com/portfolio">
+  <meta property="og:title" content="Architecture &amp; Interior Portfolio India | Design Tech">
+  <meta property="og:description" content="Explore Design Tech's built and ongoing commissions across India—convention halls, hospitals, sacred spaces, campuses, and residences.">
+  <meta property="og:image" content="https://designtechchennai.com/assets/design-tech-logo.jpg">
+  <meta property="og:url" content="https://designtechchennai.com/portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Design Tech">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Architecture &amp; Interior Portfolio India | Design Tech">
+  <meta name="twitter:description" content="Explore Design Tech's built and ongoing commissions across India since 1991.">
+  <meta name="twitter:image" content="https://designtechchennai.com/assets/design-tech-logo.jpg">
+  <link rel="icon" href="assets/favicon.ico?v=22" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=22">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=22">
+  <link rel="manifest" href="site.webmanifest?v=22">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://designtechchennai.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://designtechchennai.com/portfolio" }
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -24,60 +48,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css?v=17">
-  <link rel="stylesheet" href="src/styles/pages.css?v=16">
+  <link rel="stylesheet" href="src/styles/main.css?v=32">
+  <link rel="stylesheet" href="src/styles/pages.css?v=33">
 </head>
 
 <body class="page-sub page-portfolio">
 
-  <header class="nav" id="nav">
-    <a class="brand" href="index.html">
+  <header class="nav nav-transparent" id="nav">
+    <a class="brand" href="/">
       <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
-        <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-        <path class="lr" d="M385 250H517L385 517Z" />
+        <use class="lk" href="assets/favicon.svg?v=22#ink" />
+        <use class="lr" href="assets/favicon.svg?v=22#accent" />
       </svg>
       <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
     </a>
     <div class="nav-actions">
       <nav class="links" aria-label="Primary navigation">
-        <a href="portfolio.html" class="is-active" aria-current="page">Portfolio</a>
-        <a href="services.html">Services</a>
-        <a href="about.html">About</a>
-        <a href="studio.html">Studio</a>
-        <a href="contact.html">Contact</a>
+        <a href="portfolio" class="is-active" aria-current="page">Portfolio</a>
+        <a href="services">Services</a>
+        <a href="about">About</a>
+        <a href="studio">Studio</a>
+        <a href="contact">Contact</a>
       </nav>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </div>
   </header>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-    <a href="portfolio.html" class="is-active" aria-current="page">Portfolio</a>
-    <a href="services.html">Services</a>
-    <a href="about.html">About</a>
-    <a href="studio.html">Studio</a>
-    <a href="contact.html">Contact</a>
+    <a href="portfolio" class="is-active" aria-current="page">Portfolio</a>
+    <a href="services">Services</a>
+    <a href="about">About</a>
+    <a href="studio">Studio</a>
+    <a href="contact">Contact</a>
   </nav>
 
   <main>
-    <section class="sec page-hero">
+    <section class="sec page-hero folio-hero">
       <div class="wrap">
         <div class="hero-banner">
           <div class="hero-banner-copy">
-            <nav class="hero-crumb rv" aria-label="Breadcrumb">
-              <a href="index.html">Home</a>
-              <span aria-hidden="true">/</span>
-              <span>Portfolio</span>
-            </nav>
-            <h1 class="h1 rv page-hero-title">Spaces, people,<br><i>communities</i>.</h1>
-            <p class="lead rv page-hero-lead">Landmark commissions across India since 1991.</p>
-            <div class="hero-actions rv">
-              <a class="hero-btn hero-btn-primary" href="#commissions"><span>Explore Commissions</span><span aria-hidden="true">↓</span></a>
-              <a class="hero-btn hero-btn-secondary" href="contact.html"><span>Start a Project</span></a>
-            </div>
+            <nav class="hero-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Portfolio</span></nav>
+            <h1 class="h1 page-hero-title">Spaces, people, <i>communities.</i></h1>
+            <p class="lead page-hero-lead">Landmark commissions across India since 1991.</p>
+            <div class="hero-actions"><a class="hero-btn hero-btn-primary" href="#commissions">Explore commissions <span aria-hidden="true">↓</span></a></div>
           </div>
-          <div class="hero-banner-media">
-            <img src="assets/images/plate-pavilion.jpg" alt="Architectural pavilion with reflecting water court" decoding="async">
-          </div>
+          <div class="hero-banner-media folio-feature" id="portfolioFeature"></div>
         </div>
         <ol class="scale-list" id="scaleList" aria-label="Scales of practice"></ol>
       </div>
@@ -86,14 +101,11 @@
     <section class="sec portfolio-catalog" id="commissions">
       <div class="wrap">
         <div class="portfolio-head">
-          <div>
-            <div class="label rv">Built &amp; Ongoing Index</div>
-            <h2 class="h1 rv" style="margin-top:24px">Selected <i>commissions</i>.</h2>
-          </div>
-          <div class="archive-count rv" id="portfolioCount">17 Commissions</div>
+          <h2>Selected commissions</h2>
+          <p id="portfolioCount" aria-live="polite"></p>
         </div>
-        <div class="portfolio-toolbar rv">
-          <div class="proj-filters" id="portfolioFilters" role="tablist" aria-label="Filter commissions by typology"></div>
+        <div class="portfolio-toolbar">
+          <div id="portfolioFilters" role="group" aria-label="Filter commissions by typology"></div>
         </div>
         <div class="portfolio-grid" id="portfolioGrid"></div>
       </div>
@@ -121,28 +133,28 @@
 
         <div class="proto-grid">
           <figure class="proto-card proto-wide rv">
-            <img src="assets/images/render-0.jpg" alt="Axial twilight view of Aranya House reflecting in the front pool across the stone causeway" loading="lazy" decoding="async">
+            <img src="assets/images/render-0.webp" alt="Axial twilight view of Aranya House reflecting in the front pool across the stone causeway" width="1920" height="1080" loading="lazy" decoding="async">
             <figcaption class="proto-cap">
               <b>Aranya House · Axial Elevation</b>
               <span>640 m² · 2 Levels · Reflecting Pool</span>
             </figcaption>
           </figure>
           <figure class="proto-card rv">
-            <img src="assets/images/render-2.jpg" alt="Cantilevered concrete and slatted timber upper suite hovering over stone plinth" loading="lazy" decoding="async">
+            <img src="assets/images/render-2.webp" alt="Cantilevered concrete and slatted timber upper suite hovering over stone plinth" width="1920" height="1080" loading="lazy" decoding="async">
             <figcaption class="proto-cap">
               <b>The Cantilever</b>
               <span>Concrete · Oak Louvres · Glass</span>
             </figcaption>
           </figure>
           <figure class="proto-card rv">
-            <img src="assets/images/render-3.jpg" alt="Side perspective showing monolithic concrete flank wall and recessed canopy soffit" loading="lazy" decoding="async">
+            <img src="assets/images/render-3.webp" alt="Side perspective showing monolithic concrete flank wall and recessed canopy soffit" width="1920" height="1080" loading="lazy" decoding="async">
             <figcaption class="proto-cap">
               <b>Threshold &amp; Flank Wall</b>
               <span>Board-Formed Concrete · Warm Soffit</span>
             </figcaption>
           </figure>
           <figure class="proto-card proto-wide rv">
-            <img src="assets/images/render-4.jpg" alt="Top-down aerial composition showing green roof plane, stone plinth, and water court" loading="lazy" decoding="async">
+            <img src="assets/images/render-4.webp" alt="Top-down aerial composition showing green roof plane, stone plinth, and water court" width="1920" height="1080" loading="lazy" decoding="async">
             <figcaption class="proto-cap">
               <b>Site &amp; Water Plan</b>
               <span>Green Roof · Causeway · Landscape</span>
@@ -151,10 +163,10 @@
         </div>
 
         <div class="cta-row proto-cta rv">
-          <a class="cta" href="index.html">
+          <a class="cta" href="/">
             <span>Launch 3D Walkthrough</span><span>→</span>
           </a>
-          <a class="cta cta-ghost" href="project.html?id=aranya-house">
+          <a class="cta cta-ghost" href="project?id=aranya-house">
             <span>View Aranya Dossier</span><span>→</span>
           </a>
         </div>
@@ -168,8 +180,8 @@
           <h2 class="h1 rv page-cta-title">Have a site or brief<br>in <i>mind</i>?</h2>
         </div>
         <div class="cta-row rv">
-          <a class="cta" href="contact.html"><span>Send an enquiry</span><span>→</span></a>
-          <a class="cta cta-ghost" href="services.html"><span>Explore Services</span><span>→</span></a>
+          <a class="cta" href="contact"><span>Send an enquiry</span><span>→</span></a>
+          <a class="cta cta-ghost" href="services"><span>Explore Services</span><span>→</span></a>
         </div>
       </div>
     </section>
@@ -194,7 +206,7 @@
     </button>
   </div>
 
-  <script type="module" src="src/ui/portfolio.js"></script>
+  <script type="module" src="src/ui/portfolio.js?v=45"></script>
 </body>
 
 </html>

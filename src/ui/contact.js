@@ -1,6 +1,6 @@
 import { ENQUIRY_TYPES } from '../data/projects.js';
 import { $ } from '../utils/dom.js';
-import { wireNavigation, wireReveals } from './chrome.js';
+import { wireNavigation, wireReveals } from './chrome.js?v=24';
 import { renderStaticSections } from './sections.js';
 
 const PRACTICE_SCOPES = [
@@ -68,7 +68,9 @@ function wireContactForm() {
   const preview = $('#enquiryPreview');
   const copySummaryBtn = $('#copySummaryBtn');
   const reopenMailBtn = $('#reopenMailBtn');
+  const reopenWaBtn = $('#reopenWaBtn');
   const editEnquiryBtn = $('#editEnquiryBtn');
+  const submitBtn = form?.querySelector('button[type="submit"]');
 
   const nameInput = $('#fldName');
   const phoneInput = $('#fldPhone');
@@ -76,13 +78,18 @@ function wireContactForm() {
   const locationInput = $('#fldLocation');
   const scaleInput = $('#fldScale');
   const msgInput = $('#fldMessage');
+  const consentInput = $('#fldConsent');
+  const honeypotInput = $('#fldCompany');
 
   const nameWrap = $('#fldNameWrap');
   const phoneWrap = $('#fldPhoneWrap');
   const emailWrap = $('#fldEmailWrap');
+  const consentWrap = $('#fldConsentWrap');
   const errName = $('#errName');
+  const errPhone = $('#errPhone');
   const errEmail = $('#errEmail');
   const errContact = $('#errContact');
+  const errConsent = $('#errConsent');
 
   const params = new URLSearchParams(window.location.search);
   const requestedType = params.get('type');
@@ -113,18 +120,34 @@ function wireContactForm() {
     emailWrap?.classList.remove('has-err');
     phoneInput?.removeAttribute('aria-invalid');
     emailInput?.removeAttribute('aria-invalid');
+    if (errPhone) errPhone.textContent = '';
     if (errEmail) errEmail.textContent = '';
     if (errContact) errContact.textContent = '';
+  };
+
+  const clearConsentError = () => {
+    consentWrap?.classList.remove('has-err');
+    consentInput?.removeAttribute('aria-invalid');
+    if (errConsent) errConsent.textContent = '';
+  };
+
+  const isValidIndianPhone = (raw) => {
+    const cleaned = raw.replace(/[\s\-()]/g, '');
+    // Accepts 10-digit Indian mobile (6-9xxxxxxxxx), +91/91 prefixed mobile, or 8-12 digit landline.
+    return /^(?:\+?91)?[6-9]\d{9}$/.test(cleaned) || /^(?:\+?91|0)?\d{8,11}$/.test(cleaned);
   };
 
   nameInput?.addEventListener('input', clearNameError);
   phoneInput?.addEventListener('input', clearContactErrors);
   emailInput?.addEventListener('input', clearContactErrors);
+  consentInput?.addEventListener('change', clearConsentError);
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (honeypotInput?.value) return;
     clearNameError();
     clearContactErrors();
+    clearConsentError();
 
     const name = nameInput?.value.trim() || '';
     const phone = phoneInput?.value.trim() || '';
@@ -140,7 +163,7 @@ function wireContactForm() {
       valid = false;
       nameWrap?.classList.add('has-err');
       nameInput?.setAttribute('aria-invalid', 'true');
-      if (errName) errName.textContent = 'Please tell us your name';
+      if (errName) errName.textContent = 'Please enter your full name';
       firstInvalid ??= nameInput;
     }
 
@@ -154,18 +177,36 @@ function wireContactForm() {
       firstInvalid ??= phoneInput;
     }
 
+    if (phone && !isValidIndianPhone(phone)) {
+      valid = false;
+      phoneWrap?.classList.add('has-err');
+      phoneInput?.setAttribute('aria-invalid', 'true');
+      if (errPhone) errPhone.textContent = 'Enter a valid 10-digit mobile (+91) or landline number';
+      firstInvalid ??= phoneInput;
+    }
+
     if (email && !/^\S+@\S+\.\S+$/.test(email)) {
       valid = false;
       emailWrap?.classList.add('has-err');
       emailInput?.setAttribute('aria-invalid', 'true');
-      if (errEmail) errEmail.textContent = 'That email doesn’t look right';
+      if (errEmail) errEmail.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
       firstInvalid ??= emailInput;
+    }
+
+    if (consentInput && !consentInput.checked) {
+      valid = false;
+      consentWrap?.classList.add('has-err');
+      consentInput.setAttribute('aria-invalid', 'true');
+      if (errConsent) errConsent.textContent = 'Please accept the Privacy Policy to prepare your enquiry';
+      firstInvalid ??= consentInput;
     }
 
     if (!valid) {
       firstInvalid?.focus();
       return;
     }
+
+    if (submitBtn) submitBtn.disabled = true;
 
     lastSummary = [
       `Name: ${name}`,
@@ -181,12 +222,39 @@ function wireContactForm() {
 
     const subject = `Project enquiry — ${selectedType} — ${name}`;
     const mailUrl = `mailto:designtechennai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastSummary)}`;
+    const waUrl = `https://wa.me/919840334666?text=${encodeURIComponent(`${subject}\n\n${lastSummary}`)}`;
 
     if (preview) preview.textContent = lastSummary;
     if (reopenMailBtn) reopenMailBtn.href = mailUrl;
+    if (reopenWaBtn) reopenWaBtn.href = waUrl;
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/designtechennai@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          name,
+          phone: phone || '—',
+          email: email || '—',
+          projectType: selectedType,
+          practice: selectedPractice,
+          location: siteLocation || '—',
+          scale: scale || '—',
+          message: message || '—',
+        }),
+      });
+      if (!res.ok) throw new Error('Form submission failed');
+    } catch {
+      // Fallback: user can still send via email, WhatsApp, or copy summary in doneBox.
+    }
+
     form.hidden = true;
     if (doneBox) doneBox.hidden = false;
-    window.location.href = mailUrl;
+    if (submitBtn) submitBtn.disabled = false;
   });
 
   copySummaryBtn?.addEventListener('click', async () => {

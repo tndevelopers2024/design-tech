@@ -15,13 +15,15 @@ function renderFooter() {
   host.dataset.rendered = '1';
   host.classList.add('site-footer');
 
+  const currentYear = new Date().getFullYear();
+
   host.innerHTML = `
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="footer-mark" href="index.html">
+        <a class="footer-mark" href="/">
           <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
-            <path class="lk" fill-rule="evenodd" d="M265 0H385V130H517V250H385V517H0V130H265Z M125 253H265V390H125Z" />
-            <path class="lr" d="M385 250H517L385 517Z" />
+            <use class="lk" href="assets/favicon.svg?v=22#ink" />
+            <use class="lr" href="assets/favicon.svg?v=22#accent" />
           </svg>
           <div>
             <b>Design Tech</b>
@@ -33,59 +35,92 @@ function renderFooter() {
           <p><b>Chennai Studio:</b> GC, Srivari Apartments, Saidapet, Chennai 600 015</p>
           <p><b>Landline:</b> <a href="tel:+914442010687">+91 44 4201 0687</a></p>
           <p><b>Mobile:</b> <a href="tel:+919840334666">+91 98403 34666</a></p>
+          <p><b>WhatsApp:</b> <a href="https://wa.me/919840334666?text=Hello%20Design%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
           <p><b>Email:</b> <a href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
         </div>
-        <p class="footer-link-wrap"><a class="footer-accent" href="contact.html">Contact our team</a></p>
+        <p class="footer-link-wrap"><a class="footer-accent" href="contact">Contact our team</a></p>
+        <div class="social-links footer-socials" aria-label="Social media">
+          <a class="social-link" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener noreferrer" aria-label="Design Tech on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/designtechennai" target="_blank" rel="noopener noreferrer" aria-label="Design Tech on Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/company/design-tech-chennai/" target="_blank" rel="noopener noreferrer" aria-label="Design Tech on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
       </div>
 
       <div class="footer-col">
-        <h5>Studio</h5>
+        <h2>Studio</h2>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="studio.html">Practices</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="portfolio">Portfolio</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="studio">Practices</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Architecture &amp; Build</h5>
+        <h2>Architecture &amp; Build</h2>
         <ul>
-          <li><a href="services.html#services">Architectural Design</a></li>
-          <li><a href="services.html#services">Interior Design</a></li>
-          <li><a href="services.html#services">Project Management</a></li>
-          <li><a href="services.html#services">Turnkey Construction</a></li>
-          <li><a href="services.html#services">Renovation</a></li>
-          <li><a href="services.html#services">Consultancy</a></li>
+          <li><a href="services#services">Architectural Design</a></li>
+          <li><a href="services#services">Interior Design</a></li>
+          <li><a href="services#services">Project Management</a></li>
+          <li><a href="services#services">Turnkey Construction</a></li>
+          <li><a href="services#services">Renovation</a></li>
+          <li><a href="services#services">Consultancy</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Group &amp; Sectors</h5>
+        <h2>Group &amp; Sectors</h2>
         <ul>
-          <li><a href="studio.html#practices">Design Tech</a></li>
-          <li><a href="studio.html#practices">Design Tech Projects</a></li>
-          <li><a href="studio.html#practices">DC Executions</a></li>
-          <li><a href="portfolio.html?cat=convention">Convention &amp; Civic</a></li>
-          <li><a href="portfolio.html?cat=hospital">Healthcare</a></li>
-          <li><a href="portfolio.html?cat=residential">Residences</a></li>
+          <li><a href="studio#practices">Design Tech</a></li>
+          <li><a href="studio#practices">Design Tech Projects</a></li>
+          <li><a href="studio#practices">DC Executions</a></li>
+          <li><a href="portfolio?cat=convention">Convention &amp; Civic</a></li>
+          <li><a href="portfolio?cat=hospital">Healthcare</a></li>
+          <li><a href="portfolio?cat=residential">Residences</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 Design Tech. All rights reserved.</span>
+      <span>© ${currentYear} Design Tech. All rights reserved.</span>
       <div class="footer-bottom-meta">
-        <a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener">@designtech_chennai</a>
+        <a href="privacy-policy">Privacy Policy</a>
+        <span>·</span>
+        <a href="terms">Terms</a>
         <span>·</span>
         <span>Chennai &amp; New Delhi</span>
       </div>
     </div>
 
     <div class="footer-mega" aria-hidden="true">
-      <div class="footer-mega-word">Design Tech</div>
+      <div class="footer-mega-lockup">
+        <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
+          <use class="lk" href="assets/favicon.svg?v=22#ink" />
+          <use class="lr" href="assets/favicon.svg?v=22#accent" />
+        </svg>
+        <div class="footer-mega-word">Design Tech</div>
+      </div>
       <div class="footer-mega-sub">Building your dreams into reality.</div>
     </div>`;
 }
@@ -95,6 +130,16 @@ export function wireNavigation() {
   renderFooter();
   if (navWired) return;
   navWired = true;
+
+  const transparentNav = $('.nav-transparent');
+  if (transparentNav) {
+    const syncNavBackground = () => {
+      transparentNav.classList.toggle('is-scrolled', window.scrollY > 16);
+    };
+    window.addEventListener('scroll', syncNavBackground, { passive: true });
+    window.addEventListener('pageshow', syncNavBackground);
+    syncNavBackground();
+  }
 
   const themeBtn = $('#themeBtn');
   const themeLabel = $('#themeLabel');
@@ -144,6 +189,11 @@ export function wireNavigation() {
   };
 
   if (menuBtn && mobileNav) {
+    const mobileLayout = matchMedia('(max-width: 820px)');
+    mobileLayout.addEventListener?.('change', ({ matches }) => {
+      if (!matches) closeMenu();
+    });
+
     menuBtn.addEventListener('click', () => {
       const open = mobileNav.hidden;
       mobileNav.hidden = !open;
@@ -184,8 +234,8 @@ export function wireBackToTop({ isBlocked = () => false } = {}) {
 
   function updateFab() {
     if (!fab) return;
-    const work = $('#work');
-    const threshold = work ? work.offsetTop - window.innerHeight * 0.25 : 320;
+    const firstSection = $('#story')?.nextElementSibling;
+    const threshold = firstSection ? firstSection.offsetTop - window.innerHeight * 0.25 : 320;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     fab.classList.toggle('is-in', window.scrollY > threshold && !isBlocked());

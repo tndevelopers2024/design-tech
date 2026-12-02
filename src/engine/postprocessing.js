@@ -11,17 +11,19 @@ import { progress } from '../utils/dom.js';
 /** Configure EffectComposer with GTAO, UnrealBloom, ACES output, and color grade. */
 export function createPostProcessing(renderer, scene, camera) {
   progress(0.86, 'Lighting the scene');
-  const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {
+  const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+  const rt = new THREE.WebGLRenderTarget(size.x, size.y, {
     type: THREE.HalfFloatType,
     samples: Q.msaa,
   });
   const composer = new EffectComposer(renderer, rt);
-  composer.setPixelRatio(renderer.getPixelRatio());
+  // The renderer already applies the device pixel ratio to these dimensions.
+  composer.setPixelRatio(1);
   composer.addPass(new RenderPass(scene, camera));
 
   let gtao = null;
   if (Q.ao) {
-    gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+    gtao = new GTAOPass(scene, camera, size.x, size.y);
     gtao.overrideVisibility = function overrideVisibility() {
       const cache = this._visibilityCache;
       this.scene.traverse((o) => {
@@ -50,7 +52,7 @@ export function createPostProcessing(renderer, scene, camera) {
     composer.addPass(gtao);
   }
 
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.14, 0.5, 1.15);
+  const bloom = new UnrealBloomPass(size, 0.14, 0.5, 1.15);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 

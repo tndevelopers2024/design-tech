@@ -1,29 +1,6 @@
-import { PROCESS_STEPS, getProjectById } from '../data/projects.js';
-import { $ } from '../utils/dom.js';
-import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js';
-
-const CATEGORY_HERO_FALLBACKS = {
-  convention: {
-    src: 'assets/images/plate-pavilion.jpg',
-    alt: 'Convention and exhibition pavilion architecture',
-  },
-  hospital: {
-    src: 'assets/images/healthcare-interior.jpg',
-    alt: 'Healthcare interior architecture',
-  },
-  sacred: {
-    src: 'assets/images/practice-architecture.jpg',
-    alt: 'Monumental sacred architectural court',
-  },
-  industrial: {
-    src: 'assets/images/practice-commercial.jpg',
-    alt: 'Industrial and corporate architecture',
-  },
-  residential: {
-    src: 'assets/images/render-1.jpg',
-    alt: 'Custom residential architecture render',
-  },
-};
+import { PROCESS_STEPS, getProjectById } from '../data/projects.js?v=44';
+import { $, imgSizeAttrs } from '../utils/dom.js?v=43';
+import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=24';
 
 const PRACTICE_DETAILS = {
   'Design Tech · Architecture': {
@@ -43,6 +20,44 @@ const PRACTICE_DETAILS = {
   },
 };
 
+function wireProjectGallery(images) {
+  const gallery = $('#projectGallery');
+  const viewer = $('#projectViewer');
+  if (!gallery || typeof viewer?.showModal !== 'function') return;
+
+  const image = $('#viewerImage');
+  const caption = $('#viewerCaption');
+  const original = $('#viewerOriginal');
+  const previous = $('#viewerPrevious');
+  const next = $('#viewerNext');
+  let currentIndex = 0;
+  previous.hidden = next.hidden = images.length === 1;
+
+  function showImage(index) {
+    currentIndex = (index + images.length) % images.length;
+    const board = images[currentIndex];
+    image.src = board.src;
+    image.alt = board.alt;
+    caption.textContent = `${currentIndex + 1} / ${images.length} · ${board.alt}`;
+    original.href = board.src;
+  }
+
+  gallery.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-board]');
+    if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showImage(Number(trigger.dataset.board));
+    viewer.showModal();
+  });
+  previous.addEventListener('click', () => showImage(currentIndex - 1));
+  next.addEventListener('click', () => showImage(currentIndex + 1));
+  viewer.addEventListener('keydown', (event) => {
+    if (images.length === 1 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+}
+
 function renderProjectDetail() {
   const id = new URLSearchParams(window.location.search).get('id');
   const { project, prev, next, total } = getProjectById(id);
@@ -53,57 +68,60 @@ function renderProjectDetail() {
 
   const categoryEl = $('#projCategoryLabel');
   const titleEl = $('#projTitle');
-  const badgeEl = $('#projBadge');
+  const locationEl = $('#projLocation');
   const leadEl = $('#projLead');
   const heroActionsEl = $('#projHeroActions');
-  const heroImgEl = $('#projHeroImg');
+  const coverEl = $('#projCover');
   const stripEl = $('#projFactsStrip');
   const dossierEl = $('#projDossierMeta');
   const actionsEl = $('#projActions');
   const contentEl = $('#projContent');
   const pagerEl = $('#projPager');
 
-  const enquiryHref = `contact.html?type=${encodeURIComponent(project.enquiryType)}&practice=${encodeURIComponent(project.practiceScope)}#enquiry`;
-  const heroMedia = project.images[0] || CATEGORY_HERO_FALLBACKS[project.category] || {
-    src: 'assets/images/plate-pavilion.jpg',
-    alt: `${project.title} architectural study`,
-  };
+  const enquiryHref = `contact?type=${encodeURIComponent(project.enquiryType)}&practice=${encodeURIComponent(project.practiceScope)}#enquiry`;
+  const heroMedia = project.images[0];
+  const keyFact = project.facts[0];
 
-  if (heroImgEl) {
-    heroImgEl.src = heroMedia.src;
-    heroImgEl.alt = heroMedia.alt;
+  if (coverEl) {
+    const cover = heroMedia
+      ? `
+        <div class="folio-cover">
+          <img src="${heroMedia.src}" alt="${heroMedia.alt}" ${imgSizeAttrs(heroMedia.src)}
+            ${heroMedia.coverPosition ? `style="object-position: ${heroMedia.coverPosition}"` : ''}
+            fetchpriority="high" decoding="async">
+        </div>`
+      : `
+        <div class="folio-cover folio-cover-fact">
+          <div><span>${keyFact?.label || 'Project type'}</span><strong>${keyFact?.value || project.categoryLabel}</strong></div>
+        </div>`;
+    coverEl.innerHTML = `
+      ${cover}
+      <figcaption class="folio-feature-caption">
+        <span>${project.status}</span>
+        ${project.badge && project.badge !== project.status ? `<span>${project.badge}</span>` : ''}
+      </figcaption>`;
   }
 
   if (heroActionsEl) {
     heroActionsEl.innerHTML = `
-      <a class="hero-btn hero-btn-primary" href="${enquiryHref}">
-        <span>Enquire Similar Scope</span><span aria-hidden="true">→</span>
-      </a>
-      <a class="hero-btn hero-btn-secondary" href="portfolio.html?cat=${encodeURIComponent(project.category)}">
-        <span>All ${project.categoryLabel}</span>
+      <a class="hero-btn hero-btn-primary" href="${heroMedia ? '#projectGallery' : '#projectDetailsTitle'}">
+        ${heroMedia ? 'Explore the gallery' : 'View project details'} <span aria-hidden="true">↓</span>
       </a>`;
   }
 
   if (categoryEl) categoryEl.textContent = project.categoryLabel;
   if (titleEl) titleEl.textContent = project.title;
-  if (badgeEl) {
-    if (project.badge) {
-      badgeEl.textContent = project.badge;
-      badgeEl.hidden = false;
-    } else {
-      badgeEl.hidden = true;
-    }
-  }
+  if (locationEl) locationEl.textContent = project.location;
   if (leadEl) leadEl.textContent = project.summary;
 
   if (stripEl) {
     stripEl.innerHTML = project.facts
       .map(
         (f) => `
-      <li class="scale-item">
-        <span class="scale-ratio">${f.label}</span>
-        <span class="scale-name">${f.value}</span>
-      </li>`,
+      <div>
+        <dt>${f.label}</dt>
+        <dd>${f.value}</dd>
+      </div>`,
       )
       .join('');
   }
@@ -130,40 +148,46 @@ function renderProjectDetail() {
   if (actionsEl) {
     actionsEl.innerHTML = `
       <a class="cta" href="${enquiryHref}">
-        <span>Enquire about similar scope</span><span>→</span>
+          <span>Enquire about a similar project</span>
       </a>
       ${
         project.id === 'aranya-house'
-          ? `<a class="cta cta-ghost" href="index.html">
-               <span>Launch 3D Walkthrough</span><span>↗</span>
+          ? `<a class="cta cta-ghost" href="/">
+               <span>Launch 3D Walkthrough</span>
              </a>`
           : ''
       }
-      <a class="cta cta-ghost" href="portfolio.html?cat=${encodeURIComponent(project.category)}">
-        <span>More ${project.categoryLabel}</span><span>→</span>
+      <a class="folio-link" href="portfolio?cat=${encodeURIComponent(project.category)}#commissions">
+        Browse this category
       </a>`;
   }
 
   if (contentEl) {
     if (project.images.length > 0) {
       contentEl.innerHTML = `
-        <div class="project-gallery">
+        <section class="project-gallery" id="projectGallery" aria-labelledby="galleryHeading">
+          <h2 id="galleryHeading">Project gallery</h2>
+          <div class="project-boards${project.images.length === 1 ? ' project-boards-single' : ''}">
           ${project.images
             .map(
-              (img) => `
-            <figure class="project-fig rv">
-              <img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async">
+              (img, index) => `
+            <figure class="project-fig">
+              <a href="${img.src}" data-board="${index}" aria-label="Open image: ${img.alt}">
+                <img src="${img.src}" alt="${img.alt}" ${imgSizeAttrs(img.src)} loading="lazy" decoding="async">
+              </a>
               <figcaption>${img.alt}</figcaption>
             </figure>`,
             )
             .join('')}
-        </div>`;
+          </div>
+        </section>`;
+      wireProjectGallery(project.images);
     } else {
       const practice = PRACTICE_DETAILS[project.practiceScope] || PRACTICE_DETAILS['Design Tech · Architecture'];
       contentEl.innerHTML = `
-        <div class="project-spec-sheet rv">
+        <div class="project-spec-sheet">
           <div class="label">${project.practiceScope}</div>
-          <h3>${practice.heading}</h3>
+          <h2>${practice.heading}</h2>
           <p class="lead">${practice.lead}</p>
           <ul class="project-cap-list">
             ${practice.capabilities.map((item, idx) => `<li><span>${String(idx + 1).padStart(2, '0')}</span><b>${item}</b></li>`).join('')}
@@ -181,14 +205,28 @@ function renderProjectDetail() {
     }
   }
 
+  if (contentEl && project.narrative) {
+    const narrative = document.createElement('div');
+    narrative.className = 'project-narrative';
+    const heading = document.createElement('h2');
+    heading.textContent = project.narrative.heading;
+    narrative.append(heading);
+    for (const text of project.narrative.paragraphs) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      narrative.append(paragraph);
+    }
+    contentEl.prepend(narrative);
+  }
+
   if (pagerEl) {
     pagerEl.innerHTML = `
-      <a class="pager-card pager-prev" href="project.html?id=${encodeURIComponent(prev.id)}">
+      <a class="pager-card pager-prev" href="project?id=${encodeURIComponent(prev.id)}">
         <span>← Previous · ${prev.indexLabel}</span>
         <b>${prev.title}</b>
         <em>${prev.location}</em>
       </a>
-      <a class="pager-card pager-next" href="project.html?id=${encodeURIComponent(next.id)}">
+      <a class="pager-card pager-next" href="project?id=${encodeURIComponent(next.id)}">
         <span>Next · ${next.indexLabel} →</span>
         <b>${next.title}</b>
         <em>${next.location}</em>

@@ -1,8 +1,4 @@
 @media (max-width: 1080px) {
-  .brand small {
-    display: none;
-  }
-
   .links {
     gap: 16px;
     font-size: 11px;
@@ -77,7 +73,7 @@
 
 @media (max-width: 820px) {
   .nav {
-    padding: 14px 16px;
+    padding: calc(10px + var(--safe-top)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
     gap: 10px;
   }
 
@@ -97,7 +93,9 @@
   }
 
   .menu-btn {
-    padding: 8px 10px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
     font-size: 10px;
     letter-spacing: .14em;
     display: inline-block;
@@ -105,38 +103,52 @@
 
   .brand {
     gap: 10px;
-  }
-
-  .brand small {
-    display: none;
+    min-height: 44px;
   }
 
   .brand b {
     font-size: 12px;
-    white-space: nowrap;
     letter-spacing: .16em;
   }
 
-  .cap {
-    --caption-gutter: 20px;
-    bottom: 120px;
+  .brand small {
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: .1em;
+  }
+
+  :root:not(.nogl) .cap:not(.finale) {
+    bottom: calc(144px + var(--safe-bottom));
   }
 
   .cap p {
     font-size: 15px;
   }
 
+  .cap.hero h1 {
+    font-size: clamp(28px, 8vw, 48px);
+    margin-block: 14px;
+  }
+
   .cap.hero .sub {
-    gap: 8px 16px;
+    gap: 4px 12px;
+    font-size: 10px;
+    letter-spacing: .1em;
   }
 
   .cap .spec {
-    display: none;
+    gap: 6px 16px;
+    margin-top: 12px;
+    letter-spacing: .1em;
+  }
+
+  .cap.right .spec {
+    justify-content: flex-start;
   }
 
   .cap.right {
-    left: 20px;
-    right: 20px;
+    left: var(--page-inset-left);
+    right: var(--page-inset-right);
     text-align: left;
   }
 
@@ -149,7 +161,25 @@
   }
 
   .meta {
-    display: none;
+    text-align: left;
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: .08em;
+  }
+
+  .hud {
+    left: var(--page-inset-left);
+    right: calc(var(--page-inset-right) + 74px);
+    bottom: calc(16px + var(--safe-bottom));
+    display: grid;
+    gap: 8px;
+  }
+
+  .rail .ticks {
+    gap: 6px;
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: .04em;
   }
 
   .scale-list {
@@ -179,19 +209,17 @@
     border-right: 0;
   }
 
-  .scale-item:last-child {
-    border-bottom: 0;
-  }
-
   .plate {
     height: 54vh;
-    min-height: 320px;
+    height: 54svh;
+    min-height: 240px;
   }
 
   .plate-cap {
     flex-direction: column;
     align-items: flex-start;
     bottom: 24px;
+    gap: 8px;
   }
 
   .plate-cap span:last-child {
@@ -202,6 +230,7 @@
   .services-head,
   .services-grid,
   .process-grid,
+  .studio-intro,
   .studio-grid,
   .cs-rest,
   .cpanel-row {
@@ -209,12 +238,23 @@
   }
 
   .proj-trigger {
-    grid-template-columns: 36px 1fr auto;
-    gap: 14px;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .proj-head-right {
+    display: contents;
+  }
+
+  .proj-toggle {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .proj-cat {
-    display: none;
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
   }
 
   .proj-panel {
@@ -227,13 +267,14 @@
   }
 
   .trow {
-    grid-template-columns: 44px 1fr;
-    gap: 16px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px 12px;
   }
 
-  .trow p,
   .trow .k {
-    display: none;
+    grid-column: 2;
+    grid-row: 3;
+    text-align: left;
   }
 
   .stats {
@@ -254,7 +295,60 @@
   }
 
   .frame {
-    height: 80vh;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .render-stack:has(.frame) :is(.plate, .frame) {
+    height: auto;
+  }
+
+  .render-stack:has(.frame) .plate {
+    min-height: clamp(240px, 52vw, 420px);
+  }
+
+  .frame .img {
+    position: static;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: contain;
+    background-color: var(--surface-elevated);
+  }
+
+  .frame .shade {
+    display: none;
+  }
+
+  .frame .tag,
+  .frame .ft {
+    position: static;
+  }
+
+  .frame .tag {
+    align-self: flex-start;
+    margin: 14px 14px 0;
+    line-height: 1.4;
+  }
+
+  .frame .ft {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .frame .ft h3 {
+    font-size: clamp(22px, 5vw, 36px);
+  }
+
+  .frame .ft .n {
+    text-align: left;
+  }
+
+  footer {
+    padding-bottom: calc(132px + var(--safe-bottom));
   }
 
   .footer-bottom {
@@ -263,7 +357,122 @@
     gap: 10px;
   }
 
+  .footer-mega-sub {
+    letter-spacing: .16em;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand small {
+    max-width: 18ch;
+  }
+
+  .cap h2 {
+    font-size: 26px;
+    margin-block: 10px;
+  }
+
+  .cap p {
+    font-size: 14px;
+  }
+
+  .stats,
+  .scale-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats .stat,
+  .scale-list .scale-item {
+    border-right: 0;
+  }
+
+  .stat:not(:last-child),
+  .scale-item:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stats .stat:last-child,
+  .scale-list .scale-item:last-child {
+    border-bottom: 0;
+  }
+
   .footer-mega-word {
-    font-size: clamp(38px, 13.5vw, 72px);
+    font-size: clamp(22px, 9.5vw, 32px);
+  }
+}
+
+@media (max-height: 540px) {
+  :root:not(.nogl) .cap:not(.finale) {
+    bottom: calc(90px + var(--safe-bottom));
+  }
+
+  .cap {
+    --caption-padding: 12px;
+    max-height: calc(100% - var(--nav-clearance) - 90px - var(--safe-bottom));
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  :root:not(.nogl) .cap.finale {
+    top: calc(50% + var(--safe-top) / 2);
+  }
+
+  .cap :is(h1, h2),
+  .cap.hero h1 {
+    font-size: clamp(24px, 5vh, 36px);
+    margin-block: 8px;
+  }
+
+  .cap p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .hud {
+    bottom: calc(8px + var(--safe-bottom));
+    gap: 4px;
+  }
+
+  #skip {
+    bottom: calc(64px + var(--safe-bottom));
+  }
+}
+
+@media (pointer: coarse) {
+  :is(.theme-btn, .cpanel-types button, .fbtn, .cta, .hero-btn, .copy-btn, #portfolioFilters button) {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .nav {
+    padding-inline: max(56px, calc((100% - var(--content-max)) / 2 + 56px));
+  }
+
+  .links {
+    font-size: 14px;
+  }
+
+  :is(.plate, .frame) {
+    max-height: 1080px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .h1 {
+    font-size: 68px;
+  }
+
+  .lead {
+    font-size: 24px;
+    max-width: 54ch;
+  }
+
+  .links {
+    font-size: 16px;
+  }
+
+  :is(.footer-col h2, .footer-col a, .footer-summary) {
+    font-size: 18px;
   }
 }

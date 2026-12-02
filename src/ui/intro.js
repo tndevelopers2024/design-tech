@@ -25,7 +25,7 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     const hud = $('#hud');
     const caps = $('#caps');
     const skip = $('#skip');
-    const work = $('#work');
+    const firstSection = $('#story')?.nextElementSibling;
 
     if (introLogo) {
       introLogo.style.opacity = 0;
@@ -35,7 +35,9 @@ export function startIntro({ state, levels, skipImmediately = false }) {
     if (skip) skip.style.display = 'none';
     document.body.classList.remove('locked');
 
-    const pastWalkthrough = work ? window.scrollY >= work.offsetTop - window.innerHeight * 0.4 : false;
+    const pastWalkthrough = firstSection
+      ? window.scrollY >= firstSection.offsetTop - window.innerHeight * 0.4
+      : false;
     if (hud) hud.style.opacity = pastWalkthrough ? 0 : 1;
     if (caps) caps.style.opacity = pastWalkthrough ? 0 : 1;
 
