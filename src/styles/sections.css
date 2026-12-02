@@ -45,11 +45,6 @@
 }
 
 /* Scales of practice */
-.scales {
-  padding-top: 14vh;
-  padding-bottom: 12vh;
-}
-
 .scale-list {
   list-style: none;
   display: grid;

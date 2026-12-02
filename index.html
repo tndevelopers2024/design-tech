@@ -69,8 +69,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css?v=32">
-  <link rel="stylesheet" href="src/styles/pages.css?v=36">
+  <link rel="stylesheet" href="src/styles/main.css?v=35">
+  <link rel="stylesheet" href="src/styles/pages.css?v=42">
   <script type="importmap">
     {
       "imports": {
@@ -125,7 +125,7 @@
     <div class="tagline founders" id="tf">Ar. Sarath Chandrakanth &amp; Ar. Selvayalini Chandrakanth &nbsp;·&nbsp; Est. 1991 &nbsp;·&nbsp; 35 Years</div>
   </div>
 
-  <header class="nav nav-transparent" id="nav">
+  <header class="nav nav-transparent" id="nav" data-nav-solid-at="studio">
     <a class="brand" href="#top" data-go="top">
       <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
         <use class="lk" href="assets/favicon.svg?v=22#ink" />
@@ -188,12 +188,9 @@
 
   <div class="caps" id="caps">
     <div class="cap hero" data-k="0">
-      <div class="eb">Est. 1991 · 35 Years · New Delhi → Chennai</div>
       <h1>Building your <i>dreams</i><br>into reality.</h1>
-      <div class="sub"><span>Architecture</span><span>Interior Design</span><span>Project Management</span></div>
       <div class="hero-actions">
         <a class="hero-btn hero-btn-primary" href="portfolio">View Portfolio</a>
-        <a class="hero-btn hero-btn-secondary" href="#studio">About the Studio</a>
       </div>
     </div>
     <div class="cap" data-k="1">
@@ -286,7 +283,7 @@
         <div class="studio-sticky">
           <div class="studio-team rv">
             <div class="label">How we work</div>
-            <p class="lead mt-note">A studio of eight to ten architects at any time. Structural, MEP and specialist engineering is brought in from trusted external consultants — chosen for each project’s size, magnitude and complexity, so every client gets the best team rather than a fixed one.</p>
+            <p class="lead mt-note">Our studio has eight to ten architects and brings in structural, MEP, and specialist consultants as needed.</p>
             <p class="studio-coords">13.0213° N · 80.2231° E — Saidapet, Chennai</p>
           </div>
         </div>
@@ -294,22 +291,22 @@
           <div class="tl rv">
             <div class="y">1991</div>
             <div class="t">New Delhi</div>
-            <p>Design Tech is formed in New Delhi, completing 20 to 25 projects across Delhi, Uttar Pradesh and beyond in Architecture, Interior Design, and Project Management.</p>
+            <p>Design Tech begins in New Delhi, with early projects in Delhi and Uttar Pradesh.</p>
           </div>
           <div class="tl rv">
             <div class="y">1996</div>
             <div class="t">Chennai</div>
-            <p>In May 1996, the studio shifts its main office to Saidapet, Chennai, retaining a smaller Delhi office to oversee ongoing projects in the capital.</p>
+            <p>The main office moves to Saidapet, Chennai. The Delhi office stays open.</p>
           </div>
           <div class="tl rv">
             <div class="y">2000–2007</div>
             <div class="t">Limca Book of Records</div>
-            <p>The pillar-free CODISSIA Trade Fair Complex in Coimbatore enters the Limca Book of Records (August 2007), alongside published recognition for COINDIA Complex.</p>
+            <p>Coimbatore’s pillar-free CODISSIA Trade Fair Complex earns a Limca record in 2007.</p>
           </div>
           <div class="tl rv">
             <div class="y">Today</div>
             <div class="t">Three Group Practices</div>
-            <p>Operating as Design Tech, Design Tech Projects, and DC Executions across Tamil Nadu, Kerala, Andhra Pradesh, Karnataka, and New Delhi.</p>
+            <p>Design Tech, Design Tech Projects, and DC Executions work across South India and New Delhi.</p>
           </div>
         </div>
       </div>
@@ -323,11 +320,6 @@
   </section>
 
   <section class="sec" id="work">
-    <div class="wrap scales" id="scales">
-      <div class="label rv">Different scales · diverse typologies · one vision</div>
-      <ol class="scale-list" id="scaleList"></ol>
-    </div>
-
     <div class="wrap work-head">
       <div>
         <div class="label rv">Selected Work</div>
@@ -338,7 +330,7 @@
 
     <div class="wrap case-studies" id="caseStudies"></div>
 
-    <section class="render-stack" id="render-stack" aria-label="Material study and Aranya House renders">
+    <section class="render-stack" id="render-stack" aria-label="Material study and Aranya House visualizations">
       <div class="plate" id="plateMid"></div>
       <div id="frames"></div>
     </section>
@@ -387,18 +379,40 @@
     </div>
   </section>
 
-  <section class="sec philo">
+  <section class="sec philosophy-home" id="philosophy" aria-labelledby="philosophyTitle">
     <div class="wrap">
-      <div class="label rv">Our Philosophy</div>
-      <q class="rv">Building today, for a <i>better tomorrow</i>.</q>
-      <p class="philo-mission rv">Sustainable, functional architecture built for lasting value.</p>
-      <div class="philo-values rv" aria-label="Core values">
-        <span>Responsibility</span>
-        <span>Accountability</span>
-        <span>Integrity</span>
-        <span>Commitment</span>
+      <div class="philosophy-feature">
+        <div class="philosophy-statement">
+          <div class="label">Our Philosophy</div>
+          <h2 id="philosophyTitle">Building today, for a better tomorrow.</h2>
+          <p>Sustainable, functional architecture built for lasting value.</p>
+        </div>
+        <figure class="philosophy-project">
+          <img src="assets/images/greenwood-residence-completed-oblique.webp" alt="Completed Greenwood Residence with white walls, exposed brick, and trees shading the street frontage" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>
+            <a href="project?id=greenwood-residence">Greenwood Residence</a>
+            <span>Navalur, Chennai · Completed 2014</span>
+          </figcaption>
+        </figure>
       </div>
-      <div class="by rv">Design Tech · Est. 1991</div>
+      <dl class="philosophy-principles" aria-label="Core values">
+        <div>
+          <dt>Responsibility</dt>
+          <dd>Design for the local climate and the people who use the space.</dd>
+        </div>
+        <div>
+          <dt>Accountability</dt>
+          <dd>Track cost, schedule, and decisions from the brief through construction.</dd>
+        </div>
+        <div>
+          <dt>Integrity</dt>
+          <dd>Explain material choices and trade-offs clearly.</dd>
+        </div>
+        <div>
+          <dt>Commitment</dt>
+          <dd>Carry design details through site execution and handover.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -455,7 +469,7 @@
     </div>
   </section>
 
-  <section class="sec people home-leadership" id="leadership" aria-labelledby="leadershipTitle">
+  <section class="sec people leadership" id="leadership" aria-labelledby="leadershipTitle">
     <div class="wrap">
       <h2 class="h1 rv" id="leadershipTitle">Leadership</h2>
       <div class="founders-banner">
@@ -491,50 +505,6 @@
             <div class="r">Partner · DC Executions</div>
             <p>Leads technical design-build execution for commercial interiors.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec contact" id="contact">
-    <div class="wrap">
-      <div class="label rv">Begin a project</div>
-      <h2 class="h1 rv mt-heading-lg">Let’s build<br><i>together</i>.</h2>
-      <div class="cta-row rv">
-        <a class="cta" href="contact">
-          <span>Send an enquiry</span><span>→</span>
-        </a>
-        <a class="cta cta-ghost" href="https://wa.me/919840334666?text=Hello%20Design%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp Studio</span>
-        </a>
-        <a class="cta cta-ghost" href="mailto:designtechennai@gmail.com">
-          <span>designtechennai@gmail.com</span>
-        </a>
-        <a class="cta cta-ghost" href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener noreferrer">
-          <span>@designtech_chennai</span>
-        </a>
-      </div>
-      <div class="cgrid">
-        <div class="rv">
-          <h3>Studio Address</h3>
-          <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu<br><a class="text-brass" href="https://www.google.com/maps/search/?api=1&query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener noreferrer">Open in Maps →</a></p>
-        </div>
-        <div class="rv">
-          <h3>Direct Contact</h3>
-          <p><a href="tel:+914442010687">+91 44 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a class="text-brass" href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
-        </div>
-        <div class="rv">
-          <h3>Follow &amp; Regions</h3>
-          <p>
-            <a href="https://www.instagram.com/designtech_chennai/" target="_blank" rel="noopener noreferrer">Instagram</a> ·
-            <a href="https://www.facebook.com/designtechennai" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-            <a href="https://www.linkedin.com/company/design-tech-chennai/" target="_blank" rel="noopener noreferrer">LinkedIn</a><br>
-            Tamil Nadu · Kerala · Andhra Pradesh · Karnataka · New Delhi
-          </p>
-        </div>
-        <div class="rv">
-          <h3>Careers</h3>
-          <p>Architects, interns &amp; draftspersons — portfolio first.<br><a class="text-brass" href="contact#careers">Send portfolio →</a></p>
         </div>
       </div>
     </div>
@@ -579,12 +549,12 @@
     }
   </script>
   <script type="module">
-    import { enableNoGLFallback, renderStaticSections, wireNavigation } from './src/ui/sections.js?v=31';
+    import { enableNoGLFallback, renderStaticSections, wireNavigation } from './src/ui/sections.js?v=38';
 
     renderStaticSections();
     wireNavigation();
 
-    import('./src/main.js?v=32')
+    import('./src/main.js?v=40')
       .then(({ main }) => main())
       .catch((error) => {
         console.error(error);

@@ -29,12 +29,15 @@
 }
 
 .nav-transparent.is-scrolled {
-  --foreground: #151513;
-  --mute: #30302c;
-  --surface: #fff;
-  --line: rgba(21, 21, 19, .18);
   color: var(--foreground);
   background: var(--surface);
+}
+
+/* Stronger ink on the solid light bar; dark theme keeps its own tokens. */
+:root:not([data-theme='dark']) .nav-transparent.is-scrolled {
+  --foreground: #151513;
+  --mute: #30302c;
+  --line: rgba(21, 21, 19, .18);
 }
 
 .nav-transparent.is-scrolled :is(.links, .menu-btn, .brand small) {
@@ -377,43 +380,14 @@
 }
 
 .cap.hero {
+  --caption-width: 640px;
   bottom: calc(clamp(100px, 15vh, 160px) + var(--safe-bottom));
-  --caption-width: 924px;
 }
 
-.cap.hero h2,
 .cap.hero h1 {
-  font-size: clamp(36px, 4.5vw, 66px);
-  line-height: 1.05;
-  margin: 20px 0 24px;
-}
-
-.cap.hero .eb {
-  flex-wrap: wrap;
-}
-
-.cap.hero .sub {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  font: 600 12px/1.8 var(--sans);
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--body-text);
-}
-
-.cap.hero .sub span {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.cap.hero .sub span::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--brass);
-  transform: rotate(45deg);
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1.08;
+  margin: 0 0 20px;
 }
 
 .cap.finale {

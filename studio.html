@@ -48,8 +48,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css?v=32">
-  <link rel="stylesheet" href="src/styles/pages.css?v=33">
+  <link rel="stylesheet" href="src/styles/main.css?v=35">
+  <link rel="stylesheet" href="src/styles/pages.css?v=42">
 </head>
 
 <body class="page-sub page-studio">
@@ -232,15 +232,14 @@
       </div>
     </section>
 
-    <section class="sec people" id="leadership">
+    <section class="sec people leadership" id="leadership" aria-labelledby="leadershipTitle">
       <div class="wrap">
-        <div class="label rv">Leadership</div>
-        <h2 class="sr-only">Principals &amp; Leadership</h2>
+        <h2 class="h1 rv" id="leadershipTitle">Leadership</h2>
         <div class="founders-banner">
-          <blockquote class="founders-quote rv">“Every great space and design <i>has a vision</i>.”</blockquote>
+          <blockquote class="founders-quote rv">“Every great space and design has a vision.”</blockquote>
           <figure class="founders-figure rv">
-            <div class="founders-photo" data-frame>
-              <img src="assets/images/founders.webp" alt="Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders of Design Tech" width="630" height="774" loading="lazy" decoding="async">
+            <div class="founders-photo">
+              <img src="assets/images/founders-portrait.webp" alt="Ar. Selvayalini Chandrakanth and Ar. Sarath Chandrakanth, founders of Design Tech" width="1086" height="1448" loading="lazy" decoding="async">
             </div>
             <figcaption>
               <span>Ar. Selvayalini Chandrakanth &amp; Ar. Sarath Chandrakanth</span>
@@ -250,7 +249,6 @@
         </div>
         <div class="pgrid">
           <div class="person rv">
-            <div class="mono">SC</div>
             <div>
               <h3>Ar. Sarath Chandrakanth</h3>
               <div class="r">Founder · Design Tech</div>
@@ -258,7 +256,6 @@
             </div>
           </div>
           <div class="person rv">
-            <div class="mono">SY</div>
             <div>
               <h3>Ar. Selvayalini Chandrakanth</h3>
               <div class="r">Co-Founder · DT Projects &amp; DC Executions</div>
@@ -266,7 +263,6 @@
             </div>
           </div>
           <div class="person rv">
-            <div class="mono">DC</div>
             <div>
               <h3>Ar. Dipen Chandrakanth</h3>
               <div class="r">Partner · DC Executions</div>
@@ -277,18 +273,6 @@
       </div>
     </section>
 
-    <section class="sec page-cta">
-      <div class="wrap page-cta-row">
-        <div>
-          <div class="label rv">Next</div>
-          <h2 class="h1 rv page-cta-title">Explore our work or<br><i>begin a project</i>.</h2>
-        </div>
-        <div class="cta-row rv">
-          <a class="cta" href="portfolio"><span>Explore Portfolio</span><span>→</span></a>
-          <a class="cta cta-ghost" href="contact#careers"><span>Join the Studio</span><span>→</span></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -310,7 +294,7 @@
     </button>
   </div>
 
-  <script type="module" src="src/ui/pages.js?v=24"></script>
+  <script type="module" src="src/ui/pages.js?v=28"></script>
 </body>
 
 </html>

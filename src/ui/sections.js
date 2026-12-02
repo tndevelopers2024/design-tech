@@ -1,32 +1,19 @@
-import { ARCHITECTURAL_PLATES, SCALES, TYPOLOGIES } from '../data/portfolio.js';
+import { ARCHITECTURAL_PLATES, ARANYA_GALLERY, TYPOLOGIES } from '../data/portfolio.js?v=5';
 import {
   CASE_STUDIES,
   getAllPortfolioEntries,
-  getProjectById,
   PROCESS_STEPS,
   PROJECT_CATEGORIES,
   SERVICES,
-} from '../data/projects.js?v=44';
-import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js';
-import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=24';
+} from '../data/projects.js?v=45';
+import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js?v=44';
+import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=26';
 
 export { setBeforeNavigate, wireNavigation };
 
 let interactiveWired = false;
 
 const PORTFOLIO_PROJECTS = getAllPortfolioEntries({ includeArchive: false });
-
-function renderScales() {
-  const host = $('#scaleList');
-  if (!host) return;
-  host.innerHTML = SCALES.map(
-    (s) => `
-      <li class="scale-item rv">
-        <span class="scale-ratio">${s.ratio}</span>
-        <span class="scale-name">${s.name}</span>
-      </li>`,
-  ).join('');
-}
 
 function renderPlate(selector, plate) {
   const host = $(selector);
@@ -262,10 +249,10 @@ export function buildTypologies() {
 
 /** Render all data-driven HTML sections. */
 export function renderStaticSections() {
-  renderScales();
   renderPlate('#plateTop', ARCHITECTURAL_PLATES[0]);
   renderCaseStudies();
   renderPlate('#plateMid', ARCHITECTURAL_PLATES[1]);
+  renderAranyaGallery();
   renderProjectFilters();
   renderProjectList('all');
   renderServices();
@@ -273,18 +260,18 @@ export function renderStaticSections() {
   wireInteractiveControls();
 }
 
-/** Populate the render stack with live captures or the supplied concept images. */
-export function buildFrames(shots, imgs, tag = 'Real-time render · Aranya House Concept') {
+/** Populate the homepage gallery independently of the WebGL walkthrough. */
+function renderAranyaGallery() {
   const host = $('#frames');
   if (!host) return;
   const frames = document.createDocumentFragment();
-  shots.forEach((s, i) => {
+  ARANYA_GALLERY.forEach((s, i) => {
     const f = document.createElement('div');
     f.className = 'frame';
     f.style.setProperty('--stack-index', i + 1);
-    f.innerHTML = `<img class="img" src="${imgs[i]}" alt="${s.alt ?? ''}" decoding="async" loading="lazy"><div class="shade"></div>
-      <div class="tag">${tag}</div>
-      <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
+    f.innerHTML = `<img class="img" src="${s.src}" alt="${s.alt}" width="1600" height="900" decoding="async" loading="lazy"><div class="shade"></div>
+      <div class="tag">AI visualization · Aranya House Concept</div>
+      <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(ARANYA_GALLERY.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
     frames.appendChild(f);
   });
   host.replaceChildren(frames);
@@ -300,13 +287,6 @@ export function enableNoGLFallback() {
   document.querySelectorAll('[data-n]').forEach((el) => {
     el.textContent = el.dataset.n;
   });
-
-  if (!$('#frames').hasChildNodes()) {
-    const { project: { images } } = getProjectById('aranya-house');
-    const titles = ['Aranya House', 'The Cantilever', 'Material Detail', 'Side Elevation', 'Site &amp; Water'];
-    const shots = images.map(({ alt }, i) => ({ title: titles[i], meta: alt }));
-    buildFrames(shots, images.map(({ src }) => src), 'Concept render · Aranya House');
-  }
 
   const anchor = document.getElementById(location.hash.slice(1));
   anchor?.scrollIntoView();

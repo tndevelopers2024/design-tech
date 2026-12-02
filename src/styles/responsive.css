@@ -126,14 +126,8 @@
   }
 
   .cap.hero h1 {
-    font-size: clamp(28px, 8vw, 48px);
-    margin-block: 14px;
-  }
-
-  .cap.hero .sub {
-    gap: 4px 12px;
-    font-size: 10px;
-    letter-spacing: .1em;
+    font-size: clamp(26px, 7.2vw, 40px);
+    margin-block: 0 14px;
   }
 
   .cap .spec {

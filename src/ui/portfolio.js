@@ -1,7 +1,7 @@
 import { PROJECT_CATEGORIES, getAllPortfolioEntries } from '../data/projects.js?v=43';
 import { $, imgSizeAttrs } from '../utils/dom.js?v=43';
-import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=24';
-import { renderStaticSections } from './sections.js?v=23';
+import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=26';
+import { renderStaticSections } from './sections.js?v=38';
 
 const ALL_PROJECTS = getAllPortfolioEntries({ includeArchive: false });
 const AVAILABLE_CATEGORIES = PROJECT_CATEGORIES.filter(

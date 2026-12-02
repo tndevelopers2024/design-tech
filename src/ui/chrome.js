@@ -2,6 +2,7 @@ import { $, reduceMotion } from '../utils/dom.js';
 
 let navWired = false;
 let beforeNavigate = null;
+const studioWhatsApp = 'https://wa.me/919840334666?text=Hello%20Design%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project.';
 
 /** Set callback invoked before smooth scrolling (used to finish intro if still running). */
 export function setBeforeNavigate(fn) {
@@ -16,6 +17,38 @@ function renderFooter() {
   host.classList.add('site-footer');
 
   const currentYear = new Date().getFullYear();
+
+  host.insertAdjacentHTML('beforebegin', `
+    <section class="sec project-contact" id="contact" aria-labelledby="projectContactTitle">
+      <div class="wrap">
+        <div class="project-contact-panel">
+          <div class="project-contact-intro">
+            <h2 id="projectContactTitle">Let’s build together.</h2>
+            <p>Tell us about your site, the spaces you need, and your timeline.</p>
+            <div class="hero-actions">
+              <a class="hero-btn hero-btn-primary" href="/contact#enquiry">Send an enquiry</a>
+              <a class="hero-btn hero-btn-secondary" href="${studioWhatsApp}" target="_blank" rel="noopener noreferrer">WhatsApp the studio</a>
+            </div>
+          </div>
+          <div class="project-contact-details">
+            <div>
+              <h3>Visit the Chennai studio</h3>
+              <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            </div>
+            <div>
+              <h3>Call or email</h3>
+              <p><a href="tel:+914442010687">+91 44 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
+            </div>
+            <div>
+              <h3>Careers</h3>
+              <p>Architects, interns, and draftspersons.</p>
+              <a href="/contact#careers">Send your portfolio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`);
 
   host.innerHTML = `
     <div class="footer-grid">
@@ -35,7 +68,7 @@ function renderFooter() {
           <p><b>Chennai Studio:</b> GC, Srivari Apartments, Saidapet, Chennai 600 015</p>
           <p><b>Landline:</b> <a href="tel:+914442010687">+91 44 4201 0687</a></p>
           <p><b>Mobile:</b> <a href="tel:+919840334666">+91 98403 34666</a></p>
-          <p><b>WhatsApp:</b> <a href="https://wa.me/919840334666?text=Hello%20Design%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
+          <p><b>WhatsApp:</b> <a href="${studioWhatsApp}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
           <p><b>Email:</b> <a href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
         </div>
         <p class="footer-link-wrap"><a class="footer-accent" href="contact">Contact our team</a></p>
@@ -133,11 +166,18 @@ export function wireNavigation() {
 
   const transparentNav = $('.nav-transparent');
   if (transparentNav) {
+    const solidSection = document.getElementById(transparentNav.dataset.navSolidAt);
     const syncNavBackground = () => {
-      transparentNav.classList.toggle('is-scrolled', window.scrollY > 16);
+      const solid = solidSection
+        ? solidSection.getBoundingClientRect().top <= transparentNav.getBoundingClientRect().bottom
+        : window.scrollY > 16;
+      transparentNav.classList.toggle('is-scrolled', solid);
     };
     window.addEventListener('scroll', syncNavBackground, { passive: true });
     window.addEventListener('pageshow', syncNavBackground);
+    if (solidSection) {
+      new ResizeObserver(syncNavBackground).observe(document.body);
+    }
     syncNavBackground();
   }
 

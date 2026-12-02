@@ -1,6 +1,6 @@
 import { PROCESS_STEPS, getProjectById } from '../data/projects.js?v=44';
 import { $, imgSizeAttrs } from '../utils/dom.js?v=43';
-import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=24';
+import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=26';
 
 const PRACTICE_DETAILS = {
   'Design Tech · Architecture': {
