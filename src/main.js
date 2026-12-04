@@ -3,51 +3,30 @@ import { NK, INTRO_FROM, createCameraPath } from './config/cameraPath.js';
 import { CHAPTERS } from './data/portfolio.js?v=8';
 import { getPixelRatio } from './config/quality.js?v=28';
 import { createRenderer } from './engine/renderer.js?v=28';
-import { createTextures } from './engine/textures.js';
+import { createTextures } from './engine/textures.js?v=29';
 import { createSky } from './engine/sky.js';
-import { createPostProcessing } from './engine/postprocessing.js?v=28';
+import { createPostProcessing } from './engine/postprocessing.js?v=29';
 import { createMaterials, noAO } from './scene/materials.js';
 import { createGeometryHelpers } from './scene/geometry.js';
 import { buildTerrain } from './scene/terrain.js';
 import { createVegetationBuilders } from './scene/vegetation.js';
-import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js?v=28';
+import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js?v=29';
 import { buildInteriors } from './scene/interiors.js';
-import { buildLandscape } from './scene/landscape.js';
+import { buildLandscape } from './scene/landscape.js?v=29';
 import { buildLighting } from './scene/lighting.js';
 import { buildWordmark3D } from './scene/wordmark.js';
-import { startIntro } from './ui/intro.js?v=19';
+import { revealSite } from './ui/intro.js?v=20';
 import { setupScrollWalkthrough } from './ui/scroll.js?v=28';
 import {
   enableNoGLFallback,
-  setBeforeNavigate,
   wireSections,
-} from './ui/sections.js?v=55';
-import { $, progress, reduceMotion, tick } from './utils/dom.js';
+} from './ui/sections.js?v=56';
+import { $, reduceMotion } from './utils/dom.js?v=47';
 
 export async function main() {
   if (!globalThis.gsap || !globalThis.ScrollTrigger) {
     enableNoGLFallback();
     return;
-  }
-
-  let introSeen = false;
-  try {
-    introSeen = sessionStorage.getItem('dt_intro_seen') === '1';
-  } catch {
-    introSeen = false;
-  }
-
-  const restoredScroll = window.scrollY > 40 || Boolean(location.hash);
-  let skipRequested = restoredScroll || introSeen;
-  if (skipRequested) {
-    document.body.classList.remove('locked');
-  }
-  const skipBtn = $('#skip');
-  if (skipBtn) {
-    if (skipRequested) skipBtn.style.display = 'none';
-    skipBtn.onclick = () => {
-      skipRequested = true;
-    };
   }
 
   const canvas = $('#gl');
@@ -251,25 +230,15 @@ export async function main() {
   setupScrollWalkthrough({ state, clock, frame, renderer });
   wireSections();
 
-  progress(1, 'Ready');
-  await tick();
-  $('#loader').classList.add('gone');
-
-  const skipOnStart = skipRequested || window.scrollY > 40 || Boolean(location.hash);
-  const tl = startIntro({ state, levels, skipImmediately: skipOnStart });
-  setBeforeNavigate(() => {
-    if (!state.introDone) tl.progress(1);
-  });
+  revealSite({ state, levels });
 
   canvas.addEventListener('webglcontextlost', () => {
     viewportObserver.disconnect();
     renderer.setAnimationLoop(null);
-    tl.kill();
     enableNoGLFallback();
   }, { once: true });
 
   window.__dt = {
-    skip: () => tl.progress(1),
     setP: (p) => {
       state.target = state.p = p;
     },

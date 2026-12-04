@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { Q } from '../config/quality.js';
-import { progress, tick } from '../utils/dom.js';
+import { tick } from '../utils/dom.js';
 import { noAO } from './materials.js';
 
 export const ARCH_LEVELS = {
@@ -13,7 +13,6 @@ export const ARCH_LEVELS = {
 
 /** Build the primary structural shell, glazing, reflecting pool, volumes, ceiling slats, and stair. */
 export async function buildArchitecture({ scene, root, renderer, camera, textures, materials, helpers }) {
-  progress(0.68, 'Raising the structure');
   await tick();
 
   const { FL, C1, F2 } = ARCH_LEVELS;

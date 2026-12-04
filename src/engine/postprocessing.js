@@ -6,11 +6,9 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Q } from '../config/quality.js';
-import { progress } from '../utils/dom.js';
 
 /** Configure EffectComposer with GTAO, UnrealBloom, ACES output, and color grade. */
 export function createPostProcessing(renderer, scene, camera) {
-  progress(0.86, 'Lighting the scene');
   const size = renderer.getDrawingBufferSize(new THREE.Vector2());
   const rt = new THREE.WebGLRenderTarget(size.x, size.y, {
     type: THREE.HalfFloatType,

@@ -419,10 +419,6 @@
     bottom: calc(8px + var(--safe-bottom));
     gap: 4px;
   }
-
-  #skip {
-    bottom: calc(64px + var(--safe-bottom));
-  }
 }
 
 @media (pointer: coarse) {

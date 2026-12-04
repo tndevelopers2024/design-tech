@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Q } from '../config/quality.js';
-import { progress, tick } from '../utils/dom.js';
+import { tick } from '../utils/dom.js';
 import { hash2, fbm } from '../utils/noise.js';
 import { rr } from '../utils/random.js';
 
@@ -90,7 +90,6 @@ export async function createTextures(maxAniso) {
   const S = Q.tex;
   const S2 = Q.tex / 2;
 
-  progress(0.04, 'Pouring concrete');
   const tConcrete = await makeTex(S, maxAniso, (u, v, o) => {
     const n = fbm(u * 4, v * 4, 5, 4, 4, 11);
     const m = fbm(u * 24, v * 24, 3, 24, 24, 5);
@@ -114,7 +113,6 @@ export async function createTextures(maxAniso) {
     o.ro = 0.74 + (m - 0.5) * 0.25 + seam * 0.1;
   }, { nStr: 1.6 });
 
-  progress(0.14, 'Cutting travertine');
   const tStone = await makeTex(S, maxAniso, (u, v, o) => {
     const rows = 6;
     const r = Math.floor(v * rows);
@@ -137,7 +135,6 @@ export async function createTextures(maxAniso) {
     o.ro = 0.62 + pit * 0.3 + joint * 0.2;
   }, { nStr: 2.2 });
 
-  progress(0.24, 'Splitting slate');
   const tSlate = await makeTex(S2, maxAniso, (u, v, o) => {
     const rows = 26;
     const r = Math.floor(v * rows);
@@ -162,7 +159,6 @@ export async function createTextures(maxAniso) {
     o.ro = 0.82 - relief * 0.2;
   }, { nStr: 3 });
 
-  progress(0.32, 'Milling oak');
   const tOak = await makeTex(S, maxAniso, (u, v, o) => {
     const planks = 10;
     const pi = Math.floor(u * planks);
@@ -186,7 +182,6 @@ export async function createTextures(maxAniso) {
     o.ro = 0.5 + (1 - g) * 0.15 + joint * 0.2;
   }, { nStr: 1.2 });
 
-  progress(0.42, 'Polishing marble');
   const marbleFn = (joints) => (u, v, o) => {
     const t = fbm(u * 3, v * 3, 6, 3, 3, joints ? 31 : 77);
     const t2 = fbm(u * 6, v * 6, 4, 6, 6, 17);
@@ -208,7 +203,6 @@ export async function createTextures(maxAniso) {
   const tMarble = await makeTex(S, maxAniso, marbleFn(true), { nStr: 1 });
   const tMarbleSlab = await makeTex(S2, maxAniso, marbleFn(false), { nStr: 0.6 });
 
-  progress(0.52, 'Grading the site');
   const tGrass = await makeTex(S2, maxAniso, (u, v, o) => {
     const n = fbm(u * 6, v * 6, 5, 6, 6, 2);
     const m = fbm(u * 64, v * 64, 2, 64, 64, 9);
@@ -247,7 +241,6 @@ export async function createTextures(maxAniso) {
     o.ro = 0;
   }, { nStr: 4, rough: false });
 
-  progress(0.6, 'Planting the garden');
 
   const tTile = canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#4aa7ae';

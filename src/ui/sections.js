@@ -380,8 +380,6 @@ function renderAranyaGallery() {
 /** Keep the site available when the optional 3D scene cannot run. */
 export function enableNoGLFallback() {
   document.documentElement.classList.add('nogl');
-  document.body.classList.remove('locked');
-  $('#loader').classList.add('gone');
   setBeforeNavigate(null);
 
   document.querySelectorAll('[data-n]').forEach((el) => {

@@ -1,7 +1,7 @@
 import { PROJECT_CATEGORIES, getAllPortfolioEntries } from '../data/projects.js?v=44';
 import { $, imgSizeAttrs } from '../utils/dom.js?v=44';
 import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=28';
-import { renderStaticSections } from './sections.js?v=55';
+import { renderStaticSections } from './sections.js?v=56';
 
 // Every project with photos is listed: recent commissions first, then the archive.
 const ALL_PROJECTS = getAllPortfolioEntries().filter(({ images }) => images.length > 0);

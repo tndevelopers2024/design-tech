@@ -1,11 +1,10 @@
 import * as THREE from 'three';
 import { Q } from '../config/quality.js';
-import { progress, tick } from '../utils/dom.js';
+import { tick } from '../utils/dom.js';
 import { rr } from '../utils/random.js';
 
 /** Build surrounding arid shrubs, grass beds, trees, and pathway uplights. */
 export async function buildLandscape({ root, materials, vegetation }) {
-  progress(0.78, 'Shaping the landscape');
   await tick();
 
   const { mat, uplightMat } = materials;
