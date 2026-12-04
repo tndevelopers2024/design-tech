@@ -20,7 +20,7 @@ import { setupScrollWalkthrough } from './ui/scroll.js?v=28';
 import {
   enableNoGLFallback,
   wireSections,
-} from './ui/sections.js?v=56';
+} from './ui/sections.js?v=57';
 import { $, reduceMotion } from './utils/dom.js?v=47';
 
 export async function main() {

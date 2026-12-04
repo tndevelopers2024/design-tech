@@ -1,7 +1,7 @@
 import { ENQUIRY_TYPES } from '../data/projects.js';
 import { $ } from '../utils/dom.js';
-import { wireNavigation, wireReveals } from './chrome.js?v=28';
-import { renderStaticSections } from './sections.js?v=41';
+import { wireNavigation, wireReveals } from './chrome.js?v=29';
+import { renderStaticSections } from './sections.js?v=57';
 
 const PRACTICE_SCOPES = [
   'Architecture',

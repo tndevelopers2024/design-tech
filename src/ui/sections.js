@@ -8,7 +8,7 @@ import {
   SERVICES,
 } from '../data/projects.js?v=53';
 import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js?v=46';
-import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=28';
+import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=29';
 
 export { setBeforeNavigate, wireNavigation };
 

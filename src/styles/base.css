@@ -95,6 +95,33 @@ body {
   background: var(--surface);
 }
 
+/* Capture the new palette before any individual color transitions can start. */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition: none !important;
+}
+
+:root.theme-transition::view-transition {
+  pointer-events: none;
+}
+
+:root.theme-transition::view-transition-old(root),
+:root.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.theme-transition::view-transition-new(root) {
+  animation: theme-reveal .36s ease-in-out both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-reveal-origin)); }
+  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin)); }
+}
+
 a {
   color: inherit;
   text-decoration: none;

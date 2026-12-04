@@ -202,10 +202,15 @@ export function wireNavigation() {
   const themeBtn = $('#themeBtn');
   const themeLabel = $('#themeLabel');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const root = document.documentElement;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let theme;
+  let themeTransition;
 
-  const syncThemeUI = (theme) => {
+  const syncThemeUI = (next) => {
+    theme = next;
     const isDark = theme === 'dark';
-    document.documentElement.dataset.theme = theme;
+    root.dataset.theme = theme;
     if (themeMeta) themeMeta.content = isDark ? '#0b0b0a' : '#ffffff';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(isDark));
@@ -214,15 +219,51 @@ export function wireNavigation() {
     if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
   };
 
-  syncThemeUI(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  syncThemeUI(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
-  themeBtn?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    syncThemeUI(next);
+  const toggleTheme = () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
     try {
-      localStorage.setItem('dt_theme', next);
+      localStorage.setItem('dt_theme', theme);
     } catch {
       // Ignore storage errors in restricted contexts.
+    }
+
+    // Apply the latest choice immediately if the user clicks during the wipe.
+    if (themeTransition || motionPreference.matches || !document.startViewTransition) {
+      themeTransition?.skipTransition();
+      syncThemeUI(theme);
+      return;
+    }
+
+    const { left, top, width, height } = themeBtn.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--theme-reveal-origin', `${x}px ${y}px`);
+    root.style.setProperty('--theme-reveal-radius', `${Math.ceil(radius)}px`);
+    root.classList.add('theme-transition');
+
+    themeTransition = document.startViewTransition(() => syncThemeUI(theme));
+    // A resize or a repeated click can skip the animation while still applying the theme.
+    themeTransition.ready.catch(() => {});
+    const clearThemeTransition = () => {
+      themeTransition = null;
+      root.classList.remove('theme-transition');
+      root.style.removeProperty('--theme-reveal-origin');
+      root.style.removeProperty('--theme-reveal-radius');
+    };
+    themeTransition.finished.then(clearThemeTransition, clearThemeTransition);
+  };
+
+  themeBtn?.addEventListener('click', toggleTheme);
+  root.addEventListener('click', (event) => {
+    // The browser can redirect clicks to the root while the page is being captured.
+    if (!themeTransition || event.target !== root) return;
+    const { left, right, top, bottom } = themeBtn.getBoundingClientRect();
+    const { clientX, clientY } = event;
+    if (clientX >= left && clientX <= right && clientY >= top && clientY <= bottom) {
+      toggleTheme();
     }
   });
 

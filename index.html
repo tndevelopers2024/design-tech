@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css?v=84">
+  <link rel="stylesheet" href="src/styles/main.css?v=85">
   <link rel="stylesheet" href="src/styles/pages.css?v=60">
   <link rel="stylesheet" href="src/styles/mobile.css?v=1">
   <script type="importmap">
@@ -357,12 +357,12 @@
     }
   </script>
   <script type="module">
-    import { enableNoGLFallback, renderStaticSections, wireNavigation } from './src/ui/sections.js?v=56';
+    import { enableNoGLFallback, renderStaticSections, wireNavigation } from './src/ui/sections.js?v=57';
 
     renderStaticSections();
     wireNavigation();
 
-    import('./src/main.js?v=58')
+    import('./src/main.js?v=59')
       .then(({ main }) => main())
       .catch((error) => {
         console.error(error);
