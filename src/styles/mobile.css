@@ -1,0 +1,125 @@
+/*
+ * Small phones (iPhone SE, compact Android) and iOS Safari.
+ * Loaded last on every page so these rules win over the page sheets.
+ */
+
+/* iOS Safari: keep text the same size when the phone is turned sideways. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 820px) {
+  /* Brand line stays on one line (it wrapped to two on 320–360px phones). */
+  .brand small {
+    font-size: 10px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+
+  .menu-btn {
+    font-size: 11px;
+  }
+
+  /* Floating controls: an icon-only theme toggle covers far less of the page. */
+  .corner-dock {
+    gap: 8px;
+  }
+
+  .corner-dock .theme-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  /* The button keeps its aria-label ("Switch to dark/light theme"). */
+  .corner-dock #themeLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Half-filled circle: the usual light/dark symbol. */
+  .corner-dock .theme-dot {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+
+  :root[data-theme='dark'] .corner-dock .theme-dot {
+    border-color: var(--brass);
+    background: linear-gradient(90deg, var(--brass) 50%, transparent 50%);
+  }
+
+  /* Walkthrough chapter rail: room freed by the smaller dock, and legible labels. */
+  .hud {
+    right: calc(var(--page-inset-right) + 56px);
+  }
+
+  .rail .ticks {
+    font-size: 10px;
+  }
+
+  .footer-mark small {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 374px) {
+  .rail .ticks {
+    letter-spacing: 0;
+  }
+}
+
+/* Phones held sideways: the hero card is too short for its description, which pushed the button out of view. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .cap.hero p {
+    display: none;
+  }
+
+  .cap.hero h1 {
+    margin-bottom: 12px;
+  }
+}
+
+/* Touch screens: give small text links a finger-sized hit area without moving the layout. */
+@media (pointer: coarse) {
+  .hero-crumb a,
+  .firm-link,
+  .footer-accent,
+  .contact-accent-link,
+  .footer-bottom-meta a,
+  .project-contact-details a {
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+
+  .social-link {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+
+  .footer-col ul {
+    gap: 0;
+  }
+
+  .footer-col li a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+
+  .quick-consent input {
+    width: 22px;
+    height: 22px;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+}
