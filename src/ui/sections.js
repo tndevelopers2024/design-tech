@@ -1,13 +1,14 @@
-import { ARCHITECTURAL_PLATES, ARANYA_GALLERY, TYPOLOGIES } from '../data/portfolio.js?v=5';
+import { ARCHITECTURAL_PLATES, ARANYA_GALLERY, TYPOLOGIES } from '../data/portfolio.js?v=9';
 import {
   CASE_STUDIES,
+  getHomeWorks,
   getAllPortfolioEntries,
   PROCESS_STEPS,
   PROJECT_CATEGORIES,
   SERVICES,
-} from '../data/projects.js?v=45';
-import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js?v=44';
-import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=26';
+} from '../data/projects.js?v=53';
+import { $, imgSizeAttrs, reduceMotion } from '../utils/dom.js?v=46';
+import { setBeforeNavigate, wireBackToTop, wireNavigation } from './chrome.js?v=28';
 
 export { setBeforeNavigate, wireNavigation };
 
@@ -31,7 +32,8 @@ function renderPlate(selector, plate) {
 function renderCaseStudies() {
   const host = $('#caseStudies');
   if (!host) return;
-  host.innerHTML = CASE_STUDIES.map((cs) => {
+  const works = host.dataset.set === 'home' ? getHomeWorks() : CASE_STUDIES;
+  host.innerHTML = works.map((cs) => {
     const [lead, ...rest] = cs.images;
     return `
       <article class="cs-item">
@@ -53,13 +55,13 @@ function renderCaseStudies() {
             <p class="cs-body">${cs.body}</p>
             ${
               cs.id
-                ? `<div class="cs-action"><a class="firm-link" href="project?id=${encodeURIComponent(cs.id)}">View project dossier →</a></div>`
+                ? `<div class="cs-action"><a class="firm-link" href="project?id=${encodeURIComponent(cs.id)}">View project →</a></div>`
                 : ''
             }
           </div>
           <div class="cs-media">
             <figure class="cs-fig" data-frame>
-              <img src="${lead.src}" alt="${lead.alt}" ${imgSizeAttrs(lead.src)} loading="lazy" decoding="async">
+              <img src="${lead.src}" alt="${lead.alt}" style="object-position: ${cs.position || 'center'}" ${imgSizeAttrs(lead.src)} loading="lazy" decoding="async">
             </figure>
             ${
               rest.length > 0
@@ -68,7 +70,7 @@ function renderCaseStudies() {
                       .map(
                         (img) => `
                       <figure class="cs-fig" data-frame>
-                        <img src="${img.src}" alt="${img.alt}" ${imgSizeAttrs(img.src)} loading="lazy" decoding="async">
+                        <img src="${img.src}" alt="${img.alt}" style="object-position: ${cs.position || 'center'}" ${imgSizeAttrs(img.src)} loading="lazy" decoding="async">
                       </figure>`,
                       )
                       .join('')}
@@ -171,9 +173,10 @@ function renderProjectList(categoryId = 'all') {
 function renderServices() {
   const host = $('#servicesGrid');
   if (host) {
+    const carousel = host.closest('.services-carousel');
     host.innerHTML = SERVICES.map(
       (s) => `
-      <article class="sitem rv">
+      <article class="sitem${carousel ? '' : ' rv'}">
         <figure class="sitem-media">
           <img src="${s.image}" alt="${s.alt}" ${imgSizeAttrs(s.image)} loading="lazy" decoding="async">
         </figure>
@@ -184,6 +187,7 @@ function renderServices() {
         </div>
       </article>`,
     ).join('');
+    if (carousel) wireServicesCarousel(carousel, host);
   }
 
   const processHost = $('#processGrid');
@@ -197,6 +201,104 @@ function renderServices() {
       </li>`,
     ).join('');
   }
+}
+
+function wireServicesCarousel(carousel, track) {
+  if (carousel.dataset.wired) return;
+  carousel.dataset.wired = 'true';
+  const pause = carousel.querySelector('[data-services-pause]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  let inView = false;
+  let touching = false;
+  let holdUntil = 0;
+  let scrollTimer;
+
+  const cards = [...track.children];
+  const copies = () => cards.map((card) => {
+    const copy = card.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    return copy;
+  });
+  track.prepend(...copies());
+  track.append(...copies());
+  // Load every card up front so none slides into view blank.
+  track.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+
+  const [first, second] = cards;
+  const firstCopy = track.firstElementChild;
+  const loopStart = () => first.offsetLeft - firstCopy.offsetLeft;
+  track.scrollTo({ left: loopStart(), behavior: 'instant' });
+
+  const cardStep = () => second.offsetLeft - first.offsetLeft;
+
+  // Map any offset back into the middle copy; all three copies look identical.
+  function wrap(left) {
+    const start = loopStart();
+    const span = cardStep() * cards.length;
+    return start + ((((left - start) % span) + span) % span);
+  }
+
+  function settleLoop() {
+    const left = wrap(track.scrollLeft);
+    if (Math.abs(left - track.scrollLeft) > 1) track.scrollTo({ left, behavior: 'instant' });
+  }
+
+  function advance(direction) {
+    settleLoop();
+    holdUntil = performance.now() + 900;
+    track.scrollTo({
+      left: track.scrollLeft + cardStep() * direction,
+      behavior: motion.matches ? 'instant' : 'smooth',
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(settleLoop, 140);
+  }, { passive: true });
+
+  carousel.querySelector('[data-services-previous]').onclick = () => advance(-1);
+  carousel.querySelector('[data-services-next]').onclick = () => advance(1);
+  pause.onclick = () => {
+    paused = !paused;
+    pause.textContent = paused ? 'Play' : 'Pause';
+  };
+
+  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach((type) => track.addEventListener(type, () => {
+    touching = false;
+    holdUntil = performance.now() + 900;
+  }, { passive: true }));
+  track.addEventListener('wheel', () => { holdUntil = performance.now() + 900; }, { passive: true });
+
+  const updateMotionControl = () => {
+    pause.hidden = motion.matches;
+    // Snapping would pull each small drift step back to the nearest card.
+    track.style.scrollSnapType = motion.matches ? '' : 'none';
+  };
+  motion.addEventListener('change', updateMotionControl);
+  updateMotionControl();
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+  }).observe(track);
+
+  const speed = 40; // pixels per second
+  let position = track.scrollLeft;
+  let previous = performance.now();
+
+  function drift(now) {
+    const elapsed = Math.min(now - previous, 50);
+    previous = now;
+    if (inView && !paused && !touching && !motion.matches && now > holdUntil) {
+      // Keep a fractional position, and resync if something else scrolled the track.
+      if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
+      position = wrap(position + (speed * elapsed) / 1000);
+      track.scrollLeft = position;
+    }
+    requestAnimationFrame(drift);
+  }
+  requestAnimationFrame(drift);
 }
 
 function renderProjectFilters() {
@@ -251,7 +353,6 @@ export function buildTypologies() {
 export function renderStaticSections() {
   renderPlate('#plateTop', ARCHITECTURAL_PLATES[0]);
   renderCaseStudies();
-  renderPlate('#plateMid', ARCHITECTURAL_PLATES[1]);
   renderAranyaGallery();
   renderProjectFilters();
   renderProjectList('all');
@@ -270,7 +371,6 @@ function renderAranyaGallery() {
     f.className = 'frame';
     f.style.setProperty('--stack-index', i + 1);
     f.innerHTML = `<img class="img" src="${s.src}" alt="${s.alt}" width="1600" height="900" decoding="async" loading="lazy"><div class="shade"></div>
-      <div class="tag">AI visualization · Aranya House Concept</div>
       <div class="ft"><h3>${s.title}</h3><div class="n">${String(i + 1).padStart(2, '0')} / ${String(ARANYA_GALLERY.length).padStart(2, '0')}<br>${s.meta}</div></div>`;
     frames.appendChild(f);
   });

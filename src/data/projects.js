@@ -1,3 +1,5 @@
+import { PROJECT_PHOTOS } from './photos.js?v=1';
+
 export const CASE_STUDIES = [
   {
     id: 'krishnagiri-res',
@@ -8,7 +10,7 @@ export const CASE_STUDIES = [
       ['Location', 'Krishnagiri, Tamil Nadu'],
       ['Scope', 'Architecture'],
     ],
-    body: 'Stepped hillside farmhouse framing river and mountain views with natural cross-ventilation.',
+    body: 'A hillside farmhouse with river views and natural cross-ventilation.',
     images: [
       {
         src: 'assets/images/krishnagiri-overhead.webp',
@@ -30,7 +32,7 @@ export const CASE_STUDIES = [
       ['Location', 'Avadi, Chennai'],
       ['Stage', 'Concept, massing & master plan'],
     ],
-    body: 'Fan-shaped campus hall with a sweeping tensile roof, plaza, and open-air water theatre.',
+    body: 'A fan-shaped hall with a tensile roof and an open-air water theatre.',
     images: [
       {
         src: 'assets/images/veltech-concept-development.webp',
@@ -56,7 +58,7 @@ export const CASE_STUDIES = [
       ['Scope', 'Healthcare interiors'],
       ['Sector', 'Healthcare'],
     ],
-    body: 'Calm clinical wards integrating medical services, clear bed layouts, and durable finishes.',
+    body: 'Hospital wards with clear layouts and durable finishes.',
     wide: true,
     images: [
       {
@@ -96,43 +98,43 @@ export const SERVICES = [
     index: '01',
     title: 'Architecture',
     description: 'Context-responsive buildings and master planning.',
-    image: 'assets/images/service-architecture-daylight.webp',
-    alt: 'White Chennai house with a recessed entrance and a red brick screen in tree shade',
+    image: 'assets/images/service-architecture-editorial.webp',
+    alt: 'Limestone courtyard residence with timber fins and a reflecting pool beneath a rain tree',
   },
   {
     index: '02',
     title: 'Interior Design',
     description: 'Bespoke spatial planning, joinery, and finishes.',
-    image: 'assets/images/service-interiors-daylight.webp',
-    alt: 'Built-in teak window bench and red oxide flooring in a naturally lit home',
+    image: 'assets/images/service-interiors-editorial.webp',
+    alt: 'Sunlit living room with teak joinery, linen seating, and a view into a planted courtyard',
   },
   {
     index: '03',
     title: 'Project Management',
     description: 'Schedule, cost, and site execution control.',
-    image: 'assets/images/service-pm-daylight.webp',
-    alt: 'Two site professionals in hard hats reviewing a drawing in an unfinished corridor',
+    image: 'assets/images/service-pm-editorial.webp',
+    alt: 'Two site managers in hard hats and safety vests reviewing plans beneath a concrete colonnade',
   },
   {
     index: '04',
     title: 'Construction',
     description: 'Turnkey civil and interior build delivery.',
-    image: 'assets/images/service-construction-daylight.webp',
-    alt: 'Low-rise concrete frame under construction with timber formwork and brick infill',
+    image: 'assets/images/service-construction-editorial.webp',
+    alt: 'Pavilion under construction with board-formed columns, brick infill, and metal scaffolding',
   },
   {
     index: '05',
     title: 'Renovation',
     description: 'Adaptive reuse preserving structure and light.',
-    image: 'assets/images/service-renovation-daylight.webp',
-    alt: 'Restored Tamil house veranda with a dark timber post and a worn stone threshold',
+    image: 'assets/images/service-renovation-editorial.webp',
+    alt: 'Restored Tamil courtyard veranda with carved teak columns and patterned floor tiles',
   },
   {
     index: '06',
     title: 'Consultancy',
     description: 'Advisory across structural and MEP planning.',
-    image: 'assets/images/service-consultancy-daylight.webp',
-    alt: 'Two colleagues reviewing a building section beside a wall assembly sample',
+    image: 'assets/images/service-consultancy-editorial.webp',
+    alt: 'Two designers reviewing a scale model, technical drawings, and material samples',
   },
 ];
 
@@ -143,6 +145,29 @@ export const PROJECT_CATEGORIES = [
   { id: 'sacred', label: 'Sacred Spaces' },
   { id: 'industrial', label: 'Industrial & Corporate' },
   { id: 'residential', label: 'Residences' },
+];
+
+/** The three works shown on the homepage: completed, photographed, one per sector. */
+const HOME_PICKS = [
+  {
+    id: 'codissia',
+    meta: [['Typology', 'Convention & exhibition'], ['Location', 'Coimbatore, Tamil Nadu'], ['Completed', 'Phase I, 2000']],
+    body: 'A pillar-free exhibition hall, entered in the Limca Book of Records.',
+    images: ['codissia-trade-fair-pyramid-entrance', 'codissia-trade-fair-hall-a'],
+  },
+  {
+    id: 'kamakshi',
+    meta: [['Typology', 'Super-speciality hospital'], ['Location', 'Pallikaranai, Chennai'], ['Completed', 'Phase I, 2013']],
+    body: 'A 140-bed first phase, with a 430-bed expansion designed around a daylit courtyard.',
+    images: ['kamakshi-exterior-night', 'kamakshi-exterior-day'],
+  },
+  {
+    id: 'greenwood-residence',
+    meta: [['Typology', 'Private residence'], ['Location', 'Navalur, Chennai'], ['Completed', '2014']],
+    body: 'Crisp white volumes with exposed brick and shaded balconies.',
+    images: ['greenwood-residence-completed-front', 'greenwood-residence-completed-oblique'],
+    position: 'center 66%',
+  },
 ];
 
 export const FEATURED_PROJECTS = [
@@ -209,7 +234,7 @@ export const FEATURED_PROJECTS = [
       ],
     },
     images: [
-      { src: 'assets/images/kamakshi-exterior-night.webp', alt: 'Night photograph of the hospital showing the illuminated façade', coverPosition: 'center 100%' },
+      { src: 'assets/images/kamakshi-exterior-night.webp', alt: 'Night photograph of the hospital showing the illuminated façade' },
       { src: 'assets/images/kamakshi-exterior-day.webp', alt: 'Daytime photograph of the completed hospital frontage in Pallikaranai' },
       { src: 'assets/images/kamakshi-phase-one-interiors.webp', alt: 'Phase I interiors showing a circulation core, scan room, waiting area and general ward' },
       { src: 'assets/images/kamakshi-phase-two-render.webp', alt: 'Aerial architectural render of the Phase II expansion' },
@@ -462,7 +487,7 @@ const RECENT_PROJECTS = [
     status: 'Completed (2014)',
     badge: 'Completed (2014)',
     summary:
-      'Completed in 2014, this Navalur home pairs crisp white volumes with exposed brick and shaded balconies. An AI visualization revisits the original design with a different material palette.',
+      'Completed in 2014, this Navalur home pairs crisp white volumes with exposed brick and shaded balconies.',
     facts: [
       { label: 'Typology', value: 'Private residence' },
       { label: 'Completion', value: '2014' },
@@ -471,14 +496,13 @@ const RECENT_PROJECTS = [
     narrative: {
       heading: 'From Sketch to Completed Home',
       paragraphs: [
-        'Compare the original sketch and rendering with photographs of the completed home. The AI reinterpretation explores how exposed brick, concrete and glass change the character of the same composition.',
+        'Compare the original sketch and rendering with photographs of the completed home.',
       ],
     },
     images: [
       { src: 'assets/images/greenwood-residence-completed-oblique.webp', alt: 'Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees' },
       { src: 'assets/images/greenwood-residence-completed-front.webp', alt: 'Front photograph of the completed residence showing its terraces and brick-panelled façade' },
       { src: 'assets/images/greenwood-residence-original-render.webp', alt: 'Original exterior rendering with dark façade frames, brick infill and glass balcony railings' },
-      { src: 'assets/images/greenwood-residence-ai-render.webp', alt: 'AI reinterpretation of the exterior with exposed brick, concrete frames and glazed balconies' },
       { src: 'assets/images/greenwood-residence-sketch.webp', alt: 'Architectural perspective sketch of Greenwood Residence showing the entrance and stacked balconies' },
     ],
   },
@@ -733,7 +757,7 @@ export function getAllPortfolioEntries({ includeArchive = true } = {}) {
 
   return combined.map((entry, idx) => {
     const cs = caseById.get(entry.id);
-    const images = entry.images || cs?.images || [];
+    const images = entry.images || cs?.images || PROJECT_PHOTOS[entry.id] || [];
     const enquiry = PRACTICE_OVERRIDES[entry.id] || CATEGORY_ENQUIRY_MAP[entry.category] || {
       type: 'Other',
       practice: 'Design Tech · Architecture',
@@ -762,4 +786,16 @@ export function getProjectById(id) {
     next: entries[(currentIdx + 1) % entries.length],
     total: entries.length,
   };
+}
+
+export function getHomeWorks() {
+  return HOME_PICKS.map((pick, i) => {
+    const { project } = getProjectById(pick.id);
+    return {
+      ...pick,
+      num: String(i + 1).padStart(2, '0'),
+      title: project.title,
+      images: pick.images.map((name) => project.images.find(({ src }) => src.endsWith(`/${name}.webp`))),
+    };
+  });
 }

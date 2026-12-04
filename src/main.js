@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { NK, INTRO_FROM, createCameraPath } from './config/cameraPath.js';
-import { CHAPTERS } from './data/portfolio.js?v=5';
+import { CHAPTERS } from './data/portfolio.js?v=8';
 import { getPixelRatio } from './config/quality.js?v=28';
 import { createRenderer } from './engine/renderer.js?v=28';
 import { createTextures } from './engine/textures.js';
@@ -21,7 +21,7 @@ import {
   enableNoGLFallback,
   setBeforeNavigate,
   wireSections,
-} from './ui/sections.js?v=38';
+} from './ui/sections.js?v=55';
 import { $, progress, reduceMotion, tick } from './utils/dom.js';
 
 export async function main() {

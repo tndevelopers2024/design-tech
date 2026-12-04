@@ -37,11 +37,6 @@ export const ARCHITECTURAL_PLATES = [
     caption: 'Studio vision piece',
     line: 'A pavilion of stone, concrete and light',
   },
-  {
-    src: 'assets/images/plate-material.webp',
-    caption: 'Material study',
-    line: 'Board-formed concrete · split-face stone · timber',
-  },
 ];
 
 export const TYPOLOGIES = [

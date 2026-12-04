@@ -25,30 +25,48 @@ function renderFooter() {
           <div class="project-contact-intro">
             <h2 id="projectContactTitle">Let’s build together.</h2>
             <p>Tell us about your site, the spaces you need, and your timeline.</p>
+            ${document.getElementById('enquiryForm') ? `
             <div class="hero-actions">
-              <a class="hero-btn hero-btn-primary" href="/contact#enquiry">Send an enquiry</a>
+              <a class="hero-btn hero-btn-primary" href="#enquiry">Send an enquiry</a>
               <a class="hero-btn hero-btn-secondary" href="${studioWhatsApp}" target="_blank" rel="noopener noreferrer">WhatsApp the studio</a>
-            </div>
+            </div>` : `
+            <form class="quick-form" id="quickForm">
+              <label>Name<input name="name" type="text" autocomplete="name" required></label>
+              <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()\\-]{8,18}" title="Enter a phone number with 8 or more digits"></label>
+              <label class="quick-wide">About your project<textarea name="message" rows="3"></textarea></label>
+              <label class="quick-wide quick-consent"><input name="consent" type="checkbox" required><span>I agree to Design Tech using these details to reply, as set out in the <a href="privacy-policy">Privacy Policy</a>.</span></label>
+              <div class="quick-wide hero-actions">
+                <button class="hero-btn hero-btn-primary" type="submit" value="whatsapp">Send on WhatsApp</button>
+                <button class="hero-btn hero-btn-secondary" type="submit" value="email">Send by email</button>
+              </div>
+              <p class="quick-wide quick-note">Opens WhatsApp or your email app with the message ready to send.</p>
+            </form>`}
           </div>
           <div class="project-contact-details">
+            <iframe class="studio-map" title="Map showing the Design Tech studio area in Saidapet, Chennai" src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <div>
               <h3>Visit the Chennai studio</h3>
               <p>GC, Srivari Apartments, Saidapet<br>Chennai 600 015, Tamil Nadu</p>
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Srivari+Apartments+Saidapet+Chennai+600015" target="_blank" rel="noopener noreferrer">Open in Maps</a>
             </div>
-            <div>
-              <h3>Call or email</h3>
-              <p><a href="tel:+914442010687">+91 44 4201 0687</a><br><a href="tel:+919840334666">+91 98403 34666</a><br><a href="mailto:designtechennai@gmail.com">designtechennai@gmail.com</a></p>
-            </div>
-            <div>
-              <h3>Careers</h3>
-              <p>Architects, interns, and draftspersons.</p>
-              <a href="/contact#careers">Send your portfolio</a>
-            </div>
           </div>
         </div>
       </div>
     </section>`);
+
+  // The short form only prepares a message; the visitor sends it from their own app.
+  document.getElementById('quickForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    const name = data.get('name').trim();
+    const text = [`Name: ${name}`, `Phone: ${data.get('phone').trim()}`, '', data.get('message').trim()].join('\n');
+    const subject = `Project enquiry from ${name}`;
+    if (event.submitter?.value === 'email') {
+      window.location.href = `mailto:designtechennai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`https://wa.me/919840334666?text=${encodeURIComponent(`${subject}\n\n${text}`)}`, '_blank', 'noopener');
+    }
+  });
 
   host.innerHTML = `
     <div class="footer-grid">

@@ -30,7 +30,9 @@
   --radius: 14px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  --sans: 'Open Sans', system-ui, sans-serif;
+  --heading: 'Marcellus', Georgia, serif;
+  /* One family site-wide; body and UI text share the heading face. */
+  --sans: var(--heading);
   --content-max: 1920px;
   --page-gutter: clamp(16px, 6vw, 96px);
   --wide-gutter: calc((100% - var(--content-max)) / 2 + var(--page-gutter));
@@ -181,4 +183,27 @@ a {
   pointer-events: none;
   z-index: 1;
   background: linear-gradient(to top, var(--surface) 0%, transparent 23%);
+}
+
+/* Marcellus ships in one weight: don't let the browser fake bold or italic. */
+body {
+  font-synthesis: none;
+}
+
+/* Marcellus has a single weight, so thicken it with a fine outline in each text's own colour. */
+html body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  -webkit-text-stroke-width: 0.3px;
+}
+
+h1,
+h2,
+.h1,
+.stat b {
+  -webkit-text-stroke-width: 0.6px;
+}
+
+h3 {
+  -webkit-text-stroke-width: 0.45px;
 }

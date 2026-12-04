@@ -292,11 +292,11 @@
 .cap {
   --caption-gutter: max(var(--page-inset-left), var(--page-inset-right));
   --caption-padding: clamp(16px, 2.4vw, 32px);
-  --caption-width: 584px;
+  --caption-width: 600px;
   position: absolute;
   left: var(--caption-gutter);
   bottom: calc(clamp(110px, 18vh, 190px) + var(--safe-bottom));
-  max-width: min(var(--caption-width), calc(100vw - 2 * var(--caption-gutter)));
+  width: min(var(--caption-width), calc(100vw - 2 * var(--caption-gutter)));
   padding: var(--caption-padding);
   opacity: 0;
   visibility: hidden;
@@ -358,21 +358,20 @@
 
 .cap h2,
 .cap.hero h1 {
-  font: 600 clamp(30px, 3.2vw, 48px)/1.08 var(--sans);
+  font: 400 clamp(30px, 3.2vw, 48px)/1.14 var(--heading);
   letter-spacing: -.01em;
   margin: 18px 0 16px;
 }
 
 .cap h2 i,
 .cap.hero h1 i {
-  font-style: italic;
-  color: var(--brass);
+  font-style: normal;
 }
 
 .cap p {
   font: 500 17px/1.65 var(--sans);
   color: var(--body-text);
-  max-width: 450px;
+  max-width: 540px;
 }
 
 .cap.right p {
@@ -380,24 +379,23 @@
 }
 
 .cap.hero {
-  --caption-width: 640px;
+  --caption-width: 660px;
   bottom: calc(clamp(100px, 15vh, 160px) + var(--safe-bottom));
 }
 
 .cap.hero h1 {
   font-size: clamp(32px, 3.4vw, 50px);
-  line-height: 1.08;
+  line-height: 1.14;
   margin: 0 0 20px;
 }
 
 .cap.finale {
-  --caption-width: 760px;
+  --caption-width: 800px;
   left: 50%;
   bottom: auto;
   top: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  width: min(760px, calc(100vw - 2 * var(--caption-gutter)));
 }
 
 .cap.finale .eb {
@@ -479,4 +477,29 @@
 
 .nogl .cap p {
   margin-inline: 0;
+}
+
+/* Walkthrough cards keep their side of the screen, with the content centred inside. */
+.caps .cap,
+.caps .cap.right {
+  text-align: center;
+}
+
+.caps .cap .eb,
+.caps .cap.right .eb,
+.caps .cap .spec,
+.caps .cap .hero-actions {
+  justify-content: center;
+}
+
+.caps .cap p {
+  margin-inline: auto;
+}
+
+/* A matching rule after the label keeps it visually centred. */
+.caps .cap .eb::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--brass);
 }

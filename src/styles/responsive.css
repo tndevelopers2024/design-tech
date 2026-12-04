@@ -315,15 +315,8 @@
     display: none;
   }
 
-  .frame .tag,
   .frame .ft {
     position: static;
-  }
-
-  .frame .tag {
-    align-self: flex-start;
-    margin: 14px 14px 0;
-    line-height: 1.4;
   }
 
   .frame .ft {

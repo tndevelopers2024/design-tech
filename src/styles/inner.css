@@ -1,0 +1,312 @@
+/*
+ * Inner pages follow the homepage pattern: no divider lines, one spacing rhythm,
+ * and a brass line with a square node in place of boxed cards.
+ * Loaded after the other stylesheets. The portfolio page has its own rules in pages.css.
+ */
+
+:root:root body.page-project {
+  --folio-accent: var(--brass);
+}
+
+/* ---------- Sections ---------- */
+body.page-sub .sec {
+  border-block: 0;
+}
+
+body.page-sub main > .sec:not(.page-hero) {
+  padding-block: clamp(36px, 5vh, 56px);
+}
+
+body.page-sub main > .sec.page-hero {
+  padding-bottom: clamp(36px, 5vh, 56px);
+}
+
+body.page-sub .sec.project-contact {
+  padding-top: clamp(36px, 5vh, 56px);
+}
+
+/* ---------- Line and square marker ---------- */
+body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
+  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div) {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 36px clamp(12px, 1.6vw, 24px) 0 0;
+}
+
+body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
+  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div)::before {
+  content: '';
+  position: absolute;
+  inset: 6px 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), transparent);
+  transform: none;
+}
+
+body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
+  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  transition: background-color .25s;
+}
+
+body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
+  .firm, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div):hover::after,
+body.page-sub .firm:hover .firm-body::after {
+  background: var(--brass);
+}
+
+/* ---------- Figures (About, Studio) ---------- */
+body.page-sub .stats,
+body.page-sub .contact-facts,
+body.page-sub .project-facts-strip {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  row-gap: 40px;
+}
+
+body.page-sub .stats {
+  margin-top: clamp(40px, 6vh, 64px);
+}
+
+body.page-sub .stat b {
+  font: 400 clamp(52px, 5.6vw, 84px)/1 var(--heading);
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-sub .stat-plus b::after {
+  content: '+';
+}
+
+body.page-sub .stat span {
+  max-width: 22ch;
+  margin-top: 20px;
+  font: 400 clamp(17px, 1.4vw, 21px)/1.35 var(--heading);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--foreground);
+}
+
+/* ---------- Services ---------- */
+body.page-services #servicesGrid {
+  --elevation-gap: clamp(16px, 2vw, 28px);
+  gap: clamp(36px, 5vw, 56px) var(--elevation-gap);
+  margin-top: 0;
+}
+
+body.page-services .sitem {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.page-services .sitem-media {
+  aspect-ratio: auto;
+  height: clamp(320px, 30vw, 440px);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+
+body.page-services .sitem-media img {
+  filter: none !important;
+}
+
+body.page-services .sitem:hover .sitem-media img {
+  transform: none;
+}
+
+body.page-services .sitem-body {
+  position: relative;
+  padding: 26px 8px 0 0;
+}
+
+body.page-services .sitem-body::before,
+body.page-services .sitem-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+body.page-services .sitem-body::before {
+  top: 0;
+  right: calc(-1 * var(--elevation-gap));
+  height: 1px;
+  background: var(--brass-border);
+}
+
+body.page-services .sitem-body::after {
+  top: -6px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  transition: background-color .25s;
+}
+
+body.page-services .sitem:hover .sitem-body::after {
+  background: var(--brass);
+}
+
+body.page-services .process-wrap {
+  margin-top: clamp(72px, 10vh, 112px);
+}
+
+body.page-services .typ-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 0;
+  border: 0;
+}
+
+body.page-services .trow {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-content: start;
+  gap: 10px;
+  overflow: visible;
+}
+
+body.page-services .trow > :is(.i, h3, p, .k) {
+  grid-column: 1;
+  grid-row: auto;
+  text-align: left;
+  margin: 0;
+}
+
+body.page-services .trow .i {
+  font-size: 14px;
+  color: var(--brass);
+}
+
+body.page-services .trow h3 {
+  font-size: clamp(22px, 1.8vw, 28px);
+}
+
+body.page-services .typ-grid.has-hover .trow {
+  opacity: 1;
+}
+
+/* ---------- Story timeline and philosophy (About, Studio) ---------- */
+body.page-sub .timeline {
+  border-left-color: var(--brass-border);
+}
+
+body.page-sub .tl::before {
+  left: -7px;
+  top: 8px;
+  width: 13px;
+  height: 13px;
+  transform: none;
+}
+
+body.page-sub .tl:hover::before {
+  background: var(--brass);
+}
+
+body.page-sub .studio-team {
+  border-top: 0;
+  padding-top: 0;
+}
+
+body.page-sub .philo-values span::before {
+  width: 9px;
+  height: 9px;
+  transform: none;
+}
+
+/* ---------- Practices and leadership ---------- */
+body.page-sub .firm {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.page-sub .firm-media {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+body.page-sub .firm:hover .firm-media img {
+  transform: none;
+}
+
+body.page-sub .firm li {
+  border-bottom: 0;
+}
+
+/* ---------- Contact ---------- */
+body.page-contact .contact-block:first-child {
+  padding-top: 36px;
+}
+
+body.page-contact .contact-card-meta,
+body.page-contact .contact-card-action {
+  margin-top: 0;
+}
+
+/* ---------- Project pages ---------- */
+body.page-project .project-dossier {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+body.page-project .project-dossier > * {
+  padding-inline: 0;
+}
+
+body.page-project .project-fig {
+  border-bottom: 0;
+}
+
+body.page-project .pager-card:hover {
+  background: transparent;
+}
+
+body.page-project .pager-card:hover b {
+  color: var(--brass);
+}
+
+body.page-project .pager-next::before {
+  background: linear-gradient(270deg, var(--brass), transparent);
+}
+
+body.page-project .pager-next::after {
+  left: auto;
+  right: 0;
+}
+
+body.page-project .pager-next {
+  padding-right: 0;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 800px) {
+  body.page-services .sitem-media {
+    height: 380px;
+  }
+
+  body.page-services .typ-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The ground line stops at the page edge instead of bridging past the last card in a row. */
+body.page-services #servicesGrid {
+  overflow-x: clip;
+}

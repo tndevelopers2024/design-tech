@@ -1,9 +1,10 @@
-import { PROJECT_CATEGORIES, getAllPortfolioEntries } from '../data/projects.js?v=43';
-import { $, imgSizeAttrs } from '../utils/dom.js?v=43';
-import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=26';
-import { renderStaticSections } from './sections.js?v=38';
+import { PROJECT_CATEGORIES, getAllPortfolioEntries } from '../data/projects.js?v=44';
+import { $, imgSizeAttrs } from '../utils/dom.js?v=44';
+import { wireBackToTop, wireNavigation, wireReveals } from './chrome.js?v=28';
+import { renderStaticSections } from './sections.js?v=55';
 
-const ALL_PROJECTS = getAllPortfolioEntries({ includeArchive: false });
+// Every project with photos is listed: recent commissions first, then the archive.
+const ALL_PROJECTS = getAllPortfolioEntries().filter(({ images }) => images.length > 0);
 const AVAILABLE_CATEGORIES = PROJECT_CATEGORIES.filter(
   ({ id }) => id === 'all' || ALL_PROJECTS.some((project) => project.category === id),
 );

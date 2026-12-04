@@ -1,5 +1,5 @@
-import { wireCounters, wireNavigation, wireReveals } from './chrome.js?v=26';
-import { renderStaticSections } from './sections.js?v=38';
+import { wireCounters, wireNavigation, wireReveals } from './chrome.js?v=28';
+import { renderStaticSections } from './sections.js?v=55';
 
 renderStaticSections();
 wireNavigation();

@@ -29,13 +29,12 @@
 }
 
 .h1 {
-  font: 600 clamp(34px, 3.8vw, 58px)/1.08 var(--sans);
-  letter-spacing: -.015em;
+  font: 400 clamp(34px, 3.8vw, 58px)/1.14 var(--heading);
+  letter-spacing: -.01em;
 }
 
 .h1 i {
-  font-style: italic;
-  color: var(--brass);
+  font-style: normal;
 }
 
 .lead {
@@ -143,6 +142,12 @@
   padding-bottom: 10vh;
 }
 
+@media (min-width: 1081px) {
+  #work > .work-head {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+}
+
 .case-studies {
   padding-bottom: 14vh;
 }
@@ -173,7 +178,7 @@
 }
 
 .cs-title {
-  font: 600 clamp(28px, 2.8vw, 42px)/1.1 var(--sans);
+  font: 400 clamp(28px, 2.8vw, 42px)/1.1 var(--heading);
   color: var(--foreground);
 }
 
@@ -240,17 +245,15 @@
   display: block;
   width: 100%;
   height: auto;
+  /* Every project photo shares one shape, whatever the source file's. */
+  aspect-ratio: 1080 / 566;
   object-fit: cover;
 }
 
 .cs-rest {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.cs-rest-1 {
   grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .frame {
@@ -291,11 +294,11 @@
 }
 
 .frame .ft h3 {
-  font: 600 clamp(32px, 3.8vw, 58px)/1.06 var(--sans);
+  font: 400 clamp(32px, 3.8vw, 58px)/1.06 var(--heading);
 }
 
 .frame .ft h3 i {
-  font-style: italic;
+  font-style: normal;
 }
 
 .frame .ft .n {
@@ -304,20 +307,6 @@
   text-transform: uppercase;
   color: var(--body-text);
   text-align: right;
-}
-
-.frame .tag {
-  position: absolute;
-  top: 28px;
-  right: clamp(24px, 3.5vw, 48px);
-  font: 600 11px/1 var(--sans);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--body-text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  padding: 10px 14px;
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
@@ -619,6 +608,10 @@
   transform: scale(1.04);
 }
 
+:root[data-theme='dark'] .sitem-media img {
+  filter: saturate(.82) sepia(.12) brightness(.86);
+}
+
 .sitem-body {
   padding: 28px 28px 34px;
 }
@@ -641,37 +634,213 @@
   color: var(--body-text);
 }
 
+.services-showcase .services-head {
+  display: block;
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.services-showcase .lead {
+  margin-top: 12px;
+}
+
+.services-carousel .services-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 30%;
+  gap: clamp(12px, 1.5vw, 24px);
+  margin-top: clamp(28px, 4vw, 56px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.services-carousel .sitem {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  scroll-snap-align: start;
+}
+
+.services-carousel .sitem-media {
+  border: 0;
+  border-radius: 4px;
+}
+
+.services-carousel .sitem-body {
+  padding: 15px 2px 4px;
+}
+
+.services-carousel .sitem h3 {
+  margin-bottom: 6px;
+  font: 400 clamp(21px, 2vw, 30px)/1.2 var(--heading);
+}
+
+.services-carousel .sitem p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.services-carousel-footer,
+.services-carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.services-carousel-footer {
+  margin-top: 12px;
+}
+
+.services-carousel-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--foreground);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+}
+
+.services-carousel-controls button:hover {
+  background: var(--hover-tint);
+}
+
+@media (max-width: 960px) {
+  .services-carousel .services-grid {
+    grid-auto-columns: 44%;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-carousel .services-grid {
+    grid-auto-columns: 82%;
+  }
+}
+
 .process-wrap {
   margin-top: 12vh;
+}
+
+/* Standalone on the homepage, between services and selected work. */
+.process-home {
+  padding-block: clamp(48px, 8vh, 96px);
+}
+
+.process-home .process-wrap {
+  margin-top: 0;
 }
 
 .process-grid {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-  margin-top: 4vh;
-  padding-top: 36px;
-  border-top: 1px solid var(--line);
+  row-gap: 44px;
+  margin-top: clamp(32px, 5vh, 56px);
+}
+
+/* Each step carries its own stretch of the timeline; together they read as one line. */
+.process-step {
+  position: relative;
+  padding: 40px clamp(16px, 2.2vw, 32px) 0 0;
+}
+
+.process-step::before,
+.process-step::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.process-step::before {
+  top: 6px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-border));
+  transform-origin: left;
+}
+
+.process-step:last-child::before {
+  background: linear-gradient(90deg, var(--brass), transparent);
+}
+
+/* Square node, echoing the window in the logo. */
+.process-step::after {
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  transition: background-color .25s;
+}
+
+.process-step:hover::after {
+  background: var(--brass);
 }
 
 .process-step span {
   display: block;
-  font: 600 12px/1 var(--sans);
-  letter-spacing: .2em;
+  font: 400 clamp(44px, 5vw, 76px)/1 var(--heading);
   color: var(--brass);
-  margin-bottom: 14px;
+  margin-bottom: 22px;
 }
 
 .process-step h4,
 .process-step h3 {
-  font: 600 clamp(22px, 1.8vw, 28px)/1.15 var(--sans);
+  font: 400 clamp(24px, 2.2vw, 34px)/1.15 var(--heading);
   margin-bottom: 10px;
 }
 
 .process-step p {
+  max-width: 28ch;
   font: 500 16px/1.65 var(--sans);
   color: var(--body-text);
+}
+
+/* Draw the line as it scrolls into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process-step::before {
+      animation: process-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes process-draw {
+  from { transform: scaleX(0); }
+}
+
+/* Stacked on phones: the timeline runs down the left edge. */
+@media (max-width: 600px) {
+  .process-step {
+    padding: 0 0 0 36px;
+  }
+
+  .process-step::before {
+    top: 0;
+    left: 6px;
+    width: 1px;
+    height: calc(100% + 44px);
+    animation: none;
+  }
+
+  .process-step:last-child::before {
+    height: 100%;
+    background: linear-gradient(var(--brass), transparent);
+  }
+
+  .process-step span {
+    margin-bottom: 12px;
+  }
 }
 
 /* Typologies */
@@ -948,14 +1117,14 @@
 
 .philo q {
   display: block;
-  font: 600 clamp(32px, 3.8vw, 58px)/1.1 var(--sans);
+  font: 400 clamp(32px, 3.8vw, 58px)/1.1 var(--heading);
   quotes: none;
   max-width: 1000px;
   margin: 6vh auto 0;
 }
 
 .philo q i {
-  font-style: italic;
+  font-style: normal;
   color: var(--brass);
 }
 
@@ -1107,14 +1276,14 @@
 .founders-quote {
   align-self: center;
   padding: clamp(32px, 4.5vw, 56px);
-  font: 600 clamp(28px, 3.1vw, 46px)/1.15 var(--sans);
+  font: 400 clamp(28px, 3.1vw, 46px)/1.15 var(--heading);
   letter-spacing: -.015em;
   color: var(--foreground);
   max-width: 22ch;
 }
 
 .founders-quote i {
-  font-style: italic;
+  font-style: normal;
   color: var(--brass);
 }
 
@@ -1327,7 +1496,18 @@ footer {
 }
 
 :root[data-theme='dark'] footer {
-  --footer-plaster-wash: rgb(19 17 15 / .91);
+  background-image: none;
+}
+
+/* Same plaster as the light theme, darkened with its grain boosted so it stays visible. */
+:root[data-theme='dark'] footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../../assets/images/footer-plaster.webp') 0 0 / 460px;
+  filter: brightness(.57) contrast(2.4) brightness(.28);
+  pointer-events: none;
 }
 
 .footer-grid {
@@ -1797,4 +1977,324 @@ footer {
 .nogl .rv {
   opacity: 1;
   transform: none;
+}
+
+.work-more {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(28px, 4vh, 40px) clamp(40px, 6vh, 64px);
+}
+
+/* The button closes the works list, so drop the spacing stacked above it. */
+.case-studies[data-set='home'] {
+  padding-bottom: 0;
+}
+
+.case-studies[data-set='home'] .cs-item:last-child {
+  padding-bottom: 0;
+}
+
+.services.services-showcase {
+  padding-top: clamp(48px, 8vh, 88px);
+  padding-bottom: clamp(48px, 8vh, 88px);
+}
+
+/* Services as an arcade: arched openings standing on one ground line. */
+.services-showcase .services-head .label {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.services-carousel .services-grid {
+  --elevation-gap: clamp(12px, 1.5vw, 24px);
+  grid-auto-columns: 25%;
+  gap: var(--elevation-gap);
+}
+
+.services-carousel .sitem {
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.services-carousel .sitem-media {
+  flex: none;
+  aspect-ratio: auto;
+  height: clamp(300px, 28vw, 420px);
+  border-radius: 999px 999px 0 0;
+}
+
+.services-carousel .sitem-body {
+  position: relative;
+  min-height: 150px;
+  padding: 26px 8px 4px 0;
+}
+
+/* Ground line, bridging the gap to the next card, with the timeline's square node. */
+.services-carousel .sitem-body::before,
+.services-carousel .sitem-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.services-carousel .sitem-body::before {
+  top: 0;
+  right: calc(-1 * var(--elevation-gap));
+  height: 1px;
+  background: var(--brass-border);
+}
+
+.services-carousel .sitem-body::after {
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  transition: background-color .25s;
+}
+
+.services-carousel .sitem:hover .sitem-body::after {
+  background: var(--brass);
+}
+
+.services-carousel .sitem .si {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* Full colour in both themes, and no zoom on hover. */
+.services-carousel .sitem-media img,
+:root[data-theme='dark'] .services-carousel .sitem-media img {
+  filter: none;
+}
+
+.services-carousel .sitem:hover .sitem-media img {
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .services-carousel .services-grid {
+    grid-auto-columns: 40%;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-carousel .services-grid {
+    grid-auto-columns: 74%;
+  }
+
+  .services-carousel .sitem-media {
+    height: 380px;
+  }
+}
+
+/* Drawing sheets and collages carry labels to the edges, so fit them whole. */
+.cs-fig img:is([src*='-board'], [src*='-plans'], [src*='-overlay'], [src*='-development'], [src*='-interiors']) {
+  object-fit: contain;
+}
+
+/* Divide each homepage section the same way. */
+.process-home,
+.process-home + #work {
+  border-top: 1px solid var(--line);
+}
+
+.process-home + #work {
+  padding-top: clamp(48px, 8vh, 88px);
+}
+
+/* Press and records: clippings shown whole from the top, opening full size on click. */
+.press-home {
+  padding-block: clamp(48px, 8vh, 88px);
+  border-top: 1px solid var(--line);
+}
+
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.press-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  border-top: 1px solid var(--brass-border);
+  padding-top: 24px;
+}
+
+.press-clip {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.press-clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.press-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.press-meta {
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.press-body h3 {
+  font: 400 clamp(22px, 2vw, 30px)/1.2 var(--heading);
+}
+
+.press-body p:not(.press-meta) {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body-text);
+}
+
+@media (max-width: 1080px) {
+  .press-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .press-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.press-head .label {
+  margin-bottom: 18px;
+}
+
+/* Homepage figures, drawn like the delivery timeline. */
+.studio-home .stats {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  row-gap: 44px;
+}
+
+.studio-home .stats .stat {
+  position: relative;
+  border: 0;
+  padding: 40px clamp(16px, 2.2vw, 32px) 0 0;
+}
+
+.studio-home .stat::before,
+.studio-home .stat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.studio-home .stat::before {
+  top: 6px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-border));
+}
+
+.studio-home .stat:last-child::before {
+  background: linear-gradient(90deg, var(--brass), transparent);
+}
+
+.studio-home .stat::after {
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  transition: background-color .25s;
+}
+
+.studio-home .stat:hover::after {
+  background: var(--brass);
+}
+
+.studio-home .stat b {
+  font: 400 clamp(56px, 6.4vw, 96px)/1 var(--heading);
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-home .stat-plus b::after {
+  content: '+';
+}
+
+.studio-home .stat span {
+  max-width: 22ch;
+  margin-top: 22px;
+  font: 400 clamp(18px, 1.5vw, 22px)/1.35 var(--heading);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--foreground);
+}
+
+/* Without the box, the phone grid needs no inner dividers. */
+@media (max-width: 800px) {
+  .studio-home .stats .stat {
+    border: 0;
+  }
+}
+
+/* Homepage sections are separated by space alone, without divider lines. */
+.sec.studio-home,
+.sec.services.services-showcase,
+.sec.process-home,
+.process-home + #work,
+.sec.press-home,
+.case-studies[data-set='home'] .cs-item,
+.press-home .press-item {
+  border-top: 0;
+}
+
+.press-home .press-item {
+  padding-top: 0;
+}
+
+/* The work rows no longer need as much room to read as separate. */
+.case-studies[data-set='home'] .cs-item {
+  padding-top: clamp(32px, 6vh, 64px);
+}
+
+/* One spacing rhythm between homepage sections: each side gives half of the gap. */
+.sec.studio-home,
+.sec.services.services-showcase,
+.sec.process-home,
+.process-home + #work,
+.sec.press-home {
+  padding-block: clamp(36px, 5vh, 56px);
+}
+
+.sec.press-home + .project-contact,
+#press ~ .project-contact {
+  padding-top: clamp(36px, 5vh, 56px);
+}
+
+/* The "More projects" button ends its section; the section padding supplies the gap. */
+.process-home + #work .work-more {
+  padding-bottom: 0;
+}
+
+/* Cards fade out at both edges of the services carousel; the mask suits either theme. */
+.services-showcase .services-grid {
+  --fade: clamp(24px, 6vw, 110px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
