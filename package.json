@@ -1,0 +1,39 @@
+{
+  "name": "design-tech-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design Tech (Chennai) studio website: static HTML, CSS and ES modules with a Three.js walkthrough.",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "python3 serve.py",
+    "generate": "node scripts/generate.mjs",
+    "images": "node scripts/images.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && python3 serve.py --root dist",
+    "lint": "npm run lint:js && npm run lint:html && npm run format:check && npm run check",
+    "lint:js": "eslint .",
+    "lint:html": "html-validate \"*.html\" \"projects/*.html\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "node scripts/generate.mjs --check && node scripts/check-camera.mjs && node scripts/check-links.mjs",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "check:camera": "node scripts/check-camera.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.27.0",
+    "prettier": "^3.10.2",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.35.6",
+    "three": "0.160.0"
+  }
+}

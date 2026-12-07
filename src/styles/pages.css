@@ -1178,22 +1178,6 @@ html:has(.project-viewer[open]) {
   }
 }
 
-.proj-preview {
-  margin-bottom: clamp(18px, 3vw, 28px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-elevated);
-}
-
-.proj-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
 /* Homepage philosophy */
 .philosophy-home {
   padding-block: clamp(48px, 8vw, 116px);
@@ -1448,6 +1432,24 @@ html:has(.project-viewer[open]) {
   resize: vertical;
 }
 
+.quick-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.quick-field .fld-err {
+  margin: 0;
+}
+
+.quick-field .fld-err:empty {
+  display: none;
+}
+
+.quick-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
 .quick-wide {
   grid-column: 1 / -1;
 }
@@ -1623,4 +1625,340 @@ html:has(.project-viewer[open]) {
 
 .page-portfolio .pcard-badge {
   color: var(--body-text);
+}
+
+/* Focal points for cropped photos, named after the object-position value set for the image
+   in src/data ("center 70%" → .focus-center-70). `npm run generate` checks each one exists. */
+img.focus-left-top {
+  object-position: left top;
+}
+
+img.focus-center-0 {
+  object-position: center 0%;
+}
+
+img.focus-center-5 {
+  object-position: center 5%;
+}
+
+img.focus-center-56 {
+  object-position: center 56%;
+}
+
+img.focus-center-66 {
+  object-position: center 66%;
+}
+
+img.focus-center-70 {
+  object-position: center 70%;
+}
+
+img.focus-center-82 {
+  object-position: center 82%;
+}
+
+img.focus-center-100 {
+  object-position: center 100%;
+}
+
+/* Links inside legal text are underlined, not shown by colour alone. */
+.legal-doc p a,
+.legal-doc li a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.legal-doc p .footer-link-button {
+  text-decoration: underline;
+}
+
+/* Homepage, below the walkthrough: full-width photos of completed buildings. The photo area is
+   always dark-shaded, so its white text reads the same in both themes. */
+.home-slides {
+  position: relative;
+  z-index: 3;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #141412;
+  color: #ffffff;
+}
+
+.slides-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10, 10, 9, 0.62), transparent 26%),
+    linear-gradient(to top, rgba(10, 10, 9, 0.86), rgba(10, 10, 9, 0.4) 40%, transparent 68%);
+  pointer-events: none;
+}
+
+.slide figcaption {
+  position: absolute;
+  right: var(--page-inset-right);
+  bottom: calc(136px + var(--safe-bottom));
+  z-index: 1;
+  max-width: 34ch;
+  text-align: right;
+}
+
+.slide figcaption a {
+  display: grid;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.slide figcaption b {
+  font: 400 clamp(18px, 1.7vw, 24px)/1.25 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: #c99d66;
+  text-underline-offset: 0.3em;
+}
+
+.slide figcaption span {
+  font: 400 14px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+}
+
+.slides-copy {
+  position: absolute;
+  left: var(--page-inset-left);
+  bottom: calc(clamp(48px, 9vh, 96px) + var(--safe-bottom));
+  z-index: 1;
+  max-width: min(620px, 52vw);
+}
+
+.slides-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 13px/1.4 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e2c8a8;
+}
+
+.slides-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.slides-copy h2 {
+  margin: 16px 0;
+  font: 400 clamp(36px, 5vw, 76px)/1.06 var(--heading);
+  text-wrap: balance;
+}
+
+.slides-copy h2 i {
+  font-style: normal;
+  color: #e2c8a8;
+}
+
+.slides-copy h2 + p {
+  max-width: 42ch;
+  font: 400 clamp(16px, 1.3vw, 19px)/1.6 var(--sans);
+}
+
+.slides-copy .hero-actions {
+  margin-top: 28px;
+}
+
+.slides-copy .hero-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: #ffffff;
+}
+
+.slides-controls {
+  position: absolute;
+  right: var(--page-inset-right);
+  bottom: calc(76px + var(--safe-bottom));
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.slides-controls button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-pill);
+  background: rgba(10, 10, 9, 0.45);
+  color: #ffffff;
+  font: 400 13px/1 var(--sans);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.home-slides :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Phones and tablets: photo on top, text underneath, so neither covers the other. */
+@media (max-width: 820px) {
+  .home-slides {
+    display: grid;
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 0;
+    background: var(--surface);
+    color: var(--foreground);
+  }
+
+  .slides-stage {
+    position: relative;
+    height: 62vh;
+    height: 62svh;
+    min-height: 380px;
+    background: #141412;
+    color: #ffffff;
+  }
+
+  .slide figcaption {
+    right: var(--page-inset-right);
+    left: var(--page-inset-left);
+    bottom: 68px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .slides-controls {
+    grid-row: 1;
+    grid-column: 1;
+    position: static;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 12px var(--page-inset-left);
+  }
+
+  .slides-stage {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .slides-copy {
+    position: static;
+    max-width: none;
+    padding: 28px var(--page-inset-right) 8px var(--page-inset-left);
+  }
+
+  .slides-eyebrow,
+  .slides-copy h2 i {
+    color: var(--brass);
+  }
+
+  .slides-copy .hero-btn-secondary {
+    border-color: var(--line);
+    color: var(--foreground);
+  }
+
+  .slides-copy .hero-btn-primary:focus-visible,
+  .slides-copy .hero-btn-secondary:focus-visible {
+    outline-color: var(--brass);
+  }
+}
+
+/* Phones held sideways: keep the whole opening screen readable. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .slides-stage {
+    min-height: 300px;
+  }
+}
+
+@media print {
+  .slides-controls,
+  .slide:not(.is-active) {
+    display: none;
+  }
+
+  .home-slides {
+    height: auto;
+    background: none;
+    color: #000000;
+  }
+
+  .home-slides :is(.slides-stage, .slide, .slides-copy, .slide figcaption) {
+    position: static;
+    height: auto;
+    color: #000000;
+  }
+}
+
+/* These two photos carry a watermark in the lower left corner: enlarge them from the top
+   right so it falls outside the frame. Remove once clean originals arrive. */
+.slide-codissia img {
+  transform: scale(1.14);
+  transform-origin: top right;
+}
+
+.slide-kamakshi img {
+  transform: scale(1.24);
+  transform-origin: top right;
+}
+
+/* Extra shade behind the opening text, for photos with a bright sky. */
+@media (min-width: 821px) {
+  .slide::after {
+    background:
+      linear-gradient(to right, rgba(10, 10, 9, 0.6), transparent 52%),
+      linear-gradient(to bottom, rgba(10, 10, 9, 0.62), transparent 26%),
+      linear-gradient(to top, rgba(10, 10, 9, 0.86), rgba(10, 10, 9, 0.4) 40%, transparent 68%);
+  }
+}
+
+/* Fit the whole slider under the fixed header, clear of the floating corner buttons. */
+@media (min-width: 821px) {
+  .home-slides {
+    height: calc(100vh - var(--nav-clearance));
+    height: calc(100svh - var(--nav-clearance));
+  }
+
+  .slide figcaption,
+  .slides-controls {
+    right: calc(var(--page-inset-right) + 64px);
+  }
+
+  .slide figcaption {
+    bottom: 108px;
+  }
+
+  .slides-controls {
+    bottom: 48px;
+  }
+
+  .slides-copy {
+    bottom: 48px;
+  }
 }

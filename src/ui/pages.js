@@ -1,7 +1,9 @@
-import { wireCounters, wireNavigation, wireReveals } from './chrome.js?v=29';
-import { renderStaticSections } from './sections.js?v=57';
+/** About, services, studio, legal and 404 pages. */
+import { wireCounters, wireReveals } from './chrome.js';
+import { wireTypologies } from './sections.js';
+import { initSite } from './site.js';
 
-renderStaticSections();
-wireNavigation();
+initSite();
+wireTypologies();
 wireReveals();
 wireCounters();

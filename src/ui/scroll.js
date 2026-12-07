@@ -1,13 +1,12 @@
-import { NK } from '../config/cameraPath.js';
 import { $ } from '../utils/dom.js';
 
 /** Drive the camera walkthrough until the first content section. */
-export function setupScrollWalkthrough({ state, clock, frame, renderer }) {
+export function setupScrollWalkthrough({ state, clock, frame, renderer, steps }) {
   const { gsap, ScrollTrigger } = globalThis;
   const story = $('#story');
   const firstSection = story.nextElementSibling;
 
-  story.style.setProperty('--story-length', NK * 88 + 100);
+  story.style.setProperty('--story-length', steps * 88 + 100);
   const anchor = document.getElementById(location.hash.slice(1));
   anchor?.scrollIntoView();
 

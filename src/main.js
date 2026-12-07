@@ -1,29 +1,25 @@
+/**
+ * The scroll-driven 3D walkthrough engine, shared by every scene in src/scenes. A scene
+ * module exports `keyframes`, `intro`, `chapters` and `build(context)`; build adds the
+ * model to the scene and returns { isInside(position), update(frameInfo), reflector? }.
+ */
 import * as THREE from 'three';
-import { NK, INTRO_FROM, createCameraPath } from './config/cameraPath.js';
-import { CHAPTERS } from './data/portfolio.js?v=8';
-import { getPixelRatio } from './config/quality.js?v=28';
-import { createRenderer } from './engine/renderer.js?v=28';
-import { createTextures } from './engine/textures.js?v=29';
+import { createCameraPath } from './config/cameraPath.js';
+import { getPixelRatio } from './config/quality.js';
+import { createRenderer } from './engine/renderer.js';
+import { createTextures } from './engine/textures.js';
 import { createSky } from './engine/sky.js';
-import { createPostProcessing } from './engine/postprocessing.js?v=29';
+import { createPostProcessing } from './engine/postprocessing.js';
 import { createMaterials, noAO } from './scene/materials.js';
 import { createGeometryHelpers } from './scene/geometry.js';
-import { buildTerrain } from './scene/terrain.js';
-import { createVegetationBuilders } from './scene/vegetation.js';
-import { ARCH_LEVELS, buildArchitecture } from './scene/architecture.js?v=29';
-import { buildInteriors } from './scene/interiors.js';
-import { buildLandscape } from './scene/landscape.js?v=29';
-import { buildLighting } from './scene/lighting.js';
-import { buildWordmark3D } from './scene/wordmark.js';
-import { revealSite } from './ui/intro.js?v=20';
-import { setupScrollWalkthrough } from './ui/scroll.js?v=28';
-import {
-  enableNoGLFallback,
-  wireSections,
-} from './ui/sections.js?v=57';
-import { $, reduceMotion } from './utils/dom.js?v=47';
+import { revealSite } from './ui/intro.js';
+import { setupScrollWalkthrough } from './ui/scroll.js';
+import { enableNoGLFallback, wireSections } from './ui/sections.js';
+import { $, reduceMotion } from './utils/dom.js';
 
-export async function main() {
+export async function main(walkthrough) {
+  const { keyframes, intro: INTRO_FROM, chapters: CHAPTERS } = walkthrough;
+  const NK = keyframes.length - 1;
   if (!globalThis.gsap || !globalThis.ScrollTrigger) {
     enableNoGLFallback();
     return;
@@ -52,13 +48,9 @@ export async function main() {
   const materials = createMaterials(textures);
   const { mat, liveGlass, envMats, levels, reg, registerLight } = materials;
 
-  const { skyMat, sunDir } = createSky(scene, renderer, noAO);
-  buildTerrain(scene, root, mat);
-
+  const { updateSky, sunDir } = await (walkthrough.createSky ?? createSky)(scene, renderer, noAO);
   const helpers = createGeometryHelpers(root, textures.tBlob, mat);
-  const vegetation = createVegetationBuilders(root, textures, mat, helpers, ARCH_LEVELS.FL);
-
-  const arch = await buildArchitecture({
+  const model = await walkthrough.build({
     scene,
     root,
     renderer,
@@ -66,12 +58,9 @@ export async function main() {
     textures,
     materials,
     helpers,
+    sunDir,
+    maxAniso,
   });
-
-  buildInteriors({ root, arch, materials, helpers, vegetation });
-  await buildLandscape({ root, materials, vegetation });
-  buildLighting(scene, root, sunDir, arch, registerLight);
-  await buildWordmark3D(root, maxAniso);
 
   if (renderer.getContext().isContextLost()) {
     enableNoGLFallback();
@@ -79,13 +68,13 @@ export async function main() {
   }
 
   const { composer, stripStillsPasses } = createPostProcessing(renderer, scene, camera);
-  const sample = createCameraPath();
+  const sample = createCameraPath(keyframes);
 
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   stripStillsPasses(root, mat, liveGlass, envMats);
 
-  const reflector = root.userData.refl;
+  const { reflector } = model;
   const bufferSize = new THREE.Vector2();
   function sizeWalkthrough() {
     const width = Math.max(1, canvas.clientWidth);
@@ -104,7 +93,6 @@ export async function main() {
   sizeWalkthrough();
 
   // Reset scene illumination for the opening intro sequence.
-  if (root.userData.word) root.userData.word.visible = true;
   for (const r of reg) r.o[r.p] = 0;
   renderer.toneMappingExposure = 0.85;
 
@@ -155,17 +143,17 @@ export async function main() {
     camera.lookAt(camT);
     const portraitFit = THREE.MathUtils.clamp(Math.sqrt(1 / camera.aspect), 1, 1.35);
     camera.fov = THREE.MathUtils.damp(camera.fov, fov * portraitFit, 14, dt);
-    camera.updateProjectionMatrix();
+    if (walkthrough.frameCamera) walkthrough.frameCamera(camera, state.p * NK);
+    else camera.updateProjectionMatrix();
 
-    const inside = camP.x > -9 && camP.x < 12.2 && camP.z > -6 && camP.z < 7.1 && camP.y < 8 ? 1 : 0;
+    const inside = model.isInside(camP) ? 1 : 0;
     state.inside += (inside - state.inside) * (1 - Math.exp(-dt * 1.6));
     const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
     state.dark = reduceMotion ? darkTarget : THREE.MathUtils.damp(state.dark, darkTarget, 6, dt);
 
     renderer.toneMappingExposure = state.exp * (1 + state.inside * 0.08) * (1 - state.dark * 0.12);
 
-    skyMat.uniforms.level.value = levels.sky;
-    skyMat.uniforms.dark.value = state.dark;
+    updateSky(levels.sky, state.dark);
     scene.fog.color.copy(dayFog).lerp(nightFog, state.dark);
 
     for (const r of reg) {
@@ -174,20 +162,13 @@ export async function main() {
     }
     for (const m of envMats) m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky) * (1 - state.dark * 0.62);
 
-    const flame = root.userData.flame;
-    flame.uniforms.time.value = time;
-    flame.uniforms.level.value = levels.interior;
-    root.userData.fireLight.intensity = 9 * levels.interior * (0.8 + 0.2 * Math.sin(time * 9) * Math.sin(time * 5.3));
-    mat.water.normalMap.offset.set(time * 0.012, time * 0.008);
+    model.update({ time, dt, levels, state, camera: camP });
 
     if (reflector) {
       reflector.material.uniforms.time.value = time;
       camera.updateMatrixWorld();
       frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-      if (frustum.intersectsBox(poolBounds)) root.userData.reflRender();
-    }
-    if (root.userData.word) {
-      root.userData.word.material.opacity = 0.3 * levels.sky * (1 - Math.min(1, state.p / 0.05));
+      if (frustum.intersectsBox(poolBounds)) model.renderReflection();
     }
 
     composer.render(dt);
@@ -227,7 +208,7 @@ export async function main() {
   const viewportObserver = new ResizeObserver(sizeWalkthrough);
   viewportObserver.observe(canvas);
 
-  setupScrollWalkthrough({ state, clock, frame, renderer });
+  setupScrollWalkthrough({ state, clock, frame, renderer, steps: NK });
   wireSections();
 
   revealSite({ state, levels });

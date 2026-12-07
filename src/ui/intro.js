@@ -23,5 +23,10 @@ export function revealSite({ state, levels }) {
   if (hud) hud.style.opacity = pastWalkthrough ? 0 : 1;
   if (caps) caps.style.opacity = pastWalkthrough ? 0 : 1;
 
+  // The animation loop has just started: drop the loader once its first frame is on screen.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => document.documentElement.classList.add('scene-ready')),
+  );
+
   ScrollTrigger?.refresh();
 }

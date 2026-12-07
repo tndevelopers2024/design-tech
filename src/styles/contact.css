@@ -344,3 +344,23 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* Field layout: the label, input and error message sit inside one .fld wrapper. */
+.fld label {
+  display: block;
+}
+
+.fld-note {
+  margin: -6px 0 4px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--mute);
+}
+
+.fld-err:empty {
+  margin: 0;
+}
+
+.fld input[aria-invalid='true'],
+.fld textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}

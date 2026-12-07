@@ -1,289 +1,289 @@
-import { ENQUIRY_TYPES } from '../data/projects.js';
+/**
+ * Contact page: the enquiry form, sent to the studio inbox through FormSubmit. The form
+ * shows "Sending…" while it waits, then either a confirmation or a clear error with
+ * WhatsApp / email / copy fallbacks (the brief is never lost).
+ */
+import {
+  CONTACT,
+  ENQUIRY_ENDPOINT,
+  ENQUIRY_TIMEOUT_MS,
+  SITE_NAME,
+  mailtoUrl,
+  whatsappUrl,
+} from '../config/site.js';
 import { $ } from '../utils/dom.js';
-import { wireNavigation, wireReveals } from './chrome.js?v=29';
-import { renderStaticSections } from './sections.js?v=57';
+import { formatPhone, validateEnquiry } from '../utils/validation.js';
+import { trackEvent } from './analytics.js';
+import { wireReveals } from './chrome.js';
+import { initSite } from './site.js';
 
-const PRACTICE_SCOPES = [
-  'Architecture',
-  'Interiors',
-  'Commercial',
-  'Not sure',
-];
-
+// Links from project pages pass the long practice names.
 const PRACTICE_PARAM_ALIASES = {
   'Design Tech · Architecture': 'Architecture',
   'Design Tech Projects · Interiors': 'Interiors',
   'DC Executions · Commercial': 'Commercial',
   'Not sure yet': 'Not sure',
 };
+// One enquiry per minute from the same tab, to stop accidental repeats.
+const RESEND_WAIT_MS = 60000;
+const LAST_SENT_KEY = 'dt_enquiry_sent_at';
 
-function renderSelectableChips(host, items, onSelect, initialValue) {
-  if (!host) return;
-  const activeIdx = Math.max(0, items.indexOf(initialValue));
-  host.innerHTML = items
-    .map(
-      (item, idx) =>
-        `<button type="button" class="${idx === activeIdx ? 'is-on' : ''}" aria-pressed="${idx === activeIdx}" data-val="${item}">${item}</button>`,
-    )
-    .join('');
-
-  host.querySelectorAll('button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      onSelect(btn.dataset.val);
-      host.querySelectorAll('button').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-on', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
+/** Toggle-button group (typology / practice); returns a getter for the selected value. */
+function wireChips(host, requested) {
+  const buttons = [...(host?.querySelectorAll('button[data-val]') || [])];
+  let selected = buttons[0]?.dataset.val || '';
+  const select = (value) => {
+    selected = value;
+    buttons.forEach((button) => {
+      const active = button.dataset.val === value;
+      button.classList.toggle('is-on', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-  });
+  };
+  if (buttons.some((button) => button.dataset.val === requested)) select(requested);
+  buttons.forEach((button) => button.addEventListener('click', () => select(button.dataset.val)));
+  return () => selected;
 }
 
 function wireCopyButtons() {
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const defaultLabel = btn.textContent;
-    btn.addEventListener('click', async () => {
-      const value = btn.dataset.copy;
-      if (!value) return;
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    const defaultLabel = button.textContent;
+    button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(value);
-        btn.textContent = 'Copied';
-        btn.classList.add('is-copied');
-        setTimeout(() => {
-          btn.textContent = defaultLabel;
-          btn.classList.remove('is-copied');
-        }, 1800);
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
       } catch {
-        // Fallback when clipboard permissions are unavailable.
+        button.textContent = 'Copy failed';
       }
+      setTimeout(() => {
+        button.textContent = defaultLabel;
+      }, 1800);
     });
   });
 }
 
-function wireContactForm() {
-  const typesHost = $('#enquiryTypes');
-  const practiceHost = $('#practiceTypes');
+function recentlySent() {
+  try {
+    return Date.now() - Number(sessionStorage.getItem(LAST_SENT_KEY) || 0) < RESEND_WAIT_MS;
+  } catch {
+    return false;
+  }
+}
+
+function rememberSent() {
+  try {
+    sessionStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+  } catch {
+    // Not critical: only used to slow down repeat sends.
+  }
+}
+
+/** POST the enquiry to FormSubmit; resolves only when the service confirms delivery. */
+async function sendEnquiry(payload) {
+  if (!navigator.onLine) throw new Error('offline');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ENQUIRY_TIMEOUT_MS);
+  try {
+    const response = await fetch(ENQUIRY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || String(data?.success) !== 'true') {
+      throw new Error(data?.message || `FormSubmit responded with ${response.status}`);
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function failureMessage(error) {
+  if (error.message === 'offline') return 'You seem to be offline, so your enquiry was not sent.';
+  if (error.name === 'AbortError') return 'The connection timed out, so your enquiry was not sent.';
+  return 'Something went wrong on our side, so your enquiry was not sent.';
+}
+
+function buildSummary(values, type, practice) {
+  return [
+    `Name: ${values.name}`,
+    `Phone: ${values.phone ? formatPhone(values.phone) : '—'}`,
+    `Email: ${values.email || '—'}`,
+    `Project: ${type}`,
+    `Practice: ${practice}`,
+    '',
+    values.message || '—',
+  ].join('\n');
+}
+
+function buildPayload(values, subject, type, practice) {
+  const payload = {
+    _subject: subject,
+    _template: 'table',
+    _captcha: 'false',
+    name: values.name,
+    phone: values.phone ? formatPhone(values.phone) : '—',
+    email: values.email || '—',
+    projectType: type,
+    practice,
+    message: values.message || '—',
+  };
+  if (values.email) {
+    payload._replyto = values.email;
+    payload._autoresponse = `Thank you for contacting ${SITE_NAME}. We have received your enquiry and will reply soon. For anything urgent, call ${CONTACT.landline.label}.`;
+  }
+  return payload;
+}
+
+function wireEnquiryForm() {
   const form = $('#enquiryForm');
-  const doneBox = $('#enquiryDone');
-  const preview = $('#enquiryPreview');
-  const copySummaryBtn = $('#copySummaryBtn');
-  const reopenMailBtn = $('#reopenMailBtn');
-  const reopenWaBtn = $('#reopenWaBtn');
-  const editEnquiryBtn = $('#editEnquiryBtn');
-  const submitBtn = form?.querySelector('button[type="submit"]');
+  if (!form) return;
+  const params = new URLSearchParams(location.search);
+  const practiceParam = params.get('practice');
+  const getType = wireChips($('#enquiryTypes'), params.get('type'));
+  const getPractice = wireChips(
+    $('#practiceTypes'),
+    PRACTICE_PARAM_ALIASES[practiceParam] || practiceParam,
+  );
 
-  const nameInput = $('#fldName');
-  const phoneInput = $('#fldPhone');
-  const emailInput = $('#fldEmail');
-  const locationInput = $('#fldLocation');
-  const scaleInput = $('#fldScale');
-  const msgInput = $('#fldMessage');
-  const consentInput = $('#fldConsent');
-  const honeypotInput = $('#fldCompany');
+  const field = {
+    name: $('#fldName'),
+    phone: $('#fldPhone'),
+    email: $('#fldEmail'),
+    message: $('#fldMessage'),
+    consent: $('#fldConsent'),
+    honeypot: $('#fldCompany'),
+  };
+  const errorBox = {
+    name: $('#errName'),
+    phone: $('#errPhone'),
+    email: $('#errEmail'),
+    contact: $('#errContact'),
+    consent: $('#errConsent'),
+  };
+  // Which inputs to mark invalid for each kind of error.
+  const invalidFields = {
+    name: ['name'],
+    phone: ['phone'],
+    email: ['email'],
+    contact: ['phone', 'email'],
+    consent: ['consent'],
+  };
+  const submit = form.querySelector('button[type="submit"]');
+  const submitLabel = submit.querySelector('[data-submit-label]');
+  const status = $('#enquiryStatus');
+  const done = $('#enquiryDone');
+  const doneTitle = $('#enquiryDoneTitle');
+  let summary = '';
 
-  const nameWrap = $('#fldNameWrap');
-  const phoneWrap = $('#fldPhoneWrap');
-  const emailWrap = $('#fldEmailWrap');
-  const consentWrap = $('#fldConsentWrap');
-  const errName = $('#errName');
-  const errPhone = $('#errPhone');
-  const errEmail = $('#errEmail');
-  const errContact = $('#errContact');
-  const errConsent = $('#errConsent');
+  const clearErrors = () => {
+    Object.values(errorBox).forEach((box) => {
+      box.textContent = '';
+    });
+    Object.values(field).forEach((input) => input.removeAttribute('aria-invalid'));
+  };
+  ['name', 'phone', 'email'].forEach((key) => field[key].addEventListener('input', clearErrors));
+  field.consent.addEventListener('change', clearErrors);
 
-  const params = new URLSearchParams(window.location.search);
-  const requestedType = params.get('type');
-  const rawPractice = params.get('practice');
-  const requestedPractice = PRACTICE_PARAM_ALIASES[rawPractice] || rawPractice;
-  const initialType = ENQUIRY_TYPES.includes(requestedType) ? requestedType : ENQUIRY_TYPES[0];
-  const initialPractice = PRACTICE_SCOPES.includes(requestedPractice) ? requestedPractice : PRACTICE_SCOPES[0];
-
-  let selectedType = initialType;
-  let selectedPractice = initialPractice;
-  let lastSummary = '';
-
-  renderSelectableChips(typesHost, ENQUIRY_TYPES, (val) => {
-    selectedType = val;
-  }, selectedType);
-  renderSelectableChips(practiceHost, PRACTICE_SCOPES, (val) => {
-    selectedPractice = val;
-  }, selectedPractice);
-
-  const clearNameError = () => {
-    nameWrap?.classList.remove('has-err');
-    nameInput?.removeAttribute('aria-invalid');
-    if (errName) errName.textContent = '';
+  const setSending = (sending) => {
+    submit.disabled = sending;
+    submit.setAttribute('aria-busy', String(sending));
+    submitLabel.textContent = sending ? 'Sending…' : 'Send enquiry';
+    status.removeAttribute('data-state');
+    status.textContent = sending ? 'Sending your enquiry…' : '';
   };
 
-  const clearContactErrors = () => {
-    phoneWrap?.classList.remove('has-err');
-    emailWrap?.classList.remove('has-err');
-    phoneInput?.removeAttribute('aria-invalid');
-    emailInput?.removeAttribute('aria-invalid');
-    if (errPhone) errPhone.textContent = '';
-    if (errEmail) errEmail.textContent = '';
-    if (errContact) errContact.textContent = '';
+  const showResult = (sent, reason = '') => {
+    const word = document.createElement('i');
+    word.textContent = sent ? 'sent' : 'not sent';
+    doneTitle.replaceChildren('Brief ', word, '.');
+    $('#enquiryDoneMessage').textContent = sent
+      ? 'Your enquiry has reached the studio. We will reply by phone or email.'
+      : `${reason} Please send it by WhatsApp or email using the buttons below; it is ready to copy.`;
+    form.hidden = true;
+    done.hidden = false;
+    doneTitle.focus();
   };
 
-  const clearConsentError = () => {
-    consentWrap?.classList.remove('has-err');
-    consentInput?.removeAttribute('aria-invalid');
-    if (errConsent) errConsent.textContent = '';
+  const showErrors = (errors) => {
+    const keys = Object.keys(errors);
+    keys.forEach((key) => {
+      errorBox[key].textContent = errors[key];
+      invalidFields[key].forEach((name) => field[name].setAttribute('aria-invalid', 'true'));
+    });
+    field[invalidFields[keys[0]][0]].focus();
   };
 
-  const isValidIndianPhone = (raw) => {
-    const cleaned = raw.replace(/[\s\-()]/g, '');
-    // Accepts 10-digit Indian mobile (6-9xxxxxxxxx), +91/91 prefixed mobile, or 8-12 digit landline.
-    return /^(?:\+?91)?[6-9]\d{9}$/.test(cleaned) || /^(?:\+?91|0)?\d{8,11}$/.test(cleaned);
-  };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    clearErrors();
+    // Bots fill the hidden field; give them nothing to learn from.
+    if (field.honeypot.value) return;
 
-  nameInput?.addEventListener('input', clearNameError);
-  phoneInput?.addEventListener('input', clearContactErrors);
-  emailInput?.addEventListener('input', clearContactErrors);
-  consentInput?.addEventListener('change', clearConsentError);
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (honeypotInput?.value) return;
-    clearNameError();
-    clearContactErrors();
-    clearConsentError();
-
-    const name = nameInput?.value.trim() || '';
-    const phone = phoneInput?.value.trim() || '';
-    const email = emailInput?.value.trim() || '';
-    const siteLocation = locationInput?.value.trim() || '';
-    const scale = scaleInput?.value.trim() || '';
-    const message = msgInput?.value.trim() || '';
-
-    let valid = true;
-    let firstInvalid = null;
-
-    if (!name) {
-      valid = false;
-      nameWrap?.classList.add('has-err');
-      nameInput?.setAttribute('aria-invalid', 'true');
-      if (errName) errName.textContent = 'Please enter your full name';
-      firstInvalid ??= nameInput;
+    const values = {
+      name: field.name.value.trim(),
+      phone: field.phone.value.trim(),
+      email: field.email.value.trim(),
+      message: field.message.value.trim(),
+      consent: field.consent.checked,
+    };
+    const errors = validateEnquiry(values);
+    if (Object.keys(errors).length) {
+      showErrors(errors);
+      return;
     }
-
-    if (!phone && !email) {
-      valid = false;
-      phoneWrap?.classList.add('has-err');
-      emailWrap?.classList.add('has-err');
-      phoneInput?.setAttribute('aria-invalid', 'true');
-      emailInput?.setAttribute('aria-invalid', 'true');
-      if (errContact) errContact.textContent = 'Please provide a phone number or email so we can reply';
-      firstInvalid ??= phoneInput;
-    }
-
-    if (phone && !isValidIndianPhone(phone)) {
-      valid = false;
-      phoneWrap?.classList.add('has-err');
-      phoneInput?.setAttribute('aria-invalid', 'true');
-      if (errPhone) errPhone.textContent = 'Enter a valid 10-digit mobile (+91) or landline number';
-      firstInvalid ??= phoneInput;
-    }
-
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-      valid = false;
-      emailWrap?.classList.add('has-err');
-      emailInput?.setAttribute('aria-invalid', 'true');
-      if (errEmail) errEmail.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
-      firstInvalid ??= emailInput;
-    }
-
-    if (consentInput && !consentInput.checked) {
-      valid = false;
-      consentWrap?.classList.add('has-err');
-      consentInput.setAttribute('aria-invalid', 'true');
-      if (errConsent) errConsent.textContent = 'Please accept the Privacy Policy to prepare your enquiry';
-      firstInvalid ??= consentInput;
-    }
-
-    if (!valid) {
-      firstInvalid?.focus();
+    if (recentlySent()) {
+      status.dataset.state = 'error';
+      status.textContent =
+        'You sent an enquiry a moment ago. Please wait a minute before sending another.';
       return;
     }
 
-    if (submitBtn) submitBtn.disabled = true;
+    const subject = `Project enquiry — ${getType()} — ${values.name}`;
+    summary = buildSummary(values, getType(), getPractice());
+    $('#enquiryPreview').textContent = summary;
+    $('#reopenMailBtn').href = mailtoUrl({ subject, body: summary });
+    $('#reopenWaBtn').href = whatsappUrl(`${subject}\n\n${summary}`);
 
-    lastSummary = [
-      `Name: ${name}`,
-      `Phone: ${phone || '—'}`,
-      `Email: ${email || '—'}`,
-      `Project: ${selectedType}`,
-      `Practice: ${selectedPractice}`,
-      `Location: ${siteLocation || '—'}`,
-      `Scale: ${scale || '—'}`,
-      '',
-      message || '—',
-    ].join('\n');
-
-    const subject = `Project enquiry — ${selectedType} — ${name}`;
-    const mailUrl = `mailto:designtechennai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastSummary)}`;
-    const waUrl = `https://wa.me/919840334666?text=${encodeURIComponent(`${subject}\n\n${lastSummary}`)}`;
-
-    if (preview) preview.textContent = lastSummary;
-    if (reopenMailBtn) reopenMailBtn.href = mailUrl;
-    if (reopenWaBtn) reopenWaBtn.href = waUrl;
-
+    setSending(true);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/designtechennai@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: subject,
-          name,
-          phone: phone || '—',
-          email: email || '—',
-          projectType: selectedType,
-          practice: selectedPractice,
-          location: siteLocation || '—',
-          scale: scale || '—',
-          message: message || '—',
-        }),
-      });
-      if (!res.ok) throw new Error('Form submission failed');
-    } catch {
-      // Fallback: user can still send via email, WhatsApp, or copy summary in doneBox.
-    }
-
-    form.hidden = true;
-    if (doneBox) doneBox.hidden = false;
-    if (submitBtn) submitBtn.disabled = false;
-  });
-
-  copySummaryBtn?.addEventListener('click', async () => {
-    if (!lastSummary) return;
-    const span = copySummaryBtn.querySelector('span');
-    try {
-      await navigator.clipboard.writeText(lastSummary);
-      if (span) span.textContent = 'Copied summary';
-      setTimeout(() => {
-        if (span) span.textContent = 'Copy summary';
-      }, 2000);
-    } catch {
-      // Ignore if clipboard API is blocked.
+      await sendEnquiry(buildPayload(values, subject, getType(), getPractice()));
+      rememberSent();
+      trackEvent('generate_lead', { method: 'contact_form', enquiry_type: getType() });
+      showResult(true);
+    } catch (error) {
+      console.error('Enquiry was not sent:', error);
+      showResult(false, failureMessage(error));
+    } finally {
+      setSending(false);
     }
   });
 
-  editEnquiryBtn?.addEventListener('click', () => {
-    if (doneBox) doneBox.hidden = true;
-    if (form) form.hidden = false;
-    nameInput?.focus();
+  $('#copySummaryBtn')?.addEventListener('click', async () => {
+    const label = $('#copySummaryBtn span');
+    try {
+      await navigator.clipboard.writeText(summary);
+      label.textContent = 'Copied';
+    } catch {
+      // Clipboard blocked: select the text so it can be copied by hand.
+      getSelection().selectAllChildren($('#enquiryPreview'));
+      label.textContent = 'Selected';
+    }
+    setTimeout(() => {
+      label.textContent = 'Copy';
+    }, 2000);
+  });
+
+  $('#editEnquiryBtn')?.addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    field.name.focus();
   });
 }
 
-function initContactPage() {
-  renderStaticSections();
-  wireNavigation();
-  wireCopyButtons();
-  wireContactForm();
-  wireReveals();
-}
-
-initContactPage();
+initSite();
+wireCopyButtons();
+wireEnquiryForm();
+wireReveals();

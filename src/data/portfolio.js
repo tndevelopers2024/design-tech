@@ -1,41 +1,25 @@
-export const ARANYA_GALLERY = [
+export const ARCHITECTURAL_PLATES = [
   {
-    title: 'Aranya <i>House</i>',
-    meta: 'Concept Residence · Chennai<br>Architectural Prototype',
-    src: 'assets/images/aranya-exterior-visualization.webp',
-    alt: 'Front view of the Aranya House concept from the stone causeway across the reflecting pool',
-  },
-  {
-    title: 'The <i>Cantilever</i>',
-    meta: 'Exterior · Daylight<br>Concrete · Oak · Glass',
-    src: 'assets/images/aranya-cantilever-visualization.webp',
-    alt: 'Projecting concrete upper suite viewed from the terrace beside the pool',
-  },
-  {
-    title: 'Living &amp; <i>Hearth</i>',
-    meta: 'Interior<br>Slate · Marble · Bouclé',
-    src: 'assets/images/aranya-living-visualization.webp',
-    alt: 'Living room with a slate hearth, ivory sofa, oak ceiling and floor-to-ceiling windows beside the pool',
-  },
-  {
-    title: 'Kitchen &amp; <i>Dining</i>',
-    meta: 'Interior<br>Walnut · Brass · Marble',
-    src: 'assets/images/aranya-kitchen-visualization.webp',
-    alt: 'Walnut dining table in front of a marble kitchen island with shaded views across the pool',
-  },
-  {
-    title: 'The <i>Suite</i>',
-    meta: 'Upper floor<br>Walnut · Linen',
-    src: 'assets/images/aranya-suite-visualization.webp',
-    alt: 'Upper suite with a walnut headboard and linen bedding beside a wide window overlooking the pool',
+    src: '/assets/images/plate-pavilion.webp',
+    caption: 'Studio vision piece',
+    line: 'A pavilion of stone, concrete and light',
   },
 ];
 
-export const ARCHITECTURAL_PLATES = [
+/**
+ * Completed buildings shown below the homepage walkthrough, in order. `image` is a photo of that project in
+ * assets/images; `title` and `location` override the project's own when set. To swap a
+ * photo or a building, edit this list and run `npm run generate`.
+ */
+export const HOME_SLIDES = [
+  { id: 'st-joseph', image: 'st-joseph-1', location: 'Chengalpet, Tamil Nadu' },
+  { id: 'codissia', image: 'codissia-trade-fair-pyramid-entrance' },
+  { id: 'kamakshi', image: 'kamakshi-exterior-night', title: 'Dr. Kamakshi Memorial Hospital' },
   {
-    src: 'assets/images/plate-pavilion.webp',
-    caption: 'Studio vision piece',
-    line: 'A pavilion of stone, concrete and light',
+    id: 'madipakkam-courtyard',
+    image: 'madipakkam-courtyard-3',
+    title: 'Private Residence',
+    location: 'Chennai & Coimbatore',
   },
 ];
 
@@ -52,6 +36,10 @@ export const TYPOLOGIES = [
   ['Product & Master Plans', 'From 1:1 bespoke furniture detailing to 53-acre campus plans.', 'Object · Masterplan'],
 ];
 
+/** Practice options in the enquiry form ("Not sure" lets the studio decide). */
+export const PRACTICE_SCOPES = ['Architecture', 'Interiors', 'Commercial', 'Not sure'];
+
+/** Walkthrough chapters: scroll position (camera key), number and name shown in the rail. */
 export const CHAPTERS = [
   [0, '01', 'Exterior'],
   [5.5, '02', 'Interior'],

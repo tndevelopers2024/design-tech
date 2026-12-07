@@ -28,6 +28,17 @@
   content: none;
 }
 
+.page-home .nav-transparent:not(.is-scrolled)::before {
+  content: '';
+  opacity: 0.86;
+}
+
+@media (min-width: 960px) {
+  .page-home .cap:not(.finale) {
+    --caption-width: min(38vw, 510px);
+  }
+}
+
 .nav-transparent.is-scrolled {
   color: var(--foreground);
   background: var(--surface);
@@ -418,6 +429,71 @@
   height: calc(var(--story-length) * 1svh);
   z-index: 2;
   pointer-events: none;
+}
+
+/* Shown while the 3D walkthrough downloads and builds; hidden once the first frame renders. */
+.scene-loader {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity .6s ease, visibility 0s linear .6s;
+}
+
+.scene-loader-track {
+  position: relative;
+  width: 140px;
+  height: 1px;
+  background: var(--brass-border);
+  overflow: hidden;
+}
+
+.scene-loader-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 1px;
+  background: var(--brass);
+  animation: scene-loader-sweep 1.4s cubic-bezier(.45, 0, .25, 1) infinite;
+}
+
+.scene-loader-mark::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+}
+
+.scene-loader-label {
+  font: 500 10px/1 var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.scene-ready .scene-loader,
+.nogl .scene-loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes scene-loader-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
 }
 
 .nogl :is(#gl, #hud, #story, .veil) {

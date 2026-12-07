@@ -1,0 +1,85 @@
+/* Printed pages (project pages and the contact details are the ones people print): plain
+   black on white, no navigation chrome, animations, maps or forms, and full link URLs. */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --foreground: #000000;
+    --body-text: #1a1a1a;
+    --mute: #333333;
+    --line: #999999;
+    --brass: #000000;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .skip-link,
+  .nav,
+  .mobile-nav,
+  .corner-dock,
+  .consent-banner,
+  .consent-dialog,
+  #gl,
+  .veil,
+  .hud,
+  .caps,
+  #story,
+  .services-carousel-controls,
+  .portfolio-toolbar,
+  .quick-form,
+  .contact-form-card,
+  .map-embed,
+  .hero-actions,
+  .project-pager-sec,
+  .footer-mega,
+  .footer-socials,
+  .project-viewer {
+    display: none !important;
+  }
+
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sec,
+  .page-hero {
+    padding-block: 12pt !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  figure,
+  .pcard,
+  .project-fig {
+    break-inside: avoid;
+  }
+
+  main a[href^='http']::after,
+  main a[href^='/']:not([href='/'])::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .pcard::after,
+  .project-fig a::after,
+  .press-clip::after {
+    content: none !important;
+  }
+}

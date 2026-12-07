@@ -89,5 +89,11 @@ export function createSky(scene, renderer, noAO) {
   scene.environment = pmrem.fromScene(envScene, 0.03, 0.1, 200).texture;
   pmrem.dispose();
 
-  return { skyMat, sunDir };
+  return {
+    sunDir,
+    updateSky(level, dark) {
+      skyMat.uniforms.level.value = level;
+      skyMat.uniforms.dark.value = dark;
+    },
+  };
 }

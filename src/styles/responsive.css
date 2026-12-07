@@ -43,13 +43,7 @@
     mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .6) 18%, #000 46%);
   }
 
-  .proj-facts {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    padding-left: 0;
-    padding-top: 16px;
-    grid-template-columns: repeat(3, 1fr);
-  }
+  
 
   .services-grid,
   .process-grid {
@@ -65,7 +59,7 @@
     padding: 24px 20px 28px;
   }
 
-  .cgrid,
+  
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -231,34 +225,17 @@
     grid-template-columns: 1fr;
   }
 
-  .proj-trigger {
-    grid-template-columns: 26px minmax(0, 1fr) auto;
-    gap: 8px;
-  }
+  
 
-  .proj-head-right {
-    display: contents;
-  }
+  
 
-  .proj-toggle {
-    grid-column: 3;
-    grid-row: 1;
-  }
+  
 
-  .proj-cat {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: left;
-  }
+  
 
-  .proj-panel {
-    padding-left: 0;
-  }
+  
 
-  .proj-facts {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+  
 
   .trow {
     grid-template-columns: 28px minmax(0, 1fr);
@@ -283,56 +260,28 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .cgrid,
+  
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .frame {
-    height: auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
+  
 
-  .render-stack:has(.frame) :is(.plate, .frame) {
-    height: auto;
-  }
+  
 
-  .render-stack:has(.frame) .plate {
-    min-height: clamp(240px, 52vw, 420px);
-  }
+  
 
-  .frame .img {
-    position: static;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    object-fit: contain;
-    background-color: var(--surface-elevated);
-  }
+  
 
-  .frame .shade {
-    display: none;
-  }
+  
 
-  .frame .ft {
-    position: static;
-  }
+  
 
-  .frame .ft {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 14px;
-    gap: 8px;
-  }
+  
 
-  .frame .ft h3 {
-    font-size: clamp(22px, 5vw, 36px);
-  }
+  
 
-  .frame .ft .n {
-    text-align: left;
-  }
+  
 
   footer {
     padding-bottom: calc(132px + var(--safe-bottom));
@@ -422,7 +371,7 @@
 }
 
 @media (pointer: coarse) {
-  :is(.theme-btn, .cpanel-types button, .fbtn, .cta, .hero-btn, .copy-btn, #portfolioFilters button) {
+  :is(.theme-btn, .cpanel-types button, .cta, .hero-btn, .copy-btn, #portfolioFilters button) {
     min-height: 44px;
   }
 }
@@ -436,7 +385,7 @@
     font-size: 14px;
   }
 
-  :is(.plate, .frame) {
+  :is(.plate) {
     max-height: 1080px;
   }
 }

@@ -2,11 +2,16 @@
 logs/
 *.log
 
-# Editor & OS
+# Dependencies & Build
+node_modules/
+dist/
+
+# Editor, Tools & OS
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.claude/
 *.local
 *.mov
 contents/

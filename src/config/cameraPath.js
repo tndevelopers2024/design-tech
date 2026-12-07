@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+/** Aranya House walkthrough. */
 export const KEYFRAMES = [
   { p: [-1.0, 1.5, 43], t: [-1.0, 2.2, 0], f: 33 },     // 0 hero (axial, across the pool)
   { p: [-29, 3.2, 23], t: [-6, 4.6, 0], f: 36 },        // 1 left oblique
@@ -19,22 +20,24 @@ export const KEYFRAMES = [
   { p: [32, 19, 44], t: [-1.5, 3.0, 6], f: 36 },        // 15 aerial
 ];
 
-export const NK = KEYFRAMES.length - 1;
-
 export const INTRO_FROM = {
   p: new THREE.Vector3(-1.0, 1.1, 92),
   t: new THREE.Vector3(-1.0, 4.4, 0),
 };
 
-/** Create Catmull-Rom camera position & target sampler along the walkthrough curve. */
-export function createCameraPath() {
+/**
+ * Camera position and target sampler along a walkthrough's keyframes (Catmull-Rom curves).
+ * Each keyframe is { p: position, t: look-at target, f: field of view }.
+ */
+export function createCameraPath(keyframes = KEYFRAMES) {
+  const NK = keyframes.length - 1;
   const posCurve = new THREE.CatmullRomCurve3(
-    KEYFRAMES.map((k) => new THREE.Vector3(...k.p)),
+    keyframes.map((k) => new THREE.Vector3(...k.p)),
     false,
     'centripetal',
   );
   const targetCurve = new THREE.CatmullRomCurve3(
-    KEYFRAMES.map((k) => new THREE.Vector3(...k.t)),
+    keyframes.map((k) => new THREE.Vector3(...k.t)),
     false,
     'centripetal',
   );
@@ -48,6 +51,6 @@ export function createCameraPath() {
     const u = (i + t) / NK;
     posCurve.getPoint(u, outP);
     targetCurve.getPoint(u, outT);
-    return KEYFRAMES[i].f + (KEYFRAMES[i + 1].f - KEYFRAMES[i].f) * t;
+    return keyframes[i].f + (keyframes[i + 1].f - keyframes[i].f) * t;
   };
 }
