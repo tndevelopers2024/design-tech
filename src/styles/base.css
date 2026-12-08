@@ -35,8 +35,6 @@
   --brass-border: rgba(121, 86, 47, .32);
   --danger: #b42318;
   --hover-tint: rgba(0, 0, 0, .035);
-  --nav-bg: rgba(255, 255, 255, .94);
-  --nav-grad-mid: rgba(255, 255, 255, .78);
   --nav-grad-low: rgba(255, 255, 255, .3);
   --intro-glow: rgba(255, 255, 255, .82);
   --cap-bg: rgba(255, 255, 255, .91);
@@ -79,8 +77,6 @@
   --brass-border: rgba(201, 157, 102, .35);
   --danger: #f97066;
   --hover-tint: rgba(236, 232, 225, .045);
-  --nav-bg: rgba(11, 11, 10, .92);
-  --nav-grad-mid: rgba(11, 11, 10, .78);
   --nav-grad-low: rgba(11, 11, 10, .3);
   --intro-glow: rgba(11, 11, 10, .86);
   --cap-bg: rgba(16, 17, 15, .88);

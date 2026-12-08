@@ -206,7 +206,7 @@ export function renderHeader(page) {
 <header class="nav nav-transparent" id="nav"${page.navSolidAt ? ` data-nav-solid-at="${page.navSolidAt}"` : ''}>
   <a class="brand" ${brandLink}>
     ${logo()}
-    <div><b>${SITE_NAME}</b><small>Saidapet, Chennai · Est. ${FOUNDING_YEAR}</small></div>
+    <b>${SITE_NAME}</b>
   </a>
   <div class="nav-actions">
     <nav class="links" aria-label="Primary navigation">

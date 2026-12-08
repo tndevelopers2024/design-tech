@@ -1,7 +1,7 @@
 /**
  * The scroll-driven 3D walkthrough engine, shared by every scene in src/scenes. A scene
  * module exports `keyframes`, `intro`, `chapters` and `build(context)`; build adds the
- * model to the scene and returns { isInside(position), update(frameInfo), reflector? }.
+ * model to the scene and returns { isInside(position), isPale?(position), update(frameInfo), reflector? }.
  */
 import * as THREE from 'three';
 import { createCameraPath } from './config/cameraPath.js';
@@ -118,6 +118,7 @@ export async function main(walkthrough) {
   }));
   const ticks = [...document.querySelectorAll('.ticks span')];
   let lastCh = -1;
+  let wasPale = false;
   const clock = new THREE.Clock();
   const camP = new THREE.Vector3();
   const camT = new THREE.Vector3();
@@ -147,6 +148,12 @@ export async function main(walkthrough) {
     else camera.updateProjectionMatrix();
 
     const inside = model.isInside(camP) ? 1 : 0;
+    // The header switches to dark lettering against the pale interior (see layout.css).
+    const pale = model.isPale?.(camP) ?? inside === 1;
+    if (pale !== wasPale) {
+      wasPale = pale;
+      document.documentElement.classList.toggle('scene-pale', pale);
+    }
     state.inside += (inside - state.inside) * (1 - Math.exp(-dt * 1.6));
     const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
     state.dark = reduceMotion ? darkTarget : THREE.MathUtils.damp(state.dark, darkTarget, 6, dt);

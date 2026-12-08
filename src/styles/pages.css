@@ -1633,6 +1633,18 @@ img.focus-left-top {
   object-position: left top;
 }
 
+img.focus-0-50 {
+  object-position: 0% 50%;
+}
+
+img.focus-25-50 {
+  object-position: 25% 50%;
+}
+
+img.focus-center-22 {
+  object-position: center 22%;
+}
+
 img.focus-center-0 {
   object-position: center 0%;
 }

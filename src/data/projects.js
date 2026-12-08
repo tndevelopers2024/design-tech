@@ -99,6 +99,11 @@ export const SERVICES = [
     title: 'Architecture',
     description: 'Context-responsive buildings and master planning.',
     image: '/assets/images/service-architecture-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-architecture-premium.webp',
+      alt: 'South Indian courtyard residence with a limestone roof and teak screen mirrored in a still pool at golden hour',
+    },
     alt: 'Limestone courtyard residence with timber fins and a reflecting pool beneath a rain tree',
   },
   {
@@ -106,6 +111,11 @@ export const SERVICES = [
     title: 'Interior Design',
     description: 'Bespoke spatial planning, joinery, and finishes.',
     image: '/assets/images/service-interiors-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-interiors-premium.webp',
+      alt: 'Double-height living room with teak panelling, a stone sculpture in a lit niche and an ivory sofa',
+    },
     alt: 'Sunlit living room with teak joinery, linen seating, and a view into a planted courtyard',
   },
   {
@@ -113,6 +123,11 @@ export const SERVICES = [
     title: 'Project Management',
     description: 'Schedule, cost, and site execution control.',
     image: '/assets/images/service-pm-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-pm-premium.webp',
+      alt: 'Two architects in white hard hats reviewing a drawing and a tablet on a construction site',
+    },
     alt: 'Two site managers in hard hats and safety vests reviewing plans beneath a concrete colonnade',
   },
   {
@@ -120,6 +135,11 @@ export const SERVICES = [
     title: 'Construction',
     description: 'Turnkey civil and interior build delivery.',
     image: '/assets/images/service-construction-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-construction-premium.webp',
+      alt: 'Tall concrete columns and brick lattice walls going up under a timber ceiling, with a mason at work',
+    },
     alt: 'Pavilion under construction with board-formed columns, brick infill, and metal scaffolding',
   },
   {
@@ -127,6 +147,11 @@ export const SERVICES = [
     title: 'Renovation',
     description: 'Adaptive reuse preserving structure and light.',
     image: '/assets/images/service-renovation-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-renovation-premium.webp',
+      alt: 'Restored Chettinad veranda with carved teak pillars, patterned floor tiles and a brass bowl of flowers',
+    },
     alt: 'Restored Tamil courtyard veranda with carved teak columns and patterned floor tiles',
   },
   {
@@ -134,6 +159,11 @@ export const SERVICES = [
     title: 'Consultancy',
     description: 'Advisory across structural and MEP planning.',
     image: '/assets/images/service-consultancy-editorial.webp',
+    // Tall version for the arched cards on the homepage.
+    card: {
+      src: '/assets/images/service-consultancy-premium.webp',
+      alt: 'Two designers pointing out details on a scale model beside material samples and drawings',
+    },
     alt: 'Two designers reviewing a scale model, technical drawings, and material samples',
   },
 ];
@@ -154,19 +184,21 @@ const HOME_PICKS = [
     meta: [['Typology', 'Convention & exhibition'], ['Location', 'Coimbatore, Tamil Nadu'], ['Completed', 'Phase I, 2000']],
     body: 'A pillar-free exhibition hall, entered in the Limca Book of Records.',
     images: ['codissia-trade-fair-pyramid-entrance', 'codissia-trade-fair-hall-a'],
+    focus: ['0% 50%', '0% 50%'],
   },
   {
     id: 'kamakshi',
     meta: [['Typology', 'Super-speciality hospital'], ['Location', 'Pallikaranai, Chennai'], ['Completed', 'Phase I, 2013']],
     body: 'A 140-bed first phase, with a 430-bed expansion designed around a daylit courtyard.',
     images: ['kamakshi-exterior-night', 'kamakshi-exterior-day'],
+    focus: [null, '25% 50%'],
   },
   {
     id: 'greenwood-residence',
     meta: [['Typology', 'Private residence'], ['Location', 'Navalur, Chennai'], ['Completed', '2014']],
     body: 'Crisp white volumes with exposed brick and shaded balconies.',
     images: ['greenwood-residence-completed-front', 'greenwood-residence-completed-oblique'],
-    position: 'center 66%',
+    focus: ['center 66%', 'center 22%'],
   },
 ];
 

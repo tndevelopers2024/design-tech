@@ -93,17 +93,13 @@ export function vaultGeometry(offset = 0, nu = 170, nv = 140) {
 export function windowMask(offset = 0, width = 1024, height = 512) {
   const data = new Uint8Array(width * height * 4).fill(255);
   const point = { x: 0, y: 0 };
-  // Leave a narrow overlap behind the reveal to seal pinholes along the curved cut.
-  const openings = WINDOWS.map((win) => ({
-    ...win, width: win.width - 0.05, base: win.base + 0.025,
-  }));
   for (let i = 0; i < width; i++) {
     const s = (i + 0.5) / width;
     const section = vaultSection(s, offset);
     for (let j = 0; j < height; j++) {
       section((j + 0.5) / height, point);
       const z = zAt(s, point.y);
-      if (openings.some((win) => inWindow(win, z, point.y))) {
+      if (WINDOWS.some((win) => inWindow(win, z, point.y))) {
         const k = (j * width + i) * 4;
         data[k] = data[k + 1] = data[k + 2] = 0;
       }
@@ -194,7 +190,16 @@ export function leaningPolygon(points, { depth = 0, lean = LEAN, base = FLOOR, h
 export function buildWindows(parent, { reveal, frame, glass, wood }) {
   for (const side of [-1, 1]) {
     for (const [column, win] of WINDOWS.entries()) {
-      const outline = windowOutline(win);
+      // Sample the jambs along the curved vault as well as the pointed arch.
+      const corners = windowOutline(win);
+      const outline = corners.flatMap(([z, y], i) => {
+        const [nextZ, nextY] = corners[(i + 1) % corners.length];
+        const steps = Math.ceil(Math.hypot(nextZ - z, nextY - y) / 0.12);
+        return Array.from({ length: steps }, (_, j) => [
+          THREE.MathUtils.lerp(z, nextZ, j / steps),
+          THREE.MathUtils.lerp(y, nextY, j / steps),
+        ]);
+      });
       const plane = vaultX(win.z, win.base) + 0.03;
       const indices = [];
       const outside = outline.map(([z, y]) => [side * plane, FLOOR + y, z]);
@@ -219,6 +224,14 @@ export function buildWindows(parent, { reveal, frame, glass, wood }) {
         const d = new THREE.Vector2(z, y).sub(centre).normalize().multiplyScalar(0.12);
         return [z + d.x, Math.max(win.base - 0.12, y + d.y)];
       });
+      // The inside lip covers the sampled edge of the shell opening.
+      const lip = grown.map(([z, y]) => [side * (vaultX(z, y, SHELL) - 0.04), FLOOR + y, z]);
+      const trim = new THREE.BufferGeometry();
+      trim.setAttribute('position', new THREE.Float32BufferAttribute([...inside, ...lip].flat(), 3));
+      trim.setIndex(indices);
+      trim.computeVertexNormals();
+      parent.add(new THREE.Mesh(trim, frame));
+
       const ring = [];
       for (let i = 0; i < outline.length; i++) {
         const j = (i + 1) % outline.length;

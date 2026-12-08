@@ -25,6 +25,7 @@ import { focusClass, imageAttrs } from './images.mjs';
 const SIZES = {
   caseLead: '(max-width: 820px) 100vw, 45vw',
   caseRest: '(max-width: 820px) 50vw, 22vw',
+  work: '(max-width: 820px) 100vw, 62vw',
   card: '(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw',
   feature: '(max-width: 820px) 100vw, 50vw',
   service: '(max-width: 600px) 85vw, 420px',
@@ -81,17 +82,57 @@ function caseStudy(cs) {
 </article>`;
 }
 
+/**
+ * Homepage works as one showcase: a numbered list of names, and beside it the chosen project's
+ * photos (one large, one inset) with its details. src/ui/showcase.js switches on hover, focus or
+ * tap; without JavaScript every project is simply shown in turn.
+ */
+function showcase(works) {
+  const items = works.map(
+    (cs, i) => `<li class="sw-item${i === 0 ? ' is-on' : ''}">
+  <h3><button class="sw-name" type="button" aria-pressed="${i === 0}" aria-controls="sw-${cs.id}"><span class="sw-num" aria-hidden="true">${e(cs.num)}</span><span>${e(cs.title)}</span></button></h3>
+</li>`,
+  );
+  const stages = works.map((cs, i) => {
+    const [typology, location, completed] = cs.meta.map(([, value]) => e(value));
+    const photos = cs.images.map(
+      (image, n) => `<figure class="sw-photo">${img(image, SIZES.work, { position: cs.focus?.[n] ?? undefined })}</figure>`,
+    );
+    return `<div class="sw-stage${i === 0 ? ' is-on' : ''}" id="sw-${cs.id}">
+  <div class="sw-frame">
+    ${photos.join('\n')}
+    <a class="sw-open" href="${projectPath(cs.id)}" tabindex="-1" aria-hidden="true"></a>
+    <button class="sw-swap" type="button" aria-pressed="false"><span class="sr-only">Show the other photo of ${e(cs.title)} large</span></button>
+  </div>
+  <div class="sw-card">
+    <p class="sw-card-title">${e(cs.title)}</p>
+    <p class="sw-facts">${typology}<br />${location}<br />Completed ${completed}</p>
+    <p>${e(cs.body)}</p>
+    <a class="firm-link" href="${projectPath(cs.id)}">View project<span class="sr-only">: ${e(cs.title)}</span> <span aria-hidden="true">→</span></a>
+  </div>
+</div>`;
+  });
+  return `<div class="showcase rv" data-showcase>
+  <ul class="sw-list">
+    ${items.join('\n')}
+  </ul>
+  <div class="sw-stages">
+    ${stages.join('\n')}
+  </div>
+</div>`;
+}
+
 /** Three photographed works on the homepage, or the case studies on the portfolio page. */
 export function renderCaseStudies(set) {
-  const works = set === 'home' ? getHomeWorks() : CASE_STUDIES;
-  return works.map(caseStudy).join('\n');
+  if (set === 'home') return showcase(getHomeWorks());
+  return CASE_STUDIES.map(caseStudy).join('\n');
 }
 
 /** Service cards; on the homepage they sit in the auto-scrolling carousel (no reveal). */
 export function renderServices({ carousel }) {
   return SERVICES.map(
     (service) => `<article class="sitem${carousel ? '' : ' rv'}">
-  <figure class="sitem-media">${img({ src: service.image, alt: service.alt }, SIZES.service)}</figure>
+  <figure class="sitem-media">${img(carousel ? service.card : { src: service.image, alt: service.alt }, SIZES.service)}</figure>
   <div class="sitem-body">
     <span class="si">${e(service.index)}</span>
     <h3>${e(service.title)}</h3>

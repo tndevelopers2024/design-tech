@@ -1702,15 +1702,6 @@ footer {
   padding-block: clamp(28px, 4vh, 40px) clamp(40px, 6vh, 64px);
 }
 
-/* The button closes the works list, so drop the spacing stacked above it. */
-.case-studies[data-set='home'] {
-  padding-bottom: 0;
-}
-
-.case-studies[data-set='home'] .cs-item:last-child {
-  padding-bottom: 0;
-}
-
 .services.services-showcase {
   padding-top: clamp(48px, 8vh, 88px);
   padding-bottom: clamp(48px, 8vh, 88px);
@@ -1976,7 +1967,6 @@ footer {
 .sec.process-home,
 .process-home + #work,
 .sec.press-home,
-.case-studies[data-set='home'] .cs-item,
 .press-home .press-item {
   border-top: 0;
 }
@@ -1985,18 +1975,13 @@ footer {
   padding-top: 0;
 }
 
-/* The work rows no longer need as much room to read as separate. */
-.case-studies[data-set='home'] .cs-item {
-  padding-top: clamp(32px, 6vh, 64px);
-}
-
-/* One spacing rhythm between homepage sections: each side gives half of the gap. */
+/* One spacing rhythm between homepage sections, roomy enough where the background changes. */
 .sec.studio-home,
 .sec.services.services-showcase,
 .sec.process-home,
 .process-home + #work,
 .sec.press-home {
-  padding-block: clamp(36px, 5vh, 56px);
+  padding-block: clamp(56px, 9vh, 96px);
 }
 
 /* The closing contact panel follows the press section on the homepage. */
@@ -2014,4 +1999,277 @@ footer {
   --fade: clamp(24px, 6vw, 110px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
+/*
+ * Homepage in the light theme: About, How we deliver and In the news sit on a soft charcoal, so
+ * the page alternates dark and light from the first section. The dark theme keeps its own single background. Screen only:
+ * on paper the pale text would vanish.
+ */
+@media screen {
+  :root:not([data-theme='dark']) .page-home :is(#studio, .process-home, #press) {
+    --surface: #36332e;
+    --surface-elevated: #423e38;
+    --foreground: #f6f2ea;
+    --body-text: #dcd6cb;
+    --mute: #bdb6a9;
+    --line: rgba(246, 242, 234, .22);
+    --brass: #ddb784;
+    --brass-border: rgba(221, 183, 132, .42);
+    --hover-tint: rgba(246, 242, 234, .06);
+    color: var(--foreground);
+  }
+}
+
+.page-home #work > .work-head {
+  padding-bottom: clamp(32px, 6vh, 56px);
+}
+
+.page-home #work .work-more {
+  padding-top: clamp(48px, 8vh, 80px);
+}
+
+.services-showcase .services-head .lead {
+  margin-inline: auto;
+}
+
+/* Selected Work: numbered names on the left, the chosen project's photos on the right. */
+.showcase {
+  display: grid;
+  gap: 32px;
+}
+
+.sw-list {
+  list-style: none;
+}
+
+/* The same line and square marker as the services: hollow, filled for the one on show. */
+.sw-item {
+  position: relative;
+  padding-block: 10px;
+  border-top: 1px solid var(--brass-border);
+}
+
+.sw-item::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+}
+
+.sw-item.is-on::before {
+  background: var(--brass);
+}
+
+.sw-name {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: 400 clamp(16px, 1.3vw, 19px)/1.4 var(--heading);
+  text-align: left;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.sw-num {
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: var(--brass);
+}
+
+.sw-stages {
+  display: grid;
+  gap: 24px;
+}
+
+.sw-frame {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.sw-photo {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+}
+
+.sw-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sw-open,
+.sw-swap {
+  display: none;
+}
+
+/* With a mouse, the whole photo opens the project (the card's link serves keyboards). */
+.showcase.is-live .sw-open {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* Details of one project: under its photo here, over the photo with a pointer (below). */
+.sw-card {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 14px;
+  font: 500 14px/1.6 var(--sans);
+  color: var(--body-text);
+}
+
+.sw-card-title {
+  font: 400 17px/1.35 var(--heading);
+  color: var(--foreground);
+}
+
+.sw-facts {
+  color: var(--mute);
+}
+
+.sw-card .firm-link {
+  font-size: 11px;
+}
+
+.showcase.is-live .sw-item:not(.is-on) .sw-name {
+  color: var(--mute);
+}
+
+/* All stages share one cell, so switching never moves the page. */
+.showcase.is-live .sw-stages {
+  align-self: start;
+}
+
+.showcase.is-live .sw-stage {
+  position: relative;
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .4s, visibility .4s;
+}
+
+.showcase.is-live .sw-stage.is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.showcase.is-live .sw-frame {
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+
+/* One photo fills the frame; the other sits in the corner, away from the watermark. */
+.showcase.is-live .sw-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.showcase.is-live .sw-stage:not(.is-swapped) .sw-photo:nth-of-type(2),
+.showcase.is-live .sw-stage.is-swapped .sw-photo:nth-of-type(1),
+.showcase.is-live .sw-swap {
+  position: absolute;
+  inset: auto 16px 16px auto;
+  width: 25%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+}
+
+.showcase.is-live .sw-stage:not(.is-swapped) .sw-photo:nth-of-type(2),
+.showcase.is-live .sw-stage.is-swapped .sw-photo:nth-of-type(1) {
+  z-index: 1;
+  border: 3px solid var(--surface);
+}
+
+.showcase.is-live .sw-swap {
+  display: block;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.showcase.is-live .sw-swap:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (min-width: 821px) {
+  .showcase {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    column-gap: clamp(32px, 4.5vw, 80px);
+    align-items: start;
+  }
+}
+
+/*
+ * A card in the sky at the top of the photo, where there is room for it: with a mouse, or on a
+ * large touch screen. Smaller touch screens keep the details under the photo.
+ */
+@media (min-width: 821px) and (hover: hover), (min-width: 1081px) {
+  .showcase.is-live .sw-card {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    width: min(330px, 62%);
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--cap-border);
+    border-radius: var(--radius);
+    background: var(--cap-bg);
+    box-shadow: var(--shadow-soft);
+    color: var(--cap-body);
+  }
+}
+
+/* With a mouse the card waits until you point at the list or the photo. */
+@media (min-width: 821px) and (hover: hover) {
+  .showcase.is-live .sw-card {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .3s, transform .3s;
+  }
+
+  .showcase.is-live:is(:focus-within, :has(.sw-list:hover, .sw-stages:hover)) .sw-stage.is-on .sw-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 820px) {
+  /* Photos first, so a tapped name changes what is in view above it. */
+  .showcase.is-live .sw-stages {
+    order: -1;
+  }
+
+  .showcase.is-live .sw-card-title {
+    display: none;
+  }
+
+  .sw-card {
+    font-size: 15px;
+  }
+
+  .showcase.is-live .sw-stage:not(.is-swapped) .sw-photo:nth-of-type(2),
+  .showcase.is-live .sw-stage.is-swapped .sw-photo:nth-of-type(1),
+  .showcase.is-live .sw-swap {
+    inset: auto 10px 10px auto;
+    width: 32%;
+  }
 }

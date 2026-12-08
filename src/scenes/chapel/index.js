@@ -104,7 +104,7 @@ function createChapelMaterials(materials, textures) {
     ),
     shellInner: M(
       {
-        map: textures.mural,
+        color: 0xe1cda4,
         alphaMap: windowMask(SHELL),
         alphaTest: 0.5,
         roughness: 0.92,
@@ -127,14 +127,25 @@ function createChapelMaterials(materials, textures) {
     granite: M(
       {
         map: textures.granite,
+        color: 0x888581,
         bumpMap: textures.granite,
         bumpScale: 0.006,
-        roughness: 0.38,
+        roughness: 0.62,
         side: THREE.DoubleSide,
       },
       0.8,
     ),
-    figure: M({ map: textures.figure, roughness: 0.58 }, 0.18),
+    rubble: M(
+      { map: textures.rubble, bumpMap: textures.rubble, bumpScale: 0.02, roughness: 0.6, side: THREE.DoubleSide },
+      0.9,
+    ),
+    // Unlit, so the statue keeps the colours of its picture whatever the scene's light does.
+    figure: new THREE.MeshBasicMaterial({ map: textures.figure, alphaTest: 0.4, transparent: true }),
+    halo: new THREE.MeshBasicMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
     paving: M(
       {
         map: textures.paving,
@@ -158,7 +169,7 @@ function createChapelMaterials(materials, textures) {
       },
       0.6,
     ),
-    stoneLight: tone(0xb9b6b0, 0.55, 0.4),
+    stoneLight: M({ map: textures.paving, color: 0x989694, roughness: 0.48 }, 0.22),
     hex: M(
       {
         map: textures.hex,
@@ -175,12 +186,28 @@ function createChapelMaterials(materials, textures) {
     steel: M({ color: 0xdfe1e3, metalness: 1, roughness: 0.17 }, 0.48),
     alu: M({ color: 0x2a2b2d, metalness: 0.8, roughness: 0.35 }, 0.8),
     wood: M({ map: materials.mat.oak.map, color: 0xb0743c, roughness: 0.55 }, 0.4),
-    statueWhite: tone(0xb5afa4, 0.45, 0.18),
-    altarGranite: M(
-      { map: materials.mat.marble.map, color: 0x351c1e, roughness: 0.18, metalness: 0.05 },
-      0.9,
-    ),
-    heart: tone(0x67191b, 0.4, 0.6),
+    // The altar: polished black granite, angels in white, a white and gold monstrance.
+    altarGranite: M({ color: 0x0c0b0e, roughness: 0.1, metalness: 0.1 }, 0.9),
+    altarStep: M({ map: materials.mat.marble.map, color: 0x3a3b40, roughness: 0.14 }, 0.5),
+    robe: tone(0xdcdde2, 0.62, 0.25),
+    skin: tone(0xc99a7c, 0.7, 0.2),
+    hair: tone(0x432a1a, 0.6, 0.35),
+    lip: tone(0xa8605a, 0.6, 0.2),
+    linen: tone(0xe9e4d6, 0.85, 0.2),
+    wing: new THREE.MeshStandardMaterial({
+      map: textures.wing,
+      emissive: 0x3a3a3a,
+      emissiveMap: textures.wing,
+      alphaTest: 0.5,
+      roughness: 0.75,
+      side: THREE.DoubleSide,
+    }),
+    monstrance: new THREE.MeshStandardMaterial({
+      map: textures.monstrance,
+      emissive: 0x4a4a4a,
+      emissiveMap: textures.monstrance,
+      roughness: 0.45,
+    }),
     floor: M(
       { map: materials.mat.marble.map, color: 0xcab79c, roughness: 0.12, metalness: 0 },
       0.12,
@@ -204,7 +231,6 @@ function createChapelMaterials(materials, textures) {
       emissiveIntensity: 0,
     }),
     downlight: basic(0xfff3d6),
-    host: basic(0xfff6dc),
     flame: basic(0xffd27a),
   };
 }
@@ -276,13 +302,18 @@ function buildEntrance(root, cm, materials) {
     cm.white,
   );
 
-  // Glass wall set back inside the arch, with an open double door.
+  // Frameless glass set back inside the arch, as built: a slim steel channel following the
+  // curve, one rail across above the doors, and open glass doors with long handles.
   materials.liveGlass.color.set(0x344742);
-  materials.liveGlass.opacity = 0.42;
+  materials.liveGlass.opacity = 0.34;
+  // A mirror-smooth pane turns the lamps inside into a bright ball floating over the grotto.
+  materials.liveGlass.roughness = 0.45;
   materials.liveGlass.userData.envI = 0.65;
   const glassDepth = 0.35;
   const door = { half: 0.95, height: 2.6 };
-  const curve = archCurve(w - thickness - 0.02, h - thickness - 0.02, POWER).map((p) => [p.x, p.y]);
+  const rx = w - thickness - 0.02;
+  const ry = h - thickness - 0.02;
+  const curve = archCurve(rx, ry, POWER).map((p) => [p.x, p.y]);
   const outline = [
     ...curve,
     [door.half, 0],
@@ -295,34 +326,51 @@ function buildEntrance(root, cm, materials) {
     receive: false,
   }).userData.noAO = true;
 
-  const bar = (x0, x1, y0, y1) => {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(Math.max(0.05, x1 - x0), Math.max(0.05, y1 - y0), 0.07),
-      cm.alu,
-    );
-    const y = (y0 + y1) / 2;
-    mesh.position.set((x0 + x1) / 2, FLOOR + y, LEAN * y + glassDepth);
-    mesh.rotation.x = -Math.atan(LEAN);
-    root.add(mesh);
+  const at = (x, y) => new THREE.Vector3(x, FLOOR + y, LEAN * y + glassDepth);
+  const channel = new THREE.CatmullRomCurve3(curve.map(([x, y]) => at(x, y)));
+  add(root, new THREE.TubeGeometry(channel, 180, 0.03, 8), cm.steel, { cast: false });
+
+  /** A round steel bar between two points of the glass plane. */
+  const rail = (from, to, radius) => {
+    const span = to.clone().sub(from);
+    const geometry = new THREE.CylinderGeometry(radius, radius, span.length(), 10);
+    const mesh = add(root, geometry, cm.steel, { cast: false });
+    mesh.position.copy(from).addScaledVector(span, 0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), span.normalize());
   };
-  const archHeight = (x) => (h - thickness) * (1 - Math.pow(Math.abs(x) / (w - thickness), POWER));
-  bar(-door.half - 0.03, -door.half + 0.03, 0, door.height);
-  bar(door.half - 0.03, door.half + 0.03, 0, door.height);
-  bar(-door.half, door.half, door.height - 0.03, door.height + 0.03);
-  for (const x of [-2.0, 2.0]) bar(x - 0.03, x + 0.03, 0, archHeight(x));
+  const edge = rx * Math.pow(1 - door.height / ry, 1 / POWER);
+  rail(at(-edge, door.height), at(edge, door.height), 0.026);
+  for (const side of [-1, 1]) rail(at(side * door.half, 0), at(side * door.half, door.height), 0.018);
+
   for (const side of [-1, 1]) {
     const leaf = new THREE.Mesh(
       new THREE.PlaneGeometry(door.half, door.height),
       materials.liveGlass,
     );
     leaf.geometry.translate((-side * door.half) / 2, door.height / 2, 0);
-    leaf.position.set(side * door.half, FLOOR, glassDepth + 0.15);
-    leaf.rotation.y = side * 1.15;
+    // Fully open, so the leaves stay at the sides as the camera walks through.
+    leaf.rotation.y = (side * Math.PI) / 2;
     leaf.userData.noAO = true;
-    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.55, 12), cm.steel);
-    handle.position.set(-side * (door.half - 0.09), -0.2, 0.055);
-    leaf.add(handle);
-    root.add(leaf);
+    // As on frameless doors: small steel patches at the hinge corners, a polished free edge.
+    for (const y of [0.04, door.height - 0.04]) {
+      const patch = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.03), cm.steel);
+      patch.position.set(-side * 0.09, y, 0);
+      leaf.add(patch);
+    }
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(0.014, door.height, 0.014), cm.steel);
+    lip.position.set(-side * door.half, door.height / 2, 0);
+    leaf.add(lip);
+    for (const face of [-0.06, 0.06]) {
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.9, 12), cm.steel);
+      handle.position.set(-side * (door.half - 0.11), 1.15, face);
+      leaf.add(handle);
+    }
+    // Hinged on the jamb, which leans forward with the glass wall.
+    const hinge = new THREE.Group();
+    hinge.position.set(side * door.half, FLOOR, glassDepth);
+    hinge.rotation.x = Math.atan(LEAN);
+    hinge.add(leaf);
+    root.add(hinge);
   }
 }
 
@@ -347,7 +395,8 @@ function buildLeds(root, cm) {
       halfWidth: GROTTO.halfWidth,
       height: GROTTO.height,
       power: 2,
-      outer: 0.1,
+      // Just inside the edge, so no bulb peeps over the top when seen from inside the chapel.
+      outer: 0.04,
       front: GROTTO.z + 0.06,
       lean: 0.1,
     }),
@@ -426,12 +475,16 @@ export async function build({ scene, root, textures, materials, helpers, sunDir,
   buildLeds(root, cm);
   buildLighting(scene, root, sunDir, registerLight);
 
+  const isInside = (p) => {
+    if (p.z > 0.6 || p.z < -LENGTH + 1) return false;
+    const y = Math.max(0, p.y - FLOOR);
+    return y < ridge(sAt(p.z, y)) - SHELL && Math.abs(p.x) < vaultX(p.z, y, SHELL);
+  };
+
   return {
-    isInside: (p) => {
-      if (p.z > 0.6 || p.z < -LENGTH + 1) return false;
-      const y = Math.max(0, p.y - FLOOR);
-      return y < ridge(sAt(p.z, y)) - SHELL && Math.abs(p.x) < vaultX(p.z, y, SHELL);
-    },
+    isInside,
+    // The cream interior already fills the top of the view in the doorway, just before the camera is inside.
+    isPale: (p) => isInside(p) || (p.z > 0 && p.z < 4.2 && Math.abs(p.x) < 2.5 && p.y < 4),
     update({ time, levels, state }) {
       // Stained glass glows with daylight seen from inside, and at night from outside.
       const glow = levels.interior * (0.04 + 0.85 * state.inside + 0.65 * state.dark);
@@ -439,6 +492,9 @@ export async function build({ scene, root, textures, materials, helpers, sunDir,
       cm.windowGlass.emissiveIntensity =
         levels.interior * (0.42 + 0.6 * state.inside + 0.32 * state.dark);
       cm.led.emissiveIntensity = 3.2 * state.dark;
+      // The figure dims a little at night, as its halo comes up.
+      cm.figure.color.setScalar(0.82 - 0.14 * state.dark);
+      cm.halo.opacity = 0.4 + 0.35 * state.dark;
       reflection.visible = state.inside > 0.02;
       mat.water.normalMap.offset.set(time * 0.012, time * 0.008);
     },

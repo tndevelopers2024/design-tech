@@ -159,8 +159,27 @@
     <canvas id="gl"></canvas>
     <div class="veil"></div>
     <div class="scene-loader" id="sceneLoader" role="status">
-      <span class="scene-loader-track"><span class="scene-loader-mark"></span></span>
-      <span class="scene-loader-label">Loading walkthrough</span>
+      <span class="scene-loader-ring"></span>
+      <svg class="logo scene-loader-logo" viewBox="0 0 517 517" aria-hidden="true">
+        <path
+          class="lk"
+          fill-rule="evenodd"
+          d="M264 0H386V128H517V250H389V517H0V128H264Z M127 254H264V391H127Z"
+        />
+        <path class="lr" d="M389 250H517L389 517Z" />
+      </svg>
+      <span class="scene-loader-word"
+        ><span class="sr-only">Loading, please wait</span
+        ><span class="scene-loader-letters" aria-hidden="true"
+          ><i style="--i: 0">L</i><i style="--i: 1">o</i><i style="--i: 2">a</i
+          ><i style="--i: 3">d</i><i style="--i: 4">i</i><i style="--i: 5">n</i
+          ><i style="--i: 6">g</i><i style="--i: 7">,</i><i style="--i: 8">&nbsp;</i
+          ><i style="--i: 9">p</i><i style="--i: 10">l</i><i style="--i: 11">e</i
+          ><i style="--i: 12">a</i><i style="--i: 13">s</i><i style="--i: 14">e</i
+          ><i style="--i: 15">&nbsp;</i><i style="--i: 16">w</i><i style="--i: 17">a</i
+          ><i style="--i: 18">i</i><i style="--i: 19">t</i></span
+        ></span
+      >
     </div>
 
     <!-- @generated:header -->
@@ -171,7 +190,7 @@
           <use class="lk" href="/assets/favicon.svg?v=22#ink" />
           <use class="lr" href="/assets/favicon.svg?v=22#accent" />
         </svg>
-        <div><b>Design Tech</b><small>Saidapet, Chennai · Est. 1991</small></div>
+        <b>Design Tech</b>
       </a>
       <div class="nav-actions">
         <nav class="links" aria-label="Primary navigation">
@@ -298,8 +317,8 @@
         </div>
         <div class="cap right" data-k="9">
           <div class="eb">The vault</div>
-          <h2>A painted sky</h2>
-          <p>Trees climb the walls of the vault<br />towards a warm painted sky overhead.</p>
+          <h2>One curve overhead</h2>
+          <p>The parabolic shell is both wall and roof,<br />rising in a single sweep.</p>
         </div>
         <div class="cap finale" data-k="13">
           <div class="eb">Chengalpet · Completed 2016</div>
@@ -375,16 +394,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-architecture-editorial.webp"
+                  src="/assets/images/service-architecture-premium.webp"
                   srcset="
-                    /assets/images/640/service-architecture-editorial.webp   640w,
-                    /assets/images/1024/service-architecture-editorial.webp 1024w,
-                    /assets/images/service-architecture-editorial.webp      1600w
+                    /assets/images/640/service-architecture-premium.webp  640w,
+                    /assets/images/service-architecture-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Limestone courtyard residence with timber fins and a reflecting pool beneath a rain tree"
+                  width="1024"
+                  height="1280"
+                  alt="South Indian courtyard residence with a limestone roof and teak screen mirrored in a still pool at golden hour"
                   loading="lazy"
                   decoding="async"
                 />
@@ -398,16 +416,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-interiors-editorial.webp"
+                  src="/assets/images/service-interiors-premium.webp"
                   srcset="
-                    /assets/images/640/service-interiors-editorial.webp   640w,
-                    /assets/images/1024/service-interiors-editorial.webp 1024w,
-                    /assets/images/service-interiors-editorial.webp      1600w
+                    /assets/images/640/service-interiors-premium.webp  640w,
+                    /assets/images/service-interiors-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Sunlit living room with teak joinery, linen seating, and a view into a planted courtyard"
+                  width="1024"
+                  height="1280"
+                  alt="Double-height living room with teak panelling, a stone sculpture in a lit niche and an ivory sofa"
                   loading="lazy"
                   decoding="async"
                 />
@@ -421,16 +438,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-pm-editorial.webp"
+                  src="/assets/images/service-pm-premium.webp"
                   srcset="
-                    /assets/images/640/service-pm-editorial.webp   640w,
-                    /assets/images/1024/service-pm-editorial.webp 1024w,
-                    /assets/images/service-pm-editorial.webp      1600w
+                    /assets/images/640/service-pm-premium.webp  640w,
+                    /assets/images/service-pm-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Two site managers in hard hats and safety vests reviewing plans beneath a concrete colonnade"
+                  width="1024"
+                  height="1280"
+                  alt="Two architects in white hard hats reviewing a drawing and a tablet on a construction site"
                   loading="lazy"
                   decoding="async"
                 />
@@ -444,16 +460,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-construction-editorial.webp"
+                  src="/assets/images/service-construction-premium.webp"
                   srcset="
-                    /assets/images/640/service-construction-editorial.webp   640w,
-                    /assets/images/1024/service-construction-editorial.webp 1024w,
-                    /assets/images/service-construction-editorial.webp      1600w
+                    /assets/images/640/service-construction-premium.webp  640w,
+                    /assets/images/service-construction-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Pavilion under construction with board-formed columns, brick infill, and metal scaffolding"
+                  width="1024"
+                  height="1280"
+                  alt="Tall concrete columns and brick lattice walls going up under a timber ceiling, with a mason at work"
                   loading="lazy"
                   decoding="async"
                 />
@@ -467,16 +482,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-renovation-editorial.webp"
+                  src="/assets/images/service-renovation-premium.webp"
                   srcset="
-                    /assets/images/640/service-renovation-editorial.webp   640w,
-                    /assets/images/1024/service-renovation-editorial.webp 1024w,
-                    /assets/images/service-renovation-editorial.webp      1600w
+                    /assets/images/640/service-renovation-premium.webp  640w,
+                    /assets/images/service-renovation-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Restored Tamil courtyard veranda with carved teak columns and patterned floor tiles"
+                  width="1024"
+                  height="1280"
+                  alt="Restored Chettinad veranda with carved teak pillars, patterned floor tiles and a brass bowl of flowers"
                   loading="lazy"
                   decoding="async"
                 />
@@ -490,16 +504,15 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-consultancy-editorial.webp"
+                  src="/assets/images/service-consultancy-premium.webp"
                   srcset="
-                    /assets/images/640/service-consultancy-editorial.webp   640w,
-                    /assets/images/1024/service-consultancy-editorial.webp 1024w,
-                    /assets/images/service-consultancy-editorial.webp      1600w
+                    /assets/images/640/service-consultancy-premium.webp  640w,
+                    /assets/images/service-consultancy-premium.webp     1024w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1600"
-                  height="900"
-                  alt="Two designers reviewing a scale model, technical drawings, and material samples"
+                  width="1024"
+                  height="1280"
+                  alt="Two designers pointing out details on a scale model beside material samples and drawings"
                   loading="lazy"
                   decoding="async"
                 />
@@ -580,97 +593,158 @@
           <p class="lead rv">Homes, hospitals, and public spaces across India since 1991.</p>
         </div>
 
-        <div class="wrap case-studies" id="caseStudies" data-set="home">
+        <div class="wrap home-works">
           <!-- @generated:case-studies-home -->
-          <article class="cs-item">
-            <div class="cs-grid">
-              <div class="cs-text rv">
-                <span class="cs-n">01</span>
-                <h3 class="cs-title">CODISSIA Trade Fair Complex</h3>
-                <dl class="cs-meta">
-                  <div>
-                    <dt>Typology</dt>
-                    <dd>Convention &amp; exhibition</dd>
-                  </div>
-                  <div>
-                    <dt>Location</dt>
-                    <dd>Coimbatore, Tamil Nadu</dd>
-                  </div>
-                  <div>
-                    <dt>Completed</dt>
-                    <dd>Phase I, 2000</dd>
-                  </div>
-                </dl>
-                <p class="cs-body">
-                  A pillar-free exhibition hall, entered in the Limca Book of Records.
-                </p>
-                <div class="cs-action">
-                  <a class="firm-link" href="/projects/codissia"
-                    >View project<span class="sr-only">: CODISSIA Trade Fair Complex</span>
-                    <span aria-hidden="true">→</span></a
+          <div class="showcase rv" data-showcase>
+            <ul class="sw-list">
+              <li class="sw-item is-on">
+                <h3>
+                  <button
+                    class="sw-name"
+                    type="button"
+                    aria-pressed="true"
+                    aria-controls="sw-codissia"
                   >
-                </div>
-              </div>
-              <div class="cs-media">
-                <figure class="cs-fig" data-frame>
-                  <img
-                    src="/assets/images/codissia-trade-fair-pyramid-entrance.webp"
-                    srcset="
-                      /assets/images/640/codissia-trade-fair-pyramid-entrance.webp  640w,
-                      /assets/images/codissia-trade-fair-pyramid-entrance.webp     1080w
-                    "
-                    sizes="(max-width: 820px) 100vw, 45vw"
-                    width="1080"
-                    height="566"
-                    alt="Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-                <div class="cs-rest cs-rest-1">
-                  <figure class="cs-fig" data-frame>
+                    <span class="sw-num" aria-hidden="true">01</span
+                    ><span>CODISSIA Trade Fair Complex</span>
+                  </button>
+                </h3>
+              </li>
+              <li class="sw-item">
+                <h3>
+                  <button
+                    class="sw-name"
+                    type="button"
+                    aria-pressed="false"
+                    aria-controls="sw-kamakshi"
+                  >
+                    <span class="sw-num" aria-hidden="true">02</span
+                    ><span>Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span>
+                  </button>
+                </h3>
+              </li>
+              <li class="sw-item">
+                <h3>
+                  <button
+                    class="sw-name"
+                    type="button"
+                    aria-pressed="false"
+                    aria-controls="sw-greenwood-residence"
+                  >
+                    <span class="sw-num" aria-hidden="true">03</span
+                    ><span>Greenwood Residence</span>
+                  </button>
+                </h3>
+              </li>
+            </ul>
+            <div class="sw-stages">
+              <div class="sw-stage is-on" id="sw-codissia">
+                <div class="sw-frame">
+                  <figure class="sw-photo">
+                    <img
+                      src="/assets/images/codissia-trade-fair-pyramid-entrance.webp"
+                      srcset="
+                        /assets/images/640/codissia-trade-fair-pyramid-entrance.webp  640w,
+                        /assets/images/codissia-trade-fair-pyramid-entrance.webp     1080w
+                      "
+                      sizes="(max-width: 820px) 100vw, 62vw"
+                      width="1080"
+                      height="566"
+                      class="focus-0-50"
+                      alt="Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="sw-photo">
                     <img
                       src="/assets/images/codissia-trade-fair-hall-a.webp"
                       srcset="
                         /assets/images/640/codissia-trade-fair-hall-a.webp  640w,
                         /assets/images/codissia-trade-fair-hall-a.webp     1080w
                       "
-                      sizes="(max-width: 820px) 50vw, 22vw"
+                      sizes="(max-width: 820px) 100vw, 62vw"
                       width="1080"
                       height="566"
+                      class="focus-0-50"
                       alt="Exterior photograph of Hall A viewed from the landscaped pedestrian approach"
                       loading="lazy"
                       decoding="async"
                     />
                   </figure>
+                  <a class="sw-open" href="/projects/codissia" tabindex="-1" aria-hidden="true"></a>
+                  <button class="sw-swap" type="button" aria-pressed="false">
+                    <span class="sr-only"
+                      >Show the other photo of CODISSIA Trade Fair Complex large</span
+                    >
+                  </button>
+                </div>
+                <div class="sw-card">
+                  <p class="sw-card-title">CODISSIA Trade Fair Complex</p>
+                  <p class="sw-facts">
+                    Convention &amp; exhibition<br />Coimbatore, Tamil Nadu<br />Completed Phase I,
+                    2000
+                  </p>
+                  <p>A pillar-free exhibition hall, entered in the Limca Book of Records.</p>
+                  <a class="firm-link" href="/projects/codissia"
+                    >View project<span class="sr-only">: CODISSIA Trade Fair Complex</span>
+                    <span aria-hidden="true">→</span></a
+                  >
                 </div>
               </div>
-            </div>
-          </article>
-          <article class="cs-item">
-            <div class="cs-grid">
-              <div class="cs-text rv">
-                <span class="cs-n">02</span>
-                <h3 class="cs-title">Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</h3>
-                <dl class="cs-meta">
-                  <div>
-                    <dt>Typology</dt>
-                    <dd>Super-speciality hospital</dd>
-                  </div>
-                  <div>
-                    <dt>Location</dt>
-                    <dd>Pallikaranai, Chennai</dd>
-                  </div>
-                  <div>
-                    <dt>Completed</dt>
-                    <dd>Phase I, 2013</dd>
-                  </div>
-                </dl>
-                <p class="cs-body">
-                  A 140-bed first phase, with a 430-bed expansion designed around a daylit
-                  courtyard.
-                </p>
-                <div class="cs-action">
+              <div class="sw-stage" id="sw-kamakshi">
+                <div class="sw-frame">
+                  <figure class="sw-photo">
+                    <img
+                      src="/assets/images/kamakshi-exterior-night.webp"
+                      srcset="
+                        /assets/images/640/kamakshi-exterior-night.webp   640w,
+                        /assets/images/1024/kamakshi-exterior-night.webp 1024w,
+                        /assets/images/kamakshi-exterior-night.webp      1440w
+                      "
+                      sizes="(max-width: 820px) 100vw, 62vw"
+                      width="1440"
+                      height="980"
+                      alt="Night photograph of the hospital showing the illuminated façade"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="sw-photo">
+                    <img
+                      src="/assets/images/kamakshi-exterior-day.webp"
+                      srcset="
+                        /assets/images/640/kamakshi-exterior-day.webp   640w,
+                        /assets/images/1024/kamakshi-exterior-day.webp 1024w,
+                        /assets/images/kamakshi-exterior-day.webp      1440w
+                      "
+                      sizes="(max-width: 820px) 100vw, 62vw"
+                      width="1440"
+                      height="800"
+                      class="focus-25-50"
+                      alt="Daytime photograph of the completed hospital frontage in Pallikaranai"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <a class="sw-open" href="/projects/kamakshi" tabindex="-1" aria-hidden="true"></a>
+                  <button class="sw-swap" type="button" aria-pressed="false">
+                    <span class="sr-only"
+                      >Show the other photo of Dr. Kamakshi Memorial Hospital (Phase I &amp; II)
+                      large</span
+                    >
+                  </button>
+                </div>
+                <div class="sw-card">
+                  <p class="sw-card-title">Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</p>
+                  <p class="sw-facts">
+                    Super-speciality hospital<br />Pallikaranai, Chennai<br />Completed Phase I,
+                    2013
+                  </p>
+                  <p>
+                    A 140-bed first phase, with a 430-bed expansion designed around a daylit
+                    courtyard.
+                  </p>
                   <a class="firm-link" href="/projects/kamakshi"
                     >View project<span class="sr-only"
                       >: Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span
@@ -679,109 +753,64 @@
                   >
                 </div>
               </div>
-              <div class="cs-media">
-                <figure class="cs-fig" data-frame>
-                  <img
-                    src="/assets/images/kamakshi-exterior-night.webp"
-                    srcset="
-                      /assets/images/640/kamakshi-exterior-night.webp   640w,
-                      /assets/images/1024/kamakshi-exterior-night.webp 1024w,
-                      /assets/images/kamakshi-exterior-night.webp      1440w
-                    "
-                    sizes="(max-width: 820px) 100vw, 45vw"
-                    width="1440"
-                    height="980"
-                    alt="Night photograph of the hospital showing the illuminated façade"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-                <div class="cs-rest cs-rest-1">
-                  <figure class="cs-fig" data-frame>
+              <div class="sw-stage" id="sw-greenwood-residence">
+                <div class="sw-frame">
+                  <figure class="sw-photo">
                     <img
-                      src="/assets/images/kamakshi-exterior-day.webp"
+                      src="/assets/images/greenwood-residence-completed-front.webp"
                       srcset="
-                        /assets/images/640/kamakshi-exterior-day.webp   640w,
-                        /assets/images/1024/kamakshi-exterior-day.webp 1024w,
-                        /assets/images/kamakshi-exterior-day.webp      1440w
+                        /assets/images/640/greenwood-residence-completed-front.webp  640w,
+                        /assets/images/greenwood-residence-completed-front.webp     1003w
                       "
-                      sizes="(max-width: 820px) 50vw, 22vw"
-                      width="1440"
-                      height="800"
-                      alt="Daytime photograph of the completed hospital frontage in Pallikaranai"
+                      sizes="(max-width: 820px) 100vw, 62vw"
+                      width="1003"
+                      height="978"
+                      class="focus-center-66"
+                      alt="Front photograph of the completed residence showing its terraces and brick-panelled façade"
                       loading="lazy"
                       decoding="async"
                     />
                   </figure>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="cs-item">
-            <div class="cs-grid">
-              <div class="cs-text rv">
-                <span class="cs-n">03</span>
-                <h3 class="cs-title">Greenwood Residence</h3>
-                <dl class="cs-meta">
-                  <div>
-                    <dt>Typology</dt>
-                    <dd>Private residence</dd>
-                  </div>
-                  <div>
-                    <dt>Location</dt>
-                    <dd>Navalur, Chennai</dd>
-                  </div>
-                  <div>
-                    <dt>Completed</dt>
-                    <dd>2014</dd>
-                  </div>
-                </dl>
-                <p class="cs-body">Crisp white volumes with exposed brick and shaded balconies.</p>
-                <div class="cs-action">
-                  <a class="firm-link" href="/projects/greenwood-residence"
-                    >View project<span class="sr-only">: Greenwood Residence</span>
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="cs-media">
-                <figure class="cs-fig" data-frame>
-                  <img
-                    src="/assets/images/greenwood-residence-completed-front.webp"
-                    srcset="
-                      /assets/images/640/greenwood-residence-completed-front.webp  640w,
-                      /assets/images/greenwood-residence-completed-front.webp     1003w
-                    "
-                    sizes="(max-width: 820px) 100vw, 45vw"
-                    width="1003"
-                    height="978"
-                    class="focus-center-66"
-                    alt="Front photograph of the completed residence showing its terraces and brick-panelled façade"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-                <div class="cs-rest cs-rest-1">
-                  <figure class="cs-fig" data-frame>
+                  <figure class="sw-photo">
                     <img
                       src="/assets/images/greenwood-residence-completed-oblique.webp"
                       srcset="
                         /assets/images/640/greenwood-residence-completed-oblique.webp  640w,
                         /assets/images/greenwood-residence-completed-oblique.webp     1003w
                       "
-                      sizes="(max-width: 820px) 50vw, 22vw"
+                      sizes="(max-width: 820px) 100vw, 62vw"
                       width="1003"
                       height="978"
-                      class="focus-center-66"
+                      class="focus-center-22"
                       alt="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
                       loading="lazy"
                       decoding="async"
                     />
                   </figure>
+                  <a
+                    class="sw-open"
+                    href="/projects/greenwood-residence"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  ></a>
+                  <button class="sw-swap" type="button" aria-pressed="false">
+                    <span class="sr-only">Show the other photo of Greenwood Residence large</span>
+                  </button>
+                </div>
+                <div class="sw-card">
+                  <p class="sw-card-title">Greenwood Residence</p>
+                  <p class="sw-facts">
+                    Private residence<br />Navalur, Chennai<br />Completed 2014
+                  </p>
+                  <p>Crisp white volumes with exposed brick and shaded balconies.</p>
+                  <a class="firm-link" href="/projects/greenwood-residence"
+                    >View project<span class="sr-only">: Greenwood Residence</span>
+                    <span aria-hidden="true">→</span></a
+                  >
                 </div>
               </div>
             </div>
-          </article>
+          </div>
           <!-- @end:case-studies-home -->
         </div>
 

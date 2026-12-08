@@ -13,30 +13,32 @@
   padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
   padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
   opacity: 0;
-}
-
-.nav::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -18px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, var(--surface) 62%, var(--nav-grad-mid) 82%, transparent);
-}
-
-.nav-transparent::before {
-  content: none;
-}
-
-.page-home .nav-transparent:not(.is-scrolled)::before {
-  content: '';
-  opacity: 0.86;
+  /* Heavier than body text, so the header reads over the 3D scene without a bar behind it. */
+  -webkit-text-stroke-width: 0.7px;
 }
 
 @media (min-width: 960px) {
   .page-home .cap:not(.finale) {
     --caption-width: min(38vw, 510px);
   }
+}
+
+/* White header while the 3D scene is behind it. Not while it loads or without WebGL: the page is plain then. */
+:root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
+  --foreground: #fff;
+  --line: rgba(255, 255, 255, .6);
+  color: #fff;
+}
+
+:root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) .menu-btn {
+  background: transparent;
+}
+
+/* Inside the chapel the walls are pale cream, so the lettering turns dark in both themes. */
+:root.scene-ready.scene-pale:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
+  --foreground: #151513;
+  --line: rgba(21, 21, 19, .45);
+  color: #151513;
 }
 
 .nav-transparent.is-scrolled {
@@ -51,7 +53,7 @@
   --line: rgba(21, 21, 19, .18);
 }
 
-.nav-transparent.is-scrolled :is(.links, .menu-btn, .brand small) {
+.nav-transparent.is-scrolled :is(.links, .menu-btn) {
   font-weight: 700;
 }
 
@@ -71,15 +73,6 @@
 .brand b {
   font: 700 13px/1 var(--sans);
   letter-spacing: .28em;
-  text-transform: uppercase;
-}
-
-.brand small {
-  display: block;
-  font: 500 10px/1 var(--sans);
-  letter-spacing: .18em;
-  color: var(--mute);
-  margin-top: 6px;
   text-transform: uppercase;
 }
 
@@ -301,15 +294,6 @@
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .nav::before {
-    --nav-fade: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, .7) 88%, transparent);
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    -webkit-mask-image: var(--nav-fade);
-    mask-image: var(--nav-fade);
-  }
-
   :root:not(.nogl) .cap {
     background: var(--cap-blur);
     -webkit-backdrop-filter: blur(8px);
@@ -432,52 +416,73 @@
 }
 
 /* Shown while the 3D walkthrough downloads and builds; hidden once the first frame renders. */
+/* Preloader: the logo, still, inside a turning ring. */
 .scene-loader {
   position: fixed;
   left: 50%;
   top: 50%;
   z-index: 3;
   display: grid;
-  justify-items: center;
-  gap: 14px;
+  place-items: center;
   transform: translate(-50%, -50%);
   pointer-events: none;
   transition: opacity .6s ease, visibility 0s linear .6s;
 }
 
-.scene-loader-track {
-  position: relative;
-  width: 140px;
-  height: 1px;
-  background: var(--brass-border);
-  overflow: hidden;
+.scene-loader > * {
+  grid-area: 1 / 1;
 }
 
-.scene-loader-mark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40%;
-  height: 1px;
-  background: var(--brass);
-  animation: scene-loader-sweep 1.4s cubic-bezier(.45, 0, .25, 1) infinite;
-}
-
-.scene-loader-mark::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: -2.5px;
-  width: 6px;
-  height: 6px;
-  background: var(--brass);
-}
-
-.scene-loader-label {
-  font: 500 10px/1 var(--sans);
+.scene-loader > .scene-loader-word {
+  grid-area: 2 / 1;
+  margin-top: 18px;
+  font: 500 11px/1 var(--sans);
   letter-spacing: .28em;
+  /* The tracking trails the last letter; pad the front to match, so the word sits centred. */
+  padding-left: .28em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--mute);
+}
+
+.scene-loader-ring {
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--brass-border);
+  border-top-color: var(--brass);
+  border-radius: 50%;
+  animation: scene-loader-spin 1s linear infinite;
+}
+
+.scene-loader-logo {
+  width: 50px;
+  height: 50px;
+}
+
+/* A ripple through the letters. Only transform and opacity, so it keeps moving while the
+   browser is busy building the 3D scene. */
+.scene-loader-letters {
+  display: flex;
+}
+
+.scene-loader-letters i {
+  font-style: normal;
+  animation: scene-loader-ripple 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes scene-loader-ripple {
+  0%,
+  40%,
+  100% {
+    opacity: .65;
+    transform: none;
+  }
+
+  18% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
 }
 
 .scene-ready .scene-loader,
@@ -486,13 +491,9 @@
   visibility: hidden;
 }
 
-@keyframes scene-loader-sweep {
-  from {
-    transform: translateX(-100%);
-  }
-
+@keyframes scene-loader-spin {
   to {
-    transform: translateX(250%);
+    transform: rotate(1turn);
   }
 }
 

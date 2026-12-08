@@ -1,36 +1,4 @@
 {
-  "/assets/images/aranya-cantilever-visualization.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-exterior-visualization.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-kitchen-visualization.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-living-visualization.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
   "/assets/images/aranya-portfolio-axial.webp": {
     "width": 1600,
     "height": 900,
@@ -56,14 +24,6 @@
     ]
   },
   "/assets/images/aranya-portfolio-threshold.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-suite-visualization.webp": {
     "width": 1600,
     "height": 900,
     "widths": [
@@ -760,6 +720,13 @@
       1024
     ]
   },
+  "/assets/images/service-architecture-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
+    ]
+  },
   "/assets/images/service-construction-editorial.webp": {
     "width": 1600,
     "height": 900,
@@ -768,12 +735,26 @@
       1024
     ]
   },
+  "/assets/images/service-construction-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
+    ]
+  },
   "/assets/images/service-consultancy-editorial.webp": {
     "width": 1600,
     "height": 900,
     "widths": [
       640,
       1024
+    ]
+  },
+  "/assets/images/service-consultancy-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
     ]
   },
   "/assets/images/service-consultancy.webp": {
@@ -792,12 +773,26 @@
       1024
     ]
   },
+  "/assets/images/service-interiors-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
+    ]
+  },
   "/assets/images/service-pm-editorial.webp": {
     "width": 1600,
     "height": 900,
     "widths": [
       640,
       1024
+    ]
+  },
+  "/assets/images/service-pm-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
     ]
   },
   "/assets/images/service-pm.webp": {
@@ -814,6 +809,13 @@
     "widths": [
       640,
       1024
+    ]
+  },
+  "/assets/images/service-renovation-premium.webp": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      640
     ]
   },
   "/assets/images/st-joseph-1.webp": {

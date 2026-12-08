@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plantGround, trunkGeometry } from './planting.js';
 import { rr } from '../../utils/random.js';
 import { archBand, gridGeometry } from './builders.js';
+import { canvasTex } from '../../engine/textures.js';
 import { FLOOR, GROTTO } from './form.js';
 import { LAMPS, PLATFORM, RAMP, TREES } from './layout.js';
 
@@ -202,10 +203,17 @@ function buildGrotto(root, cm, materials) {
       out.set((W - inset) * xi * Math.cos(psi), y, -(D - inset) * xi * Math.sin(psi) + lean * y);
     });
   for (const [inset, material] of [
-    [0, cm.granite],
+    [0, cm.rubble],
     [0.16, cm.granite],
   ]) {
-    const mesh = new THREE.Mesh(shell(inset), material);
+    const geometry = shell(inset);
+    const { position, uv } = geometry.attributes;
+    for (let i = 0; i < uv.count; i++) {
+      const y = position.getY(i);
+      const radius = (W - inset) * Math.sqrt(Math.max(0, 1 - y / (H - inset)));
+      uv.setXY(i, (uv.getX(i) - 0.5) * Math.PI * radius, y);
+    }
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }
@@ -256,10 +264,74 @@ function buildGrotto(root, cm, materials) {
   buildStatue(group, cm);
 }
 
-/** Mary on her pedestal at the back of the grotto, simplified. */
+/** The part of the picture the figure fills, in image pixels. */
+function figureBounds(image) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 384;
+  const context = canvas.getContext('2d');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  let [left, right, top, bottom] = [canvas.width, 0, canvas.height, 0];
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      if (data[(y * canvas.width + x) * 4 + 3] <= 128) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x + 1);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y + 1);
+    }
+  }
+  const sx = image.width / canvas.width;
+  const sy = image.height / canvas.height;
+  return { x: left * sx, y: top * sy, width: (right - left) * sx, height: (bottom - top) * sy };
+}
+
+/**
+ * Warm light around the figure: blurred copies of its outline, brightest about the head.
+ * The canvas is the figure's box widened by `spread`, so the light has room to fade out.
+ */
+function haloTexture(image, box, spread) {
+  const width = 384;
+  const height = Math.round((width * box.height * spread.y) / (box.width * spread.x));
+  return canvasTex(width, height, (g) => {
+    const w = width / spread.x;
+    const h = height / spread.y;
+    const x = (width - w) / 2;
+    const y = (height - h) / 2;
+    // Draw the picture off the canvas and keep only its shadow, offset back into place.
+    g.shadowOffsetX = width * 2;
+    for (const [blur, colour] of [
+      [72, 'rgba(255, 214, 150, 0.9)'],
+      [36, 'rgba(255, 232, 190, 0.8)'],
+      [14, 'rgba(255, 246, 225, 0.6)'],
+    ]) {
+      g.shadowBlur = blur;
+      g.shadowColor = colour;
+      g.drawImage(image, box.x, box.y, box.width, box.height, x - width * 2, y, w, h);
+    }
+    g.shadowColor = 'transparent';
+    const head = g.createRadialGradient(width / 2, y + h * 0.1, 0, width / 2, y + h * 0.1, w * 0.9);
+    head.addColorStop(0, 'rgba(255, 238, 200, 0.6)');
+    head.addColorStop(1, 'rgba(255, 238, 200, 0)');
+    g.fillStyle = head;
+    g.fillRect(0, 0, width, height);
+    // Fade to nothing in an oval, so the light never ends on a straight edge.
+    const oval = g.createRadialGradient(0, 0, 0.45, 0, 0, 1);
+    oval.addColorStop(0, '#000');
+    oval.addColorStop(1, 'transparent');
+    g.globalCompositeOperation = 'destination-in';
+    g.translate(width / 2, height / 2);
+    g.scale(width / 2, height / 2);
+    g.fillStyle = oval;
+    g.fillRect(-1, -1, 2, 2);
+  });
+}
+
+/** Mary and the infant Jesus on the grotto pedestal. */
 function buildStatue(group, cm) {
   const statue = new THREE.Group();
-  statue.position.set(0, 0, -1.05);
+  statue.position.set(0, 0, -0.95);
   group.add(statue);
   const pedestal = (points, material) => {
     const mesh = new THREE.Mesh(
@@ -279,37 +351,55 @@ function buildStatue(group, cm) {
       [0.34, 0.12],
       [0.24, 0.2],
       [0.2, 0.62],
-      [0.32, 0.72],
-      [0.32, 0.8],
+      [0.28, 0.68],
+      [0.28, 0.71],
+      [0.315, 0.72],
+      [0.315, 0.735],
+      [0.3, 0.74],
+      [0.3, 0.76],
+      [0.32, 0.765],
+      [0.32, 0.79],
+      [0.31, 0.8],
       [0, 0.8],
     ],
     cm.stoneLight,
   );
-  // Fit the photographed statue to a tapered, pleated volume. Project the
-  // front colours across each horizontal section, with the seam at the back.
-  const profile = [0.23, 0.21, 0.19, 0.19, 0.19, 0.2, 0.2, 0.18, 0.12, 0.09, 0.025];
-  const figure = gridGeometry(80, 64, (u, v, out) => {
-    const angle = (u - 0.5) * Math.PI * 2;
-    const row = Math.min(9, Math.floor(v * 10));
-    const radius = THREE.MathUtils.lerp(profile[row], profile[row + 1], v * 10 - row);
-    const fold = 1 + 0.08 * (1 - v) * Math.sin(angle * 14 + v * 2);
-    const face = Math.exp(-((v - 0.91) ** 2) / 0.0018);
-    const arms = Math.exp(-((v - 0.71) ** 2) / 0.008);
-    out.set(
-      radius * fold * Math.sin(angle),
-      0.8 + v * 1.55,
-      radius * fold * Math.cos(angle) +
-        (0.045 * face + 0.085 * arms) * Math.max(0, Math.cos(angle)),
-    );
-  });
-  const uv = figure.attributes.uv;
+  // The statue is the picture itself, flat, turning on the pedestal to face the viewer.
+  const image = cm.figure.map.image;
+  const box = figureBounds(image);
+  const height = 1.55;
+  const width = (height * box.width) / box.height;
+  const geometry = new THREE.PlaneGeometry(width, height);
+  geometry.translate(0, height / 2, 0);
+  const { uv } = geometry.attributes;
   for (let i = 0; i < uv.count; i++) {
-    const angle = (uv.getX(i) - 0.5) * Math.PI * 2;
-    uv.setX(i, Math.cos(angle) >= 0 ? 0.5 + 0.48 * Math.sin(angle) : 0.96);
+    uv.setXY(
+      i,
+      (box.x + uv.getX(i) * box.width) / image.width,
+      1 - (box.y + (1 - uv.getY(i)) * box.height) / image.height,
+    );
   }
-  const sculpture = new THREE.Mesh(figure, cm.figure);
-  sculpture.castShadow = sculpture.receiveShadow = true;
-  statue.add(sculpture);
+  const figure = new THREE.Mesh(geometry, cm.figure);
+  figure.position.y = 0.795;
+  figure.castShadow = true;
+  figure.userData.noAO = true;
+  statue.add(figure);
+
+  const spread = { x: 2.6, y: 1.55 };
+  cm.halo.map = haloTexture(image, box, spread);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(width * spread.x, height * spread.y), cm.halo);
+  halo.position.set(0, height / 2, -0.04);
+  halo.userData.noAO = true;
+  figure.add(halo);
+
+  const at = new THREE.Vector3();
+  figure.onBeforeRender = (renderer, scene, camera) => {
+    figure.getWorldPosition(at);
+    const turn = Math.atan2(camera.position.x - at.x, camera.position.z - at.z) - GROTTO.turn;
+    // Held within the alcove, so its edges never swing into the stone.
+    figure.rotation.y = THREE.MathUtils.clamp(turn, -0.9, 0.9);
+    figure.updateMatrixWorld(true);
+  };
 }
 
 /** A small white building with a lit eave, front right (as in the night photograph). */
