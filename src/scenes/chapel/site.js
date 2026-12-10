@@ -6,7 +6,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { plantGround, trunkGeometry } from './planting.js';
+import { plantGround, trunkGeometry, tuftGeometry } from './planting.js';
 import { rr } from '../../utils/random.js';
 import { archBand, gridGeometry } from './builders.js';
 import { canvasTex } from '../../engine/textures.js';
@@ -127,9 +127,22 @@ function buildRamps(root, cm) {
   }
 }
 
-/** Curved stone beds flank the open central stair. Each leaf bends away from its crown. */
-function buildBorders(root, cm) {
+/** Curved stone beds flank the open central stair. Filled with turf, grass tufts, and shrubs. */
+function buildBorders(root, cm, textures, envMats) {
+  const turfMat = new THREE.MeshStandardMaterial({
+    map: textures.turf,
+    emissiveMap: textures.turf,
+    emissive: 0x3b4d27,
+    bumpMap: textures.turf,
+    bumpScale: 0.02,
+    color: 0x7c9b52,
+    roughness: 0.95,
+  });
+  turfMat.userData.envI = 0.2;
+  envMats.push(turfMat);
+
   const leaves = [];
+  const tufts = [];
   for (const side of [-1, 1]) {
     const start = side === 1 ? 0.61 : -1.56;
     const bed = new THREE.Mesh(
@@ -139,25 +152,79 @@ function buildBorders(root, cm) {
     bed.position.set(0, 0.285, PLATFORM.z);
     bed.castShadow = bed.receiveShadow = true;
     root.add(bed);
-    for (let i = 0; i < 65; i++) {
-      const a = start + rr(0.04, 0.91);
-      const radius = rr(3.1, 4.55);
+
+    // Mounded lush turf cap across the top of each planter bed so no bare concrete shows.
+    const cap = gridGeometry(36, 10, (u, v, out) => {
+      const a = start + 0.015 + 0.92 * u;
+      const r = 2.84 + 1.8 * v;
+      const crown = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+      out.set(r * Math.sin(a), 0.571 + 0.035 * crown, PLATFORM.z + r * Math.cos(a));
+    });
+    const { position, uv } = cap.attributes;
+    for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i), position.getZ(i));
+    const capMesh = new THREE.Mesh(cap, turfMat);
+    capMesh.receiveShadow = true;
+    root.add(capMesh);
+
+    // Dense grass tufts blanketing the planter top and spilling slightly over the edge.
+    for (let i = 0; i < 750; i++) {
+      const u = rr(0, 1);
+      const v = rr(0, 1);
+      const a = start + 0.02 + 0.91 * u;
+      const r = 2.86 + 1.76 * v;
+      const crown = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+      const y = 0.566 + 0.035 * crown;
+      const matrix = new THREE.Matrix4().makeRotationY(rr(0, Math.PI * 2));
+      matrix.scale(new THREE.Vector3(rr(0.9, 1.8), rr(1.0, 2.1), rr(0.9, 1.8)));
+      matrix.setPosition(r * Math.sin(a), y, PLATFORM.z + r * Math.cos(a));
+      tufts.push({
+        matrix,
+        color: new THREE.Color().setHSL(rr(0.18, 0.28), rr(0.45, 0.72), rr(0.18, 0.34)),
+      });
+    }
+
+    // Fuller border shrubs rising through the grass carpet.
+    for (let i = 0; i < 140; i++) {
+      const u = rr(0, 1);
+      const v = rr(0.06, 0.94);
+      const a = start + 0.03 + 0.89 * u;
+      const radius = 2.95 + 1.62 * v;
+      const crown = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
       const origin = new THREE.Vector3(
         radius * Math.sin(a),
-        0.56,
+        0.562 + 0.035 * crown,
         PLATFORM.z + radius * Math.cos(a),
       );
-      for (let j = 0; j < 20; j++) {
+      for (let j = 0; j < 22; j++) {
         const angle = rr(0, Math.PI * 2);
-        const reach = rr(0.12, 0.47);
-        const height = rr(0.32, 0.68);
-        const color = new THREE.Color().setHSL(rr(0.19, 0.29), rr(0.42, 0.72), rr(0.07, 0.24));
+        const reach = rr(0.12, 0.45);
+        const height = rr(0.26, 0.66);
+        const color = new THREE.Color().setHSL(rr(0.2, 0.3), rr(0.45, 0.75), rr(0.1, 0.27));
         const matrix = new THREE.Matrix4().makeRotationY(angle);
         matrix.scale(new THREE.Vector3(rr(0.65, 1.2), height, reach));
         leaves.push({ matrix: matrix.setPosition(origin), color });
       }
     }
   }
+
+  const grassMesh = new THREE.InstancedMesh(
+    tuftGeometry(),
+    new THREE.MeshStandardMaterial({
+      side: THREE.DoubleSide,
+      vertexColors: true,
+      roughness: 0.9,
+    }),
+    tufts.length,
+  );
+  grassMesh.material.userData.envI = 0.22;
+  envMats.push(grassMesh.material);
+  tufts.forEach(({ matrix, color }, i) => {
+    grassMesh.setMatrixAt(i, matrix);
+    grassMesh.setColorAt(i, color);
+  });
+  grassMesh.receiveShadow = true;
+  root.add(grassMesh);
+
   const blade = gridGeometry(6, 2, (u, v, out) => {
     const width = 0.044 * (1 - u ** 2);
     out.set((2 * v - 1) * width, u - 0.46 * u ** 3 + (v === 0.5 ? width * 0.35 : 0), u ** 1.6);
@@ -387,7 +454,10 @@ function buildStatue(group, cm) {
 
   const spread = { x: 2.6, y: 1.55 };
   cm.halo.map = haloTexture(image, box, spread);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(width * spread.x, height * spread.y), cm.halo);
+  const halo = new THREE.Mesh(
+    new THREE.PlaneGeometry(width * spread.x, height * spread.y),
+    cm.halo,
+  );
   halo.position.set(0, height / 2, -0.04);
   halo.userData.noAO = true;
   figure.add(halo);
@@ -519,7 +589,7 @@ export function buildSite({ root, cm, textures, materials, vegetation, helpers }
   helpers.blob(0, GROTTO.z, 8, 6, FLOOR + 0.002);
   buildGround(root, cm, textures);
   buildRamps(root, cm);
-  buildBorders(root, cm);
+  buildBorders(root, cm, textures, materials.envMats);
   buildGrotto(root, cm, materials);
   buildKiosk(root, cm);
   buildLeftEdge(root, cm);

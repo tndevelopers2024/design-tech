@@ -18,7 +18,7 @@ function groundMesh(root, geometry, material) {
 }
 
 // A small spray of bent blades with darker bases, reused at different scales.
-function tuftGeometry() {
+export function tuftGeometry() {
   const blades = [];
   for (let i = 0; i < 9; i++) {
     const angle = rr(0, Math.PI * 2);
@@ -67,8 +67,8 @@ export function plantGround(root, textures, envMats) {
     vertexColors: true,
     roughness: 1,
   });
-  const count = Math.round(4800 * Q.trees);
-  const perTree = Math.round(46 * Q.trees);
+  const count = Math.round(8500 * Q.trees);
+  const perTree = Math.round(85 * Q.trees);
   const grass = new THREE.InstancedMesh(
     tuftGeometry(),
     new THREE.MeshStandardMaterial({
@@ -110,7 +110,7 @@ export function plantGround(root, textures, envMats) {
     groundMesh(root, bed, turf);
     for (let i = 0; i < count; i++) {
       lawnPoint(side, rr(0, 1), rr(0, 1), point);
-      plant(point, rr(0.32, 0.82));
+      plant(point, rr(0.42, 1.02));
     }
   }
   const leaf = gridGeometry(4, 2, (u, v, out) => {
