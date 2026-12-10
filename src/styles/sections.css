@@ -2015,7 +2015,122 @@ footer {
   padding-block: clamp(56px, 9vh, 96px);
 }
 
-/* Our Clients floating marquee on the homepage. */
+/* How we deliver: each step is a raised card. */
+.process-home .process-grid {
+  /* Rows need more room than columns, as neighbouring cards drift towards each other. */
+  gap: 28px clamp(14px, 1.8vw, 22px);
+}
+
+.process-home .process-step {
+  padding: 64px clamp(20px, 1.8vw, 28px) 30px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+}
+
+.process-home .process-step::before {
+  top: 30px;
+  left: clamp(20px, 1.8vw, 28px);
+  width: calc(100% - 2 * clamp(20px, 1.8vw, 28px));
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), transparent);
+}
+
+.process-home .process-step::after {
+  top: 24px;
+  left: clamp(20px, 1.8vw, 28px);
+  background: var(--surface-elevated);
+}
+
+.process-home .process-step:hover::after {
+  background: var(--brass);
+}
+
+/* `translate` rather than `transform`, which the scroll reveal already uses. */
+@media (prefers-reduced-motion: no-preference) {
+  .process-home .process-step {
+    animation: process-float 6s ease-in-out infinite alternate;
+  }
+
+  .process-home .process-step:nth-child(even) {
+    animation-delay: -6s;
+  }
+
+  .process-home .process-step:nth-child(n + 3) {
+    animation-duration: 7s;
+  }
+}
+
+@keyframes process-float {
+  from {
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 7px;
+  }
+}
+
+/* The team: arched monograms, echoing the arched service images. */
+.sec.team-home {
+  padding-block: clamp(56px, 9vh, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.team-home .wrap,
+.clients-home .wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(28px, 4vw, 48px);
+  list-style: none;
+}
+
+.team-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  text-align: center;
+}
+
+.team-mark {
+  display: grid;
+  place-items: center;
+  width: min(240px, 70%);
+  aspect-ratio: 3 / 4;
+  margin-bottom: 12px;
+  border: 1px solid var(--brass-border);
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+  font: 400 48px/1 var(--heading);
+  color: var(--brass);
+}
+
+.team-card h3 {
+  font: 400 clamp(22px, 2vw, 28px)/1.2 var(--heading);
+}
+
+.team-role {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.team-card p:not(.team-role) {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body-text);
+}
+
+/* Our Clients static logo grid on the homepage. */
 .sec.clients-home {
   border-top: 1px solid var(--line);
 }
@@ -2038,44 +2153,22 @@ footer {
 
 .clients-marquee {
   --client-gap: clamp(14px, 1.8vw, 22px);
-  --fade: clamp(20px, 5vw, 84px);
-  overflow: hidden;
   margin-top: clamp(28px, 4vw, 48px);
-  padding-block: 14px;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 var(--fade),
-    #000 calc(100% - var(--fade)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 var(--fade),
-    #000 calc(100% - var(--fade)),
-    transparent
-  );
 }
 
 .clients-grid {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--client-gap);
-  padding-right: var(--client-gap);
-  width: max-content;
   list-style: none;
   margin: 0;
-  animation: clients-float 34s linear infinite;
-  will-change: transform;
+  padding: 0;
 }
 
 .client-card {
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(176px, 15.5vw, 226px);
   height: clamp(86px, 9.5vw, 112px);
   padding: 16px 20px;
   background: #ffffff;
@@ -2093,41 +2186,18 @@ footer {
   object-fit: contain;
 }
 
-@keyframes clients-float {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .clients-marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
+@media (max-width: 1080px) {
   .clients-grid {
-    animation: none;
-    display: grid;
-    width: auto;
-    padding-right: 0;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  }
-
-  .client-card {
-    width: auto;
-  }
-
-  .client-card.is-clone {
-    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
+  .clients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .client-card {
-    width: 156px;
     height: 82px;
     padding: 14px 16px;
   }

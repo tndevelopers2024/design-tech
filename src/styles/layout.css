@@ -25,20 +25,43 @@
 
 /* White header while the 3D scene is behind it. Not while it loads or without WebGL: the page is plain then. */
 :root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
-  --foreground: #fff;
-  --line: rgba(255, 255, 255, 0.6);
-  color: #fff;
+  color: var(--foreground);
+  top: calc(12px + var(--safe-top));
+  padding-inline: var(--page-inset-left) var(--page-inset-right);
+  background: transparent;
+}
+
+:root.scene-ready:not(.nogl)
+  .page-home
+  .nav-transparent:not(.is-scrolled)
+  :is(.brand, .nav-actions) {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 0.5px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
 }
 
 :root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) .menu-btn {
   background: transparent;
 }
 
-/* Inside the chapel the walls are pale cream, so the lettering turns dark in both themes. */
-:root.scene-ready.scene-pale:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
+/* Inside the chapel in light mode the frosted card is pale, so keep dark lettering. */
+:root:not([data-theme='dark']).scene-ready.scene-pale:not(.nogl)
+  .page-home
+  .nav-transparent:not(.is-scrolled) {
   --foreground: #151513;
   --line: rgba(21, 21, 19, 0.45);
   color: #151513;
+}
+
+:root.scene-ready.scene-pale:not(.nogl)
+  .page-home
+  .nav-transparent:not(.is-scrolled)
+  :is(.brand, .nav-actions) {
+  border-color: var(--cap-border);
+  background: var(--cap-blur);
+  box-shadow: var(--cap-shadow);
 }
 
 .nav-transparent.is-scrolled {
