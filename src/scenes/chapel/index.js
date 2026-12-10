@@ -231,7 +231,16 @@ function createChapelMaterials(materials, textures) {
       },
       0.2,
     ),
-    backdrop: M({ map: textures.backdrop, roughness: 0.9 }, 0.2),
+    backdrop: M(
+      {
+        map: textures.backdrop,
+        roughness: 0.78,
+        emissive: 0xffe4bc,
+        emissiveMap: textures.backdrop,
+        emissiveIntensity: 0.08,
+      },
+      0.28,
+    ),
     cream: tone(0xe6d79c, 0.85, 0.3),
     darkGlass: M({ color: 0x27323c, roughness: 0.15, metalness: 0.3 }, 1),
     pole: tone(0x5b5a57, 0.7, 0.3),

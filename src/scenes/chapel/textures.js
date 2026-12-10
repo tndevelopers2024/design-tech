@@ -40,7 +40,8 @@ function rubble(maxAniso) {
       };
       const tones = ['#45474a', '#55575b', '#393b3e', '#65676a', '#4d4e50', '#323336'];
       for (let i = 0; i < 1500; i++) stone(rr(0, size), rr(0, size), rr(7, 15), pick(tones));
-      for (let i = 0; i < 260; i++) stone(rr(0, size), rr(0, size), rr(2, 4), pick(['#9a9b97', '#b9b8b2']));
+      for (let i = 0; i < 260; i++)
+        stone(rr(0, size), rr(0, size), rr(2, 4), pick(['#9a9b97', '#b9b8b2']));
     },
     maxAniso,
   );
@@ -180,7 +181,15 @@ function paintTree(g, x, top, base, spread) {
       const lit = Math.sin(a) < -0.2 ? 2 : 0;
       g.fillStyle = greens[Math.min(5, lit + Math.floor(rr(0, 4)))];
       g.beginPath();
-      g.ellipse(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.65, rr(5, 12), rr(2.5, 5), rr(-0.9, 0.9), 0, Math.PI * 2);
+      g.ellipse(
+        cx + Math.cos(a) * d,
+        cy + Math.sin(a) * d * 0.65,
+        rr(5, 12),
+        rr(2.5, 5),
+        rr(-0.9, 0.9),
+        0,
+        Math.PI * 2,
+      );
       g.fill();
     }
   }
@@ -401,7 +410,7 @@ export async function createChapelTextures(maxAniso) {
     crescent,
     figure,
     windowGlass,
-    backdrop: altarWall(backdrop.image, maxAniso),
+    backdrop,
     wing: wingTexture(maxAniso),
     monstrance: monstranceTexture(maxAniso),
   };
