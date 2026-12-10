@@ -199,7 +199,7 @@ function createChapelMaterials(materials, textures) {
     // The altar: polished black granite, angels in white, a white and gold monstrance.
     altarGranite: M({ color: 0x0c0b0e, roughness: 0.1, metalness: 0.1 }, 0.9),
     altarStep: M({ map: materials.mat.marble.map, color: 0x3a3b40, roughness: 0.14 }, 0.5),
-    robe: tone(0xdcdde2, 0.62, 0.25),
+    robe: tone(0xeeeae2, 0.42, 0.45),
     skin: tone(0xc99a7c, 0.7, 0.2),
     hair: tone(0x432a1a, 0.6, 0.35),
     lip: tone(0xa8605a, 0.6, 0.2),

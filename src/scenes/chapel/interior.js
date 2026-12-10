@@ -109,17 +109,20 @@ function buildAngel(cm, gold) {
     part(angel, new THREE.TorusGeometry(radius, 0.006, 8, 32), gold, 0, y).rotation.x = Math.PI / 2;
   }
 
-  // Head bowed a little, long brown hair behind.
-  part(angel, new THREE.CylinderGeometry(0.019, 0.022, 0.04, 16), cm.skin, 0, 0.455, 0.004);
-  ball(cm.skin, 0, 0.51, 0.016, 0.043, 0.054, 0.045);
-  ball(cm.skin, 0, 0.503, 0.061, 0.007, 0.011, 0.008);
-  for (const side of [-1, 1]) ball(cm.hair, side * 0.015, 0.516, 0.058, 0.008, 0.0022, 0.003);
-  ball(cm.lip, 0, 0.484, 0.055, 0.009, 0.003, 0.003);
-  ball(cm.hair, 0, 0.524, -0.002, 0.053, 0.054, 0.052);
-  ball(cm.hair, 0, 0.475, -0.034, 0.047, 0.075, 0.027);
-  for (const side of [-1, 1]) ball(cm.hair, side * 0.038, 0.485, 0.002, 0.016, 0.055, 0.022);
+  // Sculpted Carrara-alabaster head bowed gently in prayer, with draped hair/veil and halo.
+  const marble = cm.robe;
+  part(angel, new THREE.CylinderGeometry(0.018, 0.022, 0.04, 16), marble, 0, 0.455, 0.004);
+  const head = ball(marble, 0, 0.512, 0.014, 0.041, 0.052, 0.044);
+  head.rotation.x = 0.16;
+  // Sculpted veil/hair framing the face in matching alabaster.
+  ball(marble, 0, 0.525, -0.004, 0.049, 0.052, 0.05);
+  ball(marble, 0, 0.476, -0.032, 0.045, 0.072, 0.026);
+  for (const side of [-1, 1]) ball(marble, side * 0.036, 0.486, 0.002, 0.016, 0.054, 0.022);
+  // Delicate gilded halo tilted behind the head.
+  const halo = part(angel, new THREE.TorusGeometry(0.068, 0.0045, 10, 40), gold, 0, 0.545, -0.028);
+  halo.rotation.x = 0.22;
 
-  // Arms brought together in front, holding a small lamp.
+  // Arms brought together in prayer, holding a small brass sanctuary lamp.
   for (const side of [-1, 1]) {
     const arm = [
       [side * 0.062, 0.39, 0],
@@ -127,8 +130,8 @@ function buildAngel(cm, gold) {
       [side * 0.062, 0.31, 0.092],
       [side * 0.022, 0.343, 0.122],
     ];
-    part(angel, tube(arm, 0.025), cm.robe);
-    ball(cm.skin, side * 0.017, 0.35, 0.133, 0.013, 0.02, 0.019);
+    part(angel, tube(arm, 0.025), marble);
+    ball(marble, side * 0.017, 0.35, 0.133, 0.013, 0.02, 0.019);
 
     // Wing: a painted plane bent back, hinged at the shoulder.
     const wing = new THREE.PlaneGeometry(0.4, 0.6, 12, 4);
@@ -140,7 +143,23 @@ function buildAngel(cm, gold) {
     mesh.scale.x = -side;
     mesh.rotation.y = side * 0.55;
   }
-  part(angel, lathe([[0, 0], [0.012, 0], [0.006, 0.02], [0.024, 0.04], [0, 0.04]], 20), gold, 0, 0.352, 0.138);
+  part(
+    angel,
+    lathe(
+      [
+        [0, 0],
+        [0.012, 0],
+        [0.006, 0.02],
+        [0.024, 0.04],
+        [0, 0.04],
+      ],
+      20,
+    ),
+    gold,
+    0,
+    0.352,
+    0.138,
+  );
   const flame = part(angel, new THREE.SphereGeometry(0.012, 12, 10), cm.flame, 0, 0.408, 0.138);
   flame.scale.y = 1.9;
   flame.userData.noAO = true;
@@ -176,10 +195,20 @@ function buildMonstrance(cm, gold) {
   monstrance.add(sun);
   part(sun, new THREE.CircleGeometry(0.25, 64), cm.monstrance, 0, 0, 0.012);
   part(sun, new THREE.CylinderGeometry(0.25, 0.25, 0.02, 64), gold).rotation.x = Math.PI / 2;
-  part(sun, new THREE.TorusGeometry(0.25, 0.012, 10, 64), gold, 0, 0, 0.01);
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const tip = part(sun, new THREE.ConeGeometry(0.022, 0.06, 8), gold, Math.sin(a) * 0.285, Math.cos(a) * 0.285);
+  part(sun, new THREE.TorusGeometry(0.25, 0.014, 12, 64), gold, 0, 0, 0.01);
+  part(sun, new THREE.TorusGeometry(0.115, 0.008, 10, 48), gold, 0, 0, 0.014);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const major = i % 2 === 0;
+    const len = major ? 0.095 : 0.055;
+    const rad = major ? 0.018 : 0.012;
+    const tip = part(
+      sun,
+      new THREE.ConeGeometry(rad, len, 6),
+      gold,
+      Math.sin(a) * (0.255 + len * 0.42),
+      Math.cos(a) * (0.255 + len * 0.42),
+    );
     tip.rotation.z = -a;
   }
   part(sun, new THREE.BoxGeometry(0.024, 0.15, 0.024), gold, 0, 0.37);
@@ -237,9 +266,10 @@ function buildAltar(root, cm, materials) {
   // A small gold flame rising from the heart.
   part(group, new THREE.SphereGeometry(0.022, 12, 10), gold, 0, 0.655, 0.34).scale.y = 1.7;
 
-  // White linen over the middle of the table, falling a little over the front.
+  // White linen over the middle of the table, falling a little over the front with a gold trim.
   box(0.74, 0.012, 0.95, 0, top, 0.004, cm.linen);
   box(0.74, 0.1, 0.008, 0, top - 0.088, 0.478, cm.linen);
+  box(0.742, 0.01, 0.01, 0, top - 0.132, 0.479, gold);
 
   const monstrance = buildMonstrance(cm, gold);
   monstrance.position.set(0, top + 0.012, 0);
@@ -252,7 +282,14 @@ function buildAltar(root, cm, materials) {
     angel.rotation.y = -side * 0.8;
     angel.scale.setScalar(1.08);
     group.add(angel);
-    part(group, new THREE.CylinderGeometry(0.016, 0.016, 1.1, 12), cm.steel, side * 1.22, 0.69, 0.5);
+    part(
+      group,
+      new THREE.CylinderGeometry(0.016, 0.016, 1.1, 12),
+      cm.steel,
+      side * 1.22,
+      0.69,
+      0.5,
+    );
     part(group, new THREE.CylinderGeometry(0.09, 0.1, 0.03, 24), cm.steel, side * 1.22, 0.155, 0.5);
     part(group, new THREE.SphereGeometry(0.032, 16, 12), cm.steel, side * 1.22, 1.25, 0.5);
   }
