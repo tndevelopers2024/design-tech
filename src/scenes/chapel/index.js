@@ -347,6 +347,22 @@ function buildEntrance(root, cm, materials) {
 
   const edgeAtY = (y) => rx * Math.pow(Math.max(0, 1 - y / ry), 1 / POWER);
 
+  // Ultra-slim, light satin-silver transom rod capping the entrance doors.
+  const lightTrim = new THREE.MeshStandardMaterial({
+    color: 0xedeff1,
+    metalness: 0.45,
+    roughness: 0.28,
+  });
+  lightTrim.userData.envI = 0.35;
+  materials.envMats.push(lightTrim);
+  const headerEdge = edgeAtY(door.height);
+  const transomSpan = headerEdge * 2;
+  const transom = add(root, new THREE.CylinderGeometry(0.011, 0.011, transomSpan, 12), lightTrim, {
+    cast: false,
+  });
+  transom.position.copy(at(0, door.height));
+  transom.rotation.z = Math.PI / 2;
+
   // Subtle continuous frosted manifestation band across the glass at eye level.
   const frost = new THREE.MeshStandardMaterial({
     color: 0xeaf2f0,
@@ -367,8 +383,8 @@ function buildEntrance(root, cm, materials) {
   // Closed double doors: slim centre meeting stile, bottom floor pivots, and standoff pull handles.
   const leanSlope = Math.hypot(1, LEAN);
   const stile = new THREE.Mesh(
-    new THREE.BoxGeometry(0.012, door.height * leanSlope, 0.016),
-    cm.steel,
+    new THREE.BoxGeometry(0.009, door.height * leanSlope, 0.014),
+    lightTrim,
   );
   stile.position.copy(at(0, door.height / 2));
   stile.rotation.x = Math.atan(LEAN);
