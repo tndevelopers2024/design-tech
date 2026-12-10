@@ -334,14 +334,8 @@ function buildEntrance(root, cm, materials) {
   const rx = w - thickness - 0.02;
   const ry = h - thickness - 0.02;
   const curve = archCurve(rx, ry, POWER).map((p) => [p.x, p.y]);
-  const outline = [
-    ...curve,
-    [door.half, 0],
-    [door.half, door.height],
-    [-door.half, door.height],
-    [-door.half, 0],
-  ];
-  add(root, leaningPolygon(outline, { depth: glassDepth }), materials.liveGlass, {
+  // One seamless leaning glass sheet across the closed arch (no cutout seam or top gap).
+  add(root, leaningPolygon(curve, { depth: glassDepth }), materials.liveGlass, {
     cast: false,
     receive: false,
   }).userData.noAO = true;
@@ -353,7 +347,7 @@ function buildEntrance(root, cm, materials) {
 
   const edgeAtY = (y) => rx * Math.pow(Math.max(0, 1 - y / ry), 1 / POWER);
 
-  // Subtle frosted manifestation band on the fixed sidelights so the clear glass reads cleanly.
+  // Subtle continuous frosted manifestation band across the glass at eye level.
   const frost = new THREE.MeshStandardMaterial({
     color: 0xeaf2f0,
     roughness: 0.65,
@@ -363,64 +357,45 @@ function buildEntrance(root, cm, materials) {
     side: THREE.DoubleSide,
     depthWrite: false,
   });
-  for (const side of [-1, 1]) {
-    const outerX = edgeAtY(1.15);
-    const spanW = outerX - door.half - 0.04;
-    if (spanW > 0.12) {
-      const band = new THREE.Mesh(new THREE.PlaneGeometry(spanW, 0.045), frost);
-      band.position.copy(at(side * (door.half + 0.02 + spanW / 2), 1.15, 0.004));
-      band.rotation.x = Math.atan(LEAN);
-      band.userData.noAO = true;
-      root.add(band);
-    }
-  }
+  const bandHalf = edgeAtY(1.15) - 0.02;
+  const band = new THREE.Mesh(new THREE.PlaneGeometry(bandHalf * 2, 0.045), frost);
+  band.position.copy(at(0, 1.15, 0.004));
+  band.rotation.x = Math.atan(LEAN);
+  band.userData.noAO = true;
+  root.add(band);
+
+  // Closed double doors: slim centre meeting stile, bottom floor pivots, and standoff pull handles.
+  const leanSlope = Math.hypot(1, LEAN);
+  const stile = new THREE.Mesh(
+    new THREE.BoxGeometry(0.012, door.height * leanSlope, 0.016),
+    cm.steel,
+  );
+  stile.position.copy(at(0, door.height / 2));
+  stile.rotation.x = Math.atan(LEAN);
+  root.add(stile);
 
   for (const side of [-1, 1]) {
-    const leaf = new THREE.Mesh(
-      new THREE.PlaneGeometry(door.half, door.height),
-      materials.liveGlass,
-    );
-    leaf.geometry.translate((-side * door.half) / 2, door.height / 2, 0);
-    // Closed double glass doors meeting cleanly at the centre.
-    leaf.rotation.y = 0;
-    leaf.userData.noAO = true;
+    const floorPatch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.065, 0.032), cm.steel);
+    floorPatch.position.copy(at(side * (door.half - 0.08), 0.045));
+    floorPatch.rotation.x = Math.atan(LEAN);
+    root.add(floorPatch);
 
-    // Subtle manifestation strip across each door leaf.
-    const leafBand = new THREE.Mesh(new THREE.PlaneGeometry(door.half - 0.04, 0.045), frost);
-    leafBand.position.set(-side * (door.half / 2), 1.15, 0.002);
-    leafBand.userData.noAO = true;
-    leaf.add(leafBand);
-
-    // Top and bottom stainless patch fittings at the hinge corner + meeting stile.
-    for (const y of [0.045, door.height - 0.045]) {
-      const patch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.065, 0.032), cm.steel);
-      patch.position.set(-side * 0.08, y, 0);
-      leaf.add(patch);
-    }
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(0.012, door.height, 0.016), cm.steel);
-    lip.position.set(-side * door.half, door.height / 2, 0);
-    leaf.add(lip);
-
-    // Tubular stainless pull handles on both faces with horizontal standoff pins.
-    const handleX = -side * (door.half - 0.12);
+    const handleX = side * 0.12;
+    const handleGroup = new THREE.Group();
+    handleGroup.position.set(handleX, FLOOR, glassDepth);
+    handleGroup.rotation.x = Math.atan(LEAN);
     for (const face of [-0.055, 0.055]) {
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.85, 12), cm.steel);
-      handle.position.set(handleX, 1.15, face);
-      leaf.add(handle);
+      handle.position.set(0, 1.15 * leanSlope, face);
+      handleGroup.add(handle);
       for (const pinY of [0.82, 1.48]) {
         const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.055, 8), cm.steel);
         pin.rotation.x = Math.PI / 2;
-        pin.position.set(handleX, pinY, face / 2);
-        leaf.add(pin);
+        pin.position.set(0, pinY * leanSlope, face / 2);
+        handleGroup.add(pin);
       }
     }
-
-    // Hinged on the jamb, which leans forward with the glass wall.
-    const hinge = new THREE.Group();
-    hinge.position.set(side * door.half, FLOOR, glassDepth);
-    hinge.rotation.x = Math.atan(LEAN);
-    hinge.add(leaf);
-    root.add(hinge);
+    root.add(handleGroup);
   }
 }
 
