@@ -26,7 +26,7 @@
 /* White header while the 3D scene is behind it. Not while it loads or without WebGL: the page is plain then. */
 :root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
   --foreground: #fff;
-  --line: rgba(255, 255, 255, .6);
+  --line: rgba(255, 255, 255, 0.6);
   color: #fff;
 }
 
@@ -37,7 +37,7 @@
 /* Inside the chapel the walls are pale cream, so the lettering turns dark in both themes. */
 :root.scene-ready.scene-pale:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
   --foreground: #151513;
-  --line: rgba(21, 21, 19, .45);
+  --line: rgba(21, 21, 19, 0.45);
   color: #151513;
 }
 
@@ -50,7 +50,7 @@
 :root:not([data-theme='dark']) .nav-transparent.is-scrolled {
   --foreground: #151513;
   --mute: #30302c;
-  --line: rgba(21, 21, 19, .18);
+  --line: rgba(21, 21, 19, 0.18);
 }
 
 .nav-transparent.is-scrolled :is(.links, .menu-btn) {
@@ -72,7 +72,7 @@
 
 .brand b {
   font: 700 13px/1 var(--sans);
-  letter-spacing: .28em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
@@ -86,7 +86,7 @@
   display: flex;
   gap: clamp(16px, 2vw, 28px);
   font: 600 12px/1 var(--sans);
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .links a::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -106,7 +106,7 @@
   background: var(--foreground);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform .5s cubic-bezier(.7, 0, .2, 1);
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 .links a:hover::after {
@@ -117,42 +117,57 @@
 .theme-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: 600 11px/1 var(--sans);
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   color: var(--foreground);
   background: var(--fab-bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
-  padding: 9px 14px;
   cursor: pointer;
-  transition: border-color .25s, background-color .25s, color .25s;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .theme-btn:hover {
   border-color: var(--foreground);
 }
 
+#themeLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Half-filled circle: the usual light/dark symbol. */
 .theme-dot {
-  width: 8px;
-  height: 8px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--foreground);
-  border: 1px solid var(--foreground);
-  transition: background-color .25s;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
 }
 
 :root[data-theme='dark'] .theme-dot {
-  background: var(--brass);
   border-color: var(--brass);
+  background: linear-gradient(90deg, var(--brass) 50%, transparent 50%);
 }
 
 .menu-btn {
   display: none;
   font: 600 11px/1 var(--sans);
-  letter-spacing: .2em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--foreground);
   background: var(--surface);
@@ -194,7 +209,7 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font: 600 13px/1 var(--sans);
-  letter-spacing: .2em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -245,7 +260,7 @@
   justify-content: space-between;
   margin-top: 12px;
   font: 600 11px/1 var(--sans);
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -256,7 +271,7 @@
 
 .meta {
   font: 500 11px/1.7 var(--sans);
-  letter-spacing: .16em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mute);
   text-align: right;
@@ -309,7 +324,7 @@
 
 .cap .eb {
   font: 600 12px/1 var(--sans);
-  letter-spacing: .24em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--brass);
   display: flex;
@@ -322,7 +337,7 @@
 }
 
 .cap .eb::before {
-  content: "";
+  content: '';
   width: 26px;
   height: 1px;
   background: var(--brass);
@@ -331,7 +346,7 @@
 .cap h2,
 .cap.hero h1 {
   font: 400 clamp(30px, 3.2vw, 48px)/1.14 var(--heading);
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
   margin: 18px 0 16px;
 }
 
@@ -388,7 +403,7 @@
   flex-wrap: wrap;
   gap: 26px;
   font: 500 11px/1.6 var(--sans);
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -426,7 +441,9 @@
   place-items: center;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  transition: opacity .6s ease, visibility 0s linear .6s;
+  transition:
+    opacity 0.6s ease,
+    visibility 0s linear 0.6s;
 }
 
 .scene-loader > * {
@@ -437,9 +454,9 @@
   grid-area: 2 / 1;
   margin-top: 18px;
   font: 500 11px/1 var(--sans);
-  letter-spacing: .28em;
+  letter-spacing: 0.28em;
   /* The tracking trails the last letter; pad the front to match, so the word sits centred. */
-  padding-left: .28em;
+  padding-left: 0.28em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--mute);
@@ -475,7 +492,7 @@
   0%,
   40%,
   100% {
-    opacity: .65;
+    opacity: 0.65;
     transform: none;
   }
 
@@ -552,7 +569,7 @@
 
 /* A matching rule after the label keeps it visually centred. */
 .caps .cap .eb::after {
-  content: "";
+  content: '';
   width: 26px;
   height: 1px;
   background: var(--brass);
