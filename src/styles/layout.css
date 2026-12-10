@@ -8,10 +8,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px clamp(20px, 4vw, 56px);
-  padding-top: calc(16px + var(--safe-top));
-  padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
-  padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  padding-block: calc(16px + var(--safe-top)) 16px;
+  padding-inline: var(--content-inset-left) var(--content-inset-right);
   opacity: 0;
   /* Heavier than body text, so the header reads over the 3D scene without a bar behind it. */
   -webkit-text-stroke-width: 0.7px;
@@ -27,7 +25,6 @@
 :root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
   color: var(--foreground);
   top: calc(12px + var(--safe-top));
-  padding-inline: var(--page-inset-left) var(--page-inset-right);
   background: transparent;
 }
 
@@ -550,9 +547,8 @@
 
 .nogl .caps {
   position: relative;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding: calc(var(--nav-clearance) + 28px) var(--page-inset-right) 0 var(--page-inset-left);
+  padding-top: calc(var(--nav-clearance) + 28px);
+  padding-inline: var(--content-inset-left) var(--content-inset-right);
 }
 
 .nogl .cap {

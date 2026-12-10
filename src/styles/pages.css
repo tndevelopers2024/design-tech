@@ -35,10 +35,6 @@
   padding-bottom: clamp(44px, 6vh, 72px);
 }
 
-.page-hero > .wrap {
-  max-width: calc(1440px + var(--page-inset-left) + var(--page-inset-right));
-}
-
 .hero-banner {
   position: relative;
   display: grid;
@@ -1185,10 +1181,6 @@ html:has(.project-viewer[open]) {
   border-top: 1px solid var(--line);
 }
 
-.philosophy-home > .wrap {
-  max-width: calc(1200px + var(--page-inset-left) + var(--page-inset-right));
-}
-
 .philosophy-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
@@ -1736,7 +1728,7 @@ img.focus-center-100 {
 
 .slide figcaption {
   position: absolute;
-  right: var(--page-inset-right);
+  right: var(--content-inset-right);
   bottom: calc(136px + var(--safe-bottom));
   z-index: 1;
   max-width: 34ch;
@@ -1763,7 +1755,7 @@ img.focus-center-100 {
 
 .slides-copy {
   position: absolute;
-  left: var(--page-inset-left);
+  left: var(--content-inset-left);
   bottom: calc(clamp(48px, 9vh, 96px) + var(--safe-bottom));
   z-index: 1;
   max-width: min(620px, 52vw);
@@ -1814,7 +1806,7 @@ img.focus-center-100 {
 
 .slides-controls {
   position: absolute;
-  right: var(--page-inset-right);
+  right: var(--content-inset-right);
   bottom: calc(76px + var(--safe-bottom));
   z-index: 2;
   display: flex;

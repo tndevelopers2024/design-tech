@@ -6,9 +6,7 @@
 }
 
 .wrap {
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--page-inset-left) var(--page-inset-right);
+  padding-inline: var(--content-inset-left) var(--content-inset-right);
 }
 
 .label {
@@ -83,8 +81,7 @@
   position: relative;
   height: 76vh;
   min-height: 440px;
-  margin-inline: max(var(--page-inset-left), var(--wide-gutter))
-    max(var(--page-inset-right), var(--wide-gutter));
+  margin-inline: var(--content-inset-left) var(--content-inset-right);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -716,10 +713,6 @@
   padding-block: clamp(48px, 8vh, 96px);
 }
 
-.studio-home > .wrap {
-  max-width: 1320px;
-}
-
 .studio-intro .h1 {
   margin-top: 18px;
 }
@@ -1220,8 +1213,7 @@ footer {
   background-size: auto, 460px;
   border-top: 1px solid var(--line);
   padding: clamp(52px, 7vh, 80px) clamp(20px, 6vw, 96px) clamp(52px, 7vh, 72px);
-  padding-inline: max(var(--page-inset-left), var(--wide-gutter))
-    max(var(--page-inset-right), var(--wide-gutter));
+  padding-inline: var(--content-inset-left) var(--content-inset-right);
   padding-bottom: calc(clamp(68px, 9vh, 100px) + var(--safe-bottom));
   overflow: hidden;
 }
@@ -2071,16 +2063,10 @@ footer {
   }
 }
 
-/* The team: arched monograms, echoing the arched service images. */
-.sec.team-home {
+/* Team section shared by the homepage and About Us. */
+.sec.team-section {
   padding-block: clamp(56px, 9vh, 96px);
   border-top: 1px solid var(--line);
-}
-
-.team-home .wrap,
-.clients-home .wrap {
-  max-width: 1360px;
-  margin-inline: auto;
 }
 
 .team-grid {
@@ -2135,12 +2121,14 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+.team-head,
 .clients-head {
   display: grid;
   gap: 14px;
   max-width: 640px;
 }
 
+.team-head .label,
 .clients-head .label {
   margin-bottom: 4px;
 }
@@ -2392,13 +2380,21 @@ footer {
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity 0.4s,
-    visibility 0.4s;
+    opacity 180ms ease-out 100ms,
+    visibility 0s 280ms;
 }
 
 .showcase.is-live .sw-stage.is-on {
+  z-index: 1;
   visibility: visible;
   opacity: 1;
+  transition: opacity 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase.is-live .sw-stage {
+    transition-delay: 0s;
+  }
 }
 
 .showcase.is-live .sw-frame {
@@ -2481,9 +2477,7 @@ footer {
       transform 0.3s;
   }
 
-  .showcase.is-live:is(:focus-within, :has(.sw-list:hover, .sw-stages:hover))
-    .sw-stage.is-on
-    .sw-card {
+  .showcase.is-live:is(:hover, :focus-within) .sw-card {
     opacity: 1;
     transform: none;
   }

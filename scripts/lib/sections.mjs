@@ -122,7 +122,7 @@ function showcase(works) {
 </div>`;
 }
 
-/** Three photographed works on the homepage, or the case studies on the portfolio page. */
+/** Selected works on the homepage, or the case studies on the portfolio page. */
 export function renderCaseStudies(set) {
   if (set === 'home') return showcase(getHomeWorks());
   return CASE_STUDIES.map(caseStudy).join('\n');

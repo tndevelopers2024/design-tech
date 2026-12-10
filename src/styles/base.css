@@ -54,11 +54,13 @@
   --heading: 'Marcellus', Georgia, serif;
   /* One family site-wide; body and UI text share the heading face. */
   --sans: var(--heading);
-  --content-max: 1920px;
-  --page-gutter: clamp(16px, 6vw, 96px);
-  --wide-gutter: calc((100% - var(--content-max)) / 2 + var(--page-gutter));
+  --content-max: 1440px;
+  --page-gutter: clamp(16px, 4vw, 64px);
   --page-inset-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --page-inset-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  --content-gutter: calc((100% - var(--content-max)) / 2);
+  --content-inset-left: max(var(--page-inset-left), var(--content-gutter));
+  --content-inset-right: max(var(--page-inset-right), var(--content-gutter));
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --nav-clearance: calc(80px + var(--safe-top));

@@ -7,31 +7,52 @@ export function wireShowcase() {
   if (!root) return;
 
   const items = [...root.querySelectorAll('.sw-item')];
+  const names = items.map((item) => item.querySelector('.sw-name'));
   const stages = [...root.querySelectorAll('.sw-stage')];
+  let activeIndex = 0;
+  let requestId = 0;
+  let hoverTimer;
 
-  const show = (index) => {
-    items.forEach((item, i) => {
-      item.classList.toggle('is-on', i === index);
-      item.querySelector('.sw-name').setAttribute('aria-pressed', String(i === index));
-    });
-    stages.forEach((stage, i) => stage.classList.toggle('is-on', i === index));
+  const setActive = (index, active) => {
+    items[index].classList.toggle('is-on', active);
+    names[index].setAttribute('aria-pressed', String(active));
+    stages[index].classList.toggle('is-on', active);
+    stages[index].inert = !active;
   };
 
-  // Switch only once the mouse pauses on a name, so crossing the others on the way to the
-  // details does not change project.
-  let pause;
+  const show = async (index, fromHover = false) => {
+    clearTimeout(hoverTimer);
+    const request = ++requestId;
+    if (index === activeIndex) return;
+
+    // Keep the current photos on screen while the requested project's images load.
+    const images = [...stages[index].querySelectorAll('img')];
+    await Promise.allSettled(
+      images.map((image) => {
+        image.loading = 'eager';
+        return image.decode();
+      }),
+    );
+
+    if (request !== requestId || (fromHover && !items[index].matches(':hover'))) return;
+    setActive(activeIndex, false);
+    setActive(index, true);
+    activeIndex = index;
+  };
+
+  // A short entry delay filters out rows the pointer is just crossing.
   items.forEach((item, i) => {
-    const name = item.querySelector('.sw-name');
-    item.addEventListener('pointermove', (event) => {
+    item.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'mouse') return;
-      clearTimeout(pause);
-      pause = setTimeout(() => show(i), 90);
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => show(i, true), 60);
     });
-    item.addEventListener('pointerleave', () => clearTimeout(pause));
-    name.addEventListener('focus', () => show(i));
-    name.addEventListener('click', () => show(i));
+    item.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    names[i].addEventListener('focus', () => show(i));
+    names[i].addEventListener('click', () => show(i));
   });
-  stages.forEach((stage) => {
+  stages.forEach((stage, i) => {
+    stage.inert = i !== activeIndex;
     const swap = stage.querySelector('.sw-swap');
     swap.addEventListener('click', () => {
       swap.setAttribute('aria-pressed', String(stage.classList.toggle('is-swapped')));

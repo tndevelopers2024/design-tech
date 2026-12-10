@@ -177,7 +177,7 @@ export const PROJECT_CATEGORIES = [
   { id: 'residential', label: 'Residences' },
 ];
 
-/** The three works shown on the homepage: completed, photographed, one per sector. */
+/** Completed works selected for the homepage showcase. */
 const HOME_PICKS = [
   {
     id: 'codissia',
@@ -199,6 +199,24 @@ const HOME_PICKS = [
     body: 'Crisp white volumes with exposed brick and shaded balconies.',
     images: ['greenwood-residence-completed-front', 'greenwood-residence-completed-oblique'],
     focus: ['center 66%', 'center 22%'],
+  },
+  {
+    id: 'st-joseph',
+    meta: [['Typology', 'Sacred architecture'], ['Location', 'Chengalpet, Tamil Nadu'], ['Completed', 'January 2016']],
+    body: 'Three nested concrete arches shelter the chapel entrance and a grotto above cascading water.',
+    images: ['st-joseph-1', 'st-joseph-3'],
+  },
+  {
+    id: 'cri-pumps-factory-chinnavedampatti',
+    meta: [['Typology', 'Industrial factory'], ['Location', 'Chinnavedampatti, Coimbatore'], ['Completed', 'February 2006']],
+    body: 'Service drives connect dedicated machine shops with areas for storage and dispatch.',
+    images: ['cri-pumps-exterior', 'cri-pumps-construction'],
+  },
+  {
+    id: 'madipakkam-courtyard',
+    meta: [['Typology', 'Private residences'], ['Location', 'Madipakkam, Chennai & Coimbatore'], ['Completed', '2024']],
+    body: 'A climate-responsive courtyard home in Madipakkam, alongside private homes and renovations in Coimbatore.',
+    images: ['madipakkam-courtyard-1', 'madipakkam-courtyard-3'],
   },
 ];
 
