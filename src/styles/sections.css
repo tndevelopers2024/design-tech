@@ -2015,7 +2015,7 @@ footer {
   padding-block: clamp(56px, 9vh, 96px);
 }
 
-/* Our Clients logo grid on the homepage. */
+/* Our Clients floating marquee on the homepage. */
 .sec.clients-home {
   border-top: 1px solid var(--line);
 }
@@ -2036,23 +2036,52 @@ footer {
   color: var(--body-text);
 }
 
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 22px);
-  list-style: none;
+.clients-marquee {
+  --client-gap: clamp(14px, 1.8vw, 22px);
+  --fade: clamp(20px, 5vw, 84px);
+  overflow: hidden;
   margin-top: clamp(28px, 4vw, 48px);
+  padding-block: 14px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+}
+
+.clients-grid {
+  display: flex;
+  align-items: center;
+  gap: var(--client-gap);
+  padding-right: var(--client-gap);
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  animation: clients-float 34s linear infinite;
+  will-change: transform;
 }
 
 .client-card {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(92px, 10vw, 118px);
+  width: clamp(176px, 15.5vw, 226px);
+  height: clamp(86px, 9.5vw, 112px);
   padding: 16px 20px;
   background: #ffffff;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(36, 38, 33, 0.08);
   border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(21, 25, 22, 0.06);
 }
 
 .client-card img {
@@ -2064,19 +2093,42 @@ footer {
   object-fit: contain;
 }
 
-@media (max-width: 1080px) {
+@keyframes clients-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .clients-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    animation: none;
+    display: grid;
+    width: auto;
+    padding-right: 0;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .client-card {
+    width: auto;
+  }
+
+  .client-card.is-clone {
+    display: none;
   }
 }
 
 @media (max-width: 600px) {
-  .clients-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .client-card {
-    height: 88px;
+    width: 156px;
+    height: 82px;
     padding: 14px 16px;
   }
 }
