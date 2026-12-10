@@ -525,15 +525,23 @@ export async function build({ scene, root, textures, materials, helpers, sunDir,
   const cm = createChapelMaterials(materials, chapelTextures);
 
   const vegetation = createVegetationBuilders(root, textures, mat, helpers, FLOOR);
-  mat.water.roughness = 0.24;
-  mat.water.color.set(0x227898);
-  mat.water.normalScale.set(0.65, 0.65);
-  mat.water.userData.envI = 0.28;
+  mat.water.roughness = 0.06;
+  mat.water.color.set(0x16688a);
+  mat.water.normalScale.set(1.05, 1.05);
+  mat.water.normalMap.repeat.set(3, 3);
+  mat.water.userData.envI = 0.95;
   buildPlinth(root, cm);
   buildShell(root, cm);
   buildEntrance(root, cm, materials);
   const reflection = buildInterior({ root, cm, materials, helpers });
-  buildSite({ root, cm, textures: chapelTextures, materials, vegetation, helpers });
+  const updateWater = buildSite({
+    root,
+    cm,
+    textures: chapelTextures,
+    materials,
+    vegetation,
+    helpers,
+  });
   buildLeds(root, cm);
   buildLighting(scene, root, sunDir, registerLight);
 
@@ -558,7 +566,8 @@ export async function build({ scene, root, textures, materials, helpers, sunDir,
       cm.figure.color.setScalar(0.82 - 0.14 * state.dark);
       cm.halo.opacity = 0.4 + 0.35 * state.dark;
       reflection.visible = state.inside > 0.02;
-      mat.water.normalMap.offset.set(time * 0.012, time * 0.008);
+      mat.water.normalMap.offset.set(time * 0.055, time * 0.04);
+      updateWater(time);
     },
   };
 }

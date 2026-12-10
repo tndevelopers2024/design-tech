@@ -328,7 +328,129 @@ function buildGrotto(root, cm, materials) {
     group.add(water);
   }
 
+  // Looping waterfall cascade over the upper basin rim, aerated foam band, and expanding ripples.
+  const cascadeTex = canvasTex(256, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, 'rgba(185, 232, 248, 0.42)');
+    bg.addColorStop(0.5, 'rgba(225, 246, 255, 0.56)');
+    bg.addColorStop(1, 'rgba(245, 252, 255, 0.68)');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) {
+      const x = rr(0, w);
+      const y = rr(0, h);
+      const len = rr(24, 96);
+      const alpha = rr(0.18, 0.62);
+      const width = rr(1.2, 4.2);
+      const grad = g.createLinearGradient(0, y, 0, y + len);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      grad.addColorStop(0.45, `rgba(255, 255, 255, ${alpha})`);
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      g.fillStyle = grad;
+      g.fillRect(x, y, width, len);
+      if (y + len > h) g.fillRect(x, y - h, width, len);
+    }
+  });
+  cascadeTex.wrapS = THREE.RepeatWrapping;
+  cascadeTex.wrapT = THREE.RepeatWrapping;
+  cascadeTex.repeat.set(7, 1.4);
+
+  const cascadeMat = new THREE.MeshStandardMaterial({
+    map: cascadeTex,
+    emissive: 0x9de4fa,
+    emissiveMap: cascadeTex,
+    emissiveIntensity: 0.08,
+    roughness: 0.12,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.82,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const cascade = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.412, 1.445, 0.285, 64, 8, true, -Math.PI / 2, Math.PI),
+    cascadeMat,
+  );
+  cascade.position.set(0, 0.565, 0.05);
+  cascade.userData.noAO = true;
+  group.add(cascade);
+
+  // Glassy crest spilling over the upper pool lip.
+  const crest = new THREE.Mesh(new THREE.TorusGeometry(1.404, 0.016, 10, 48, Math.PI), cascadeMat);
+  crest.rotation.x = Math.PI / 2;
+  crest.position.set(0, 0.703, 0.05);
+  crest.userData.noAO = true;
+  group.add(crest);
+
+  // Soft aerated splash foam right at the cascade base on the lower pool.
+  const foam = new THREE.Mesh(
+    new THREE.RingGeometry(1.4, 1.54, 48, 1, Math.PI, Math.PI),
+    new THREE.MeshBasicMaterial({
+      color: 0xeaf8ff,
+      transparent: true,
+      opacity: 0.42,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    }),
+  );
+  foam.rotation.x = -Math.PI / 2;
+  foam.position.set(0, 0.427, 0.05);
+  foam.userData.noAO = true;
+  group.add(foam);
+
+  // Concentric expanding ripples on both basins driven seamlessly in update(time).
+  const ripples = [];
+  for (let i = 0; i < 3; i++) {
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.985, 1, 48, 1, Math.PI, Math.PI),
+      new THREE.MeshBasicMaterial({
+        color: 0xdff5ff,
+        transparent: true,
+        opacity: 0.35,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(0, 0.428, 0.05);
+    ring.userData.noAO = true;
+    group.add(ring);
+    ripples.push({ mesh: ring, min: 1.43, max: 1.9, phase: i / 3, speed: 0.45 });
+  }
+  for (let i = 0; i < 2; i++) {
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.975, 1, 40, 1, Math.PI, Math.PI),
+      new THREE.MeshBasicMaterial({
+        color: 0xdff5ff,
+        transparent: true,
+        opacity: 0.3,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(0, 0.708, 0.05);
+    ring.userData.noAO = true;
+    group.add(ring);
+    ripples.push({ mesh: ring, min: 0.42, max: 1.28, phase: i / 2, speed: 0.38 });
+  }
+
   buildStatue(group, cm);
+
+  return (time) => {
+    cascadeTex.offset.y = (time * 1.45) % 1;
+    cascadeTex.offset.x = Math.sin(time * 1.2) * 0.025;
+    foam.material.opacity = 0.34 + 0.1 * Math.sin(time * 4.2);
+    const s = 1 + 0.014 * Math.sin(time * 3.4);
+    foam.scale.set(s, s, 1);
+    for (const r of ripples) {
+      const t = (time * r.speed + r.phase) % 1;
+      const radius = r.min + (r.max - r.min) * t;
+      r.mesh.scale.set(radius, radius, 1);
+      r.mesh.material.opacity = Math.sin(t * Math.PI) * 0.38 * (1 - t * 0.55);
+    }
+  };
 }
 
 /** The part of the picture the figure fills, in image pixels. */
@@ -590,7 +712,7 @@ export function buildSite({ root, cm, textures, materials, vegetation, helpers }
   buildGround(root, cm, textures);
   buildRamps(root, cm);
   buildBorders(root, cm, textures, materials.envMats);
-  buildGrotto(root, cm, materials);
+  const updateGrottoWater = buildGrotto(root, cm, materials);
   buildKiosk(root, cm);
   buildLeftEdge(root, cm);
   plantGround(root, textures, materials.envMats);
@@ -607,4 +729,6 @@ export function buildSite({ root, cm, textures, materials, vegetation, helpers }
       else uv.setXY(i, Math.abs(normal.getX(i)) > 0.7 ? z : x, y);
     }
   });
+
+  return updateGrottoWater;
 }
