@@ -285,7 +285,7 @@ function buildShell(root, cm) {
     p.x,
     p.y,
   ]);
-  const inner = archCurve(ENTRANCE.halfWidth + 0.06, ENTRANCE.height + 0.06, POWER).map((p) => [
+  const inner = archCurve(ENTRANCE.halfWidth - 0.08, ENTRANCE.height - 0.08, POWER).map((p) => [
     p.x,
     p.y,
   ]);
