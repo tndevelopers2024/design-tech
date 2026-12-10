@@ -351,19 +351,7 @@ function buildEntrance(root, cm, materials) {
   const channel = new THREE.CatmullRomCurve3(curve.map(([x, y]) => at(x, y)));
   add(root, new THREE.TubeGeometry(channel, 180, 0.028, 8), cm.steel, { cast: false });
 
-  /** Rectangular architectural mullion bar between two points of the leaning glass plane. */
-  const mullion = (from, to, width, depthThickness) => {
-    const span = to.clone().sub(from);
-    const geometry = new THREE.BoxGeometry(width, span.length(), depthThickness);
-    const mesh = add(root, geometry, cm.steel, { cast: false });
-    mesh.position.copy(from).addScaledVector(span, 0.5);
-    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), span.normalize());
-  };
-
   const edgeAtY = (y) => rx * Math.pow(Math.max(0, 1 - y / ry), 1 / POWER);
-  const headerEdge = edgeAtY(door.height);
-  // Horizontal transom header above the doors (no vertical rods).
-  mullion(at(-headerEdge, door.height), at(headerEdge, door.height), 0.05, 0.06);
 
   // Subtle frosted manifestation band on the fixed sidelights so the clear glass reads cleanly.
   const frost = new THREE.MeshStandardMaterial({
