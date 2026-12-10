@@ -136,11 +136,21 @@ function createChapelMaterials(materials, textures) {
       0.8,
     ),
     rubble: M(
-      { map: textures.rubble, bumpMap: textures.rubble, bumpScale: 0.02, roughness: 0.6, side: THREE.DoubleSide },
+      {
+        map: textures.rubble,
+        bumpMap: textures.rubble,
+        bumpScale: 0.02,
+        roughness: 0.6,
+        side: THREE.DoubleSide,
+      },
       0.9,
     ),
     // Unlit, so the statue keeps the colours of its picture whatever the scene's light does.
-    figure: new THREE.MeshBasicMaterial({ map: textures.figure, alphaTest: 0.4, transparent: true }),
+    figure: new THREE.MeshBasicMaterial({
+      map: textures.figure,
+      alphaTest: 0.4,
+      transparent: true,
+    }),
     halo: new THREE.MeshBasicMaterial({
       transparent: true,
       depthWrite: false,
@@ -302,13 +312,14 @@ function buildEntrance(root, cm, materials) {
     cm.white,
   );
 
-  // Frameless glass set back inside the arch, as built: a slim steel channel following the
-  // curve, one rail across above the doors, and open glass doors with long handles.
-  materials.liveGlass.color.set(0x344742);
-  materials.liveGlass.opacity = 0.34;
-  // A mirror-smooth pane turns the lamps inside into a bright ball floating over the grotto.
-  materials.liveGlass.roughness = 0.45;
-  materials.liveGlass.userData.envI = 0.65;
+  // Architectural frameless glass wall set back inside the second arch: clear low-iron
+  // tempered glass, slim satin-steel channel & rectangular transom/jamb mullions, subtle
+  // manifestation bands, and double doors swung open inward with standoff pull handles.
+  materials.liveGlass.color.set(0xc8dedd);
+  materials.liveGlass.opacity = 0.2;
+  materials.liveGlass.roughness = 0.08;
+  materials.liveGlass.metalness = 0.12;
+  materials.liveGlass.userData.envI = 1.05;
   const glassDepth = 0.35;
   const door = { half: 0.95, height: 2.6 };
   const rx = w - thickness - 0.02;
@@ -326,21 +337,50 @@ function buildEntrance(root, cm, materials) {
     receive: false,
   }).userData.noAO = true;
 
-  const at = (x, y) => new THREE.Vector3(x, FLOOR + y, LEAN * y + glassDepth);
+  const at = (x, y, zOffset = 0) =>
+    new THREE.Vector3(x, FLOOR + y, LEAN * y + glassDepth + zOffset);
   const channel = new THREE.CatmullRomCurve3(curve.map(([x, y]) => at(x, y)));
-  add(root, new THREE.TubeGeometry(channel, 180, 0.03, 8), cm.steel, { cast: false });
+  add(root, new THREE.TubeGeometry(channel, 180, 0.028, 8), cm.steel, { cast: false });
 
-  /** A round steel bar between two points of the glass plane. */
-  const rail = (from, to, radius) => {
+  /** Rectangular architectural mullion bar between two points of the leaning glass plane. */
+  const mullion = (from, to, width, depthThickness) => {
     const span = to.clone().sub(from);
-    const geometry = new THREE.CylinderGeometry(radius, radius, span.length(), 10);
+    const geometry = new THREE.BoxGeometry(width, span.length(), depthThickness);
     const mesh = add(root, geometry, cm.steel, { cast: false });
     mesh.position.copy(from).addScaledVector(span, 0.5);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), span.normalize());
   };
-  const edge = rx * Math.pow(1 - door.height / ry, 1 / POWER);
-  rail(at(-edge, door.height), at(edge, door.height), 0.026);
-  for (const side of [-1, 1]) rail(at(side * door.half, 0), at(side * door.half, door.height), 0.018);
+
+  const edgeAtY = (y) => rx * Math.pow(Math.max(0, 1 - y / ry), 1 / POWER);
+  const headerEdge = edgeAtY(door.height);
+  // Transom header above the doors and vertical jamb mullions flanking the opening.
+  mullion(at(-headerEdge, door.height), at(headerEdge, door.height), 0.05, 0.06);
+  for (const side of [-1, 1]) {
+    const jambTop = Math.min(ry * (1 - Math.pow(door.half / rx, POWER)), door.height + 1.45);
+    mullion(at(side * door.half, 0), at(side * door.half, jambTop), 0.04, 0.055);
+  }
+
+  // Subtle frosted manifestation band on the fixed sidelights so the clear glass reads cleanly.
+  const frost = new THREE.MeshStandardMaterial({
+    color: 0xeaf2f0,
+    roughness: 0.65,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.28,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  for (const side of [-1, 1]) {
+    const outerX = edgeAtY(1.15);
+    const spanW = outerX - door.half - 0.04;
+    if (spanW > 0.12) {
+      const band = new THREE.Mesh(new THREE.PlaneGeometry(spanW, 0.045), frost);
+      band.position.copy(at(side * (door.half + 0.02 + spanW / 2), 1.15, 0.004));
+      band.rotation.x = Math.atan(LEAN);
+      band.userData.noAO = true;
+      root.add(band);
+    }
+  }
 
   for (const side of [-1, 1]) {
     const leaf = new THREE.Mesh(
@@ -348,23 +388,40 @@ function buildEntrance(root, cm, materials) {
       materials.liveGlass,
     );
     leaf.geometry.translate((-side * door.half) / 2, door.height / 2, 0);
-    // Fully open, so the leaves stay at the sides as the camera walks through.
-    leaf.rotation.y = (side * Math.PI) / 2;
+    // Swung inward (~80°) into the chapel so the leaves frame the threshold cleanly.
+    leaf.rotation.y = (-side * Math.PI) / 2.25;
     leaf.userData.noAO = true;
-    // As on frameless doors: small steel patches at the hinge corners, a polished free edge.
-    for (const y of [0.04, door.height - 0.04]) {
-      const patch = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.03), cm.steel);
-      patch.position.set(-side * 0.09, y, 0);
+
+    // Subtle manifestation strip across each door leaf.
+    const leafBand = new THREE.Mesh(new THREE.PlaneGeometry(door.half - 0.04, 0.045), frost);
+    leafBand.position.set(-side * (door.half / 2), 1.15, 0.002);
+    leafBand.userData.noAO = true;
+    leaf.add(leafBand);
+
+    // Top and bottom stainless patch fittings at the hinge corner + meeting stile.
+    for (const y of [0.045, door.height - 0.045]) {
+      const patch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.065, 0.032), cm.steel);
+      patch.position.set(-side * 0.08, y, 0);
       leaf.add(patch);
     }
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(0.014, door.height, 0.014), cm.steel);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(0.012, door.height, 0.016), cm.steel);
     lip.position.set(-side * door.half, door.height / 2, 0);
     leaf.add(lip);
-    for (const face of [-0.06, 0.06]) {
-      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.9, 12), cm.steel);
-      handle.position.set(-side * (door.half - 0.11), 1.15, face);
+
+    // Tubular stainless pull handles on both faces with horizontal standoff pins.
+    const handleX = -side * (door.half - 0.12);
+    for (const face of [-0.055, 0.055]) {
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.85, 12), cm.steel);
+      handle.position.set(handleX, 1.15, face);
       leaf.add(handle);
+      for (const pinY of [0.82, 1.48]) {
+        const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.055, 8), cm.steel);
+        pin.rotation.x = Math.PI / 2;
+        pin.position.set(handleX, pinY, face / 2);
+        leaf.add(pin);
+      }
     }
+
     // Hinged on the jamb, which leans forward with the glass wall.
     const hinge = new THREE.Group();
     hinge.position.set(side * door.half, FLOOR, glassDepth);
