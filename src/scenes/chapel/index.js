@@ -353,12 +353,8 @@ function buildEntrance(root, cm, materials) {
 
   const edgeAtY = (y) => rx * Math.pow(Math.max(0, 1 - y / ry), 1 / POWER);
   const headerEdge = edgeAtY(door.height);
-  // Transom header above the doors and vertical jamb mullions flanking the opening.
+  // Horizontal transom header above the doors (no vertical rods).
   mullion(at(-headerEdge, door.height), at(headerEdge, door.height), 0.05, 0.06);
-  for (const side of [-1, 1]) {
-    const jambTop = Math.min(ry * (1 - Math.pow(door.half / rx, POWER)), door.height + 1.45);
-    mullion(at(side * door.half, 0), at(side * door.half, jambTop), 0.04, 0.055);
-  }
 
   // Subtle frosted manifestation band on the fixed sidelights so the clear glass reads cleanly.
   const frost = new THREE.MeshStandardMaterial({
@@ -388,8 +384,8 @@ function buildEntrance(root, cm, materials) {
       materials.liveGlass,
     );
     leaf.geometry.translate((-side * door.half) / 2, door.height / 2, 0);
-    // Swung inward (~80°) into the chapel so the leaves frame the threshold cleanly.
-    leaf.rotation.y = (-side * Math.PI) / 2.25;
+    // Closed double glass doors meeting cleanly at the centre.
+    leaf.rotation.y = 0;
     leaf.userData.noAO = true;
 
     // Subtle manifestation strip across each door leaf.
