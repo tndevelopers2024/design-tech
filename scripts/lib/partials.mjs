@@ -291,11 +291,14 @@ function contactPanel(page) {
         ${page.enquiryPage ? enquiryButtons() : quickForm()}
       </div>
       <div class="project-contact-details">
-        <div class="studio-map map-embed" data-map-src="${e(CONTACT.mapEmbedUrl)}" data-map-title="Map showing the ${SITE_NAME} studio in Saidapet, Chennai">
-          <div class="map-embed-placeholder">
-            <p>The map comes from Google Maps, which may set cookies when it loads.</p>
-            <button class="hero-btn hero-btn-secondary" type="button" data-map-load>Show the map</button>
-          </div>
+        <div class="studio-map map-embed">
+          <iframe
+            src="${e(CONTACT.mapEmbedUrl)}"
+            title="Map showing the ${SITE_NAME} studio in Saidapet, Chennai"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
         </div>
         <div>
           <h3>Visit the Chennai studio</h3>
