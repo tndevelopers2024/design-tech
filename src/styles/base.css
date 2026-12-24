@@ -6,9 +6,10 @@
   font-weight: 400;
   font-display: swap;
   src: url('/assets/fonts/marcellus-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
-    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
-    U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
 }
 
 @font-face {
@@ -17,8 +18,9 @@
   font-weight: 400;
   font-display: swap;
   src: url('/assets/fonts/marcellus-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root,
@@ -30,24 +32,24 @@
   --foreground: #242621;
   --body-text: #454740;
   --mute: #5b5d53;
-  --line: rgba(36, 38, 33, .21);
+  --line: rgba(36, 38, 33, 0.21);
   --brass: #79562f;
-  --brass-border: rgba(121, 86, 47, .32);
+  --brass-border: rgba(121, 86, 47, 0.32);
   --danger: #b42318;
-  --hover-tint: rgba(0, 0, 0, .035);
-  --nav-grad-low: rgba(255, 255, 255, .3);
-  --intro-glow: rgba(255, 255, 255, .82);
-  --cap-bg: rgba(255, 255, 255, .91);
-  --cap-blur: linear-gradient(140deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .62));
-  --cap-border: rgba(255, 255, 255, .78);
-  --cap-shadow: 0 12px 36px rgba(21, 25, 22, .14), inset 0 1px rgba(255, 255, 255, .55);
+  --hover-tint: rgba(0, 0, 0, 0.035);
+  --nav-grad-low: rgba(255, 255, 255, 0.3);
+  --intro-glow: rgba(255, 255, 255, 0.82);
+  --cap-bg: rgba(255, 255, 255, 0.91);
+  --cap-blur: linear-gradient(140deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.62));
+  --cap-border: rgba(255, 255, 255, 0.78);
+  --cap-shadow: 0 12px 36px rgba(21, 25, 22, 0.14), inset 0 1px rgba(255, 255, 255, 0.55);
   --cap-brass: #56391f;
   --cap-body: #33352f;
-  --frame-shade-a: rgba(255, 255, 255, .97);
-  --frame-shade-b: rgba(255, 255, 255, .83);
-  --fab-bg: rgba(255, 255, 255, .92);
-  --shadow-soft: 0 12px 32px rgba(21, 25, 22, .12);
-  --scrim: rgba(24, 26, 22, .45);
+  --frame-shade-a: rgba(255, 255, 255, 0.97);
+  --frame-shade-b: rgba(255, 255, 255, 0.83);
+  --fab-bg: rgba(255, 255, 255, 0.92);
+  --shadow-soft: 0 12px 32px rgba(21, 25, 22, 0.12);
+  --scrim: rgba(24, 26, 22, 0.45);
   --radius: 14px;
   --radius-sm: 10px;
   --radius-pill: 999px;
@@ -74,24 +76,24 @@
   --foreground: #ece8e1;
   --body-text: #c2beb5;
   --mute: #8e8a80;
-  --line: rgba(236, 232, 225, .17);
+  --line: rgba(236, 232, 225, 0.17);
   --brass: #c99d66;
-  --brass-border: rgba(201, 157, 102, .35);
+  --brass-border: rgba(201, 157, 102, 0.35);
   --danger: #f97066;
-  --hover-tint: rgba(236, 232, 225, .045);
-  --nav-grad-low: rgba(11, 11, 10, .3);
-  --intro-glow: rgba(11, 11, 10, .86);
-  --cap-bg: rgba(16, 17, 15, .88);
-  --cap-blur: linear-gradient(140deg, rgba(20, 20, 18, .78), rgba(14, 15, 13, .66));
-  --cap-border: rgba(236, 232, 225, .16);
-  --cap-shadow: 0 18px 42px rgba(0, 0, 0, .5), inset 0 1px rgba(236, 232, 225, .08);
+  --hover-tint: rgba(236, 232, 225, 0.045);
+  --nav-grad-low: rgba(11, 11, 10, 0.3);
+  --intro-glow: rgba(11, 11, 10, 0.86);
+  --cap-bg: rgba(16, 17, 15, 0.88);
+  --cap-blur: linear-gradient(140deg, rgba(20, 20, 18, 0.78), rgba(14, 15, 13, 0.66));
+  --cap-border: rgba(236, 232, 225, 0.16);
+  --cap-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), inset 0 1px rgba(236, 232, 225, 0.08);
   --cap-brass: #d4aa75;
   --cap-body: #d6d2c9;
-  --frame-shade-a: rgba(11, 11, 10, .97);
-  --frame-shade-b: rgba(11, 11, 10, .82);
-  --fab-bg: rgba(20, 20, 18, .92);
-  --shadow-soft: 0 14px 36px rgba(0, 0, 0, .48);
-  --scrim: rgba(0, 0, 0, .68);
+  --frame-shade-a: rgba(11, 11, 10, 0.97);
+  --frame-shade-b: rgba(11, 11, 10, 0.82);
+  --fab-bg: rgba(20, 20, 18, 0.92);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --scrim: rgba(0, 0, 0, 0.68);
 }
 
 * {
@@ -108,7 +110,9 @@ html {
   overflow-wrap: anywhere;
   scroll-padding-top: var(--nav-clearance);
   -webkit-font-smoothing: antialiased;
-  transition: background-color .3s ease, color .3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 body {
@@ -135,12 +139,16 @@ body {
 }
 
 :root.theme-transition::view-transition-new(root) {
-  animation: theme-reveal .36s ease-in-out both;
+  animation: theme-reveal 0.36s ease-in-out both;
 }
 
 @keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--theme-reveal-origin)); }
-  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin)); }
+  from {
+    clip-path: circle(0 at var(--theme-reveal-origin));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin));
+  }
 }
 
 a {

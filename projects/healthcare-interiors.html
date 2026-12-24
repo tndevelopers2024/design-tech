@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/kamakshi-phase-one-interiors.webp"
-      imagesrcset="/assets/images/640/kamakshi-phase-one-interiors.webp 640w, /assets/images/1024/kamakshi-phase-one-interiors.webp 1024w, /assets/images/kamakshi-phase-one-interiors.webp 1440w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/kamakshi-phase-one-interiors.webp 640w, /assets/images/800/kamakshi-phase-one-interiors.webp 800w, /assets/images/1024/kamakshi-phase-one-interiors.webp 1024w, /assets/images/kamakshi-phase-one-interiors.webp 1440w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -64,12 +64,10 @@
       property="og:image"
       content="https://designtechchennai.com/assets/og/healthcare-interiors.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Phase I interiors at Dr. Kamakshi Memorial Hospital, including a general ward, waiting area and scan room"
-    />
+    <meta property="og:image:alt" content="Healthcare Interiors, South India, by Design Tech" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -83,10 +81,7 @@
       name="twitter:image"
       content="https://designtechchennai.com/assets/og/healthcare-interiors.jpg"
     />
-    <meta
-      name="twitter:image:alt"
-      content="Phase I interiors at Dr. Kamakshi Memorial Hospital, including a general ward, waiting area and scan room"
-    />
+    <meta name="twitter:image:alt" content="Healthcare Interiors, South India, by Design Tech" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -154,7 +149,7 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -182,10 +177,11 @@
                   src="/assets/images/kamakshi-phase-one-interiors.webp"
                   srcset="
                     /assets/images/640/kamakshi-phase-one-interiors.webp   640w,
+                    /assets/images/800/kamakshi-phase-one-interiors.webp   800w,
                     /assets/images/1024/kamakshi-phase-one-interiors.webp 1024w,
                     /assets/images/kamakshi-phase-one-interiors.webp      1440w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1440"
                   height="1440"
                   alt="Phase I interiors at Dr. Kamakshi Memorial Hospital, including a general ward, waiting area and scan room"
@@ -198,7 +194,7 @@
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Typology</dt>
               <dd>Hospital</dd>
@@ -222,7 +218,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>23 / 24</dd>
+                <dd>13 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -266,6 +262,7 @@
                       src="/assets/images/kamakshi-phase-one-interiors.webp"
                       srcset="
                         /assets/images/640/kamakshi-phase-one-interiors.webp   640w,
+                        /assets/images/800/kamakshi-phase-one-interiors.webp   800w,
                         /assets/images/1024/kamakshi-phase-one-interiors.webp 1024w,
                         /assets/images/kamakshi-phase-one-interiors.webp      1440w
                       "
@@ -292,14 +289,14 @@
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
             <a class="pager-card pager-prev" href="/projects/madipakkam-courtyard">
-              <span>← Previous · 22</span>
+              <span>← Previous · 12</span>
               <b>Courtyard Residence &amp; Coimbatore Homes</b>
               <em>Madipakkam (Chennai) &amp; Coimbatore</em>
             </a>
-            <a class="pager-card pager-next" href="/projects/aranya-house">
-              <span>Next · 24 →</span>
-              <b>Aranya House Concept</b>
-              <em>Chennai Context</em>
+            <a class="pager-card pager-next" href="/projects/codissia-convention-hall">
+              <span>Next · 14 →</span>
+              <b>CODISSIA Convention Hall</b>
+              <em>CODISSIA Trade Fair Complex, Coimbatore</em>
             </a>
           </nav>
         </div>
@@ -372,14 +369,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -431,7 +431,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

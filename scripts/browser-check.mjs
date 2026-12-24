@@ -6,6 +6,7 @@
  *   - exactly one <h1> per page;
  *   - axe-core accessibility checks (WCAG 2.2 A/AA and best practices) in light and dark;
  *   - on phones: body text under 16 px and tap targets under 44×44 px (warnings).
+ *   - the chapel's 3D walkthrough starts when its button is pressed.
  * Serves dist/ (run `npm run build` first) unless --root . is given. Needs Google Chrome;
  * set CHROME_PATH if it is not in the default macOS location.
  */
@@ -23,20 +24,24 @@ const PORT = 8091;
 const BASE = `http://localhost:${PORT}`;
 const CHROME =
   process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const AXE_SOURCE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const AXE_SOURCE = readFileSync(
+  createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+  'utf8',
+);
 
 const VIEWPORTS = [
   { width: 360, height: 780, phone: true },
   { width: 390, height: 844, phone: true },
   { width: 414, height: 896, phone: true },
   { width: 768, height: 1024, phone: true },
+  { width: 844, height: 390, phone: true, label: 'phone landscape' },
   { width: 1024, height: 768 },
   { width: 1280, height: 800 },
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
-  { width: 844, height: 390, phone: true, label: 'phone landscape' },
 ];
 const AXE_VIEWPORTS = [390, 1280];
+const PARALLEL_PAGES = 4;
 
 const errors = [];
 const warnings = [];
@@ -116,7 +121,10 @@ async function checkPage(browser, path) {
   const problems = [];
   page.on('console', (message) => {
     // The missing-page check is expected to log its own 404.
-    if (message.type() === 'error' && !(path.includes('missing-page') && message.text().includes('404'))) {
+    if (
+      message.type() === 'error' &&
+      !(path.includes('missing-page') && message.text().includes('404'))
+    ) {
       problems.push(`console: ${message.text()}`);
     }
   });
@@ -134,6 +142,7 @@ async function checkPage(browser, path) {
     }
   });
 
+  let loadedAsPhone = null;
   for (const viewport of VIEWPORTS) {
     await page.setViewport({
       width: viewport.width,
@@ -141,7 +150,13 @@ async function checkPage(browser, path) {
       isMobile: Boolean(viewport.phone),
       hasTouch: Boolean(viewport.phone),
     });
-    await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle0', timeout: 60000 });
+    // One load as a phone and one as a computer; the other sizes of each only resize it.
+    if (viewport.phone !== loadedAsPhone) {
+      loadedAsPhone = viewport.phone;
+      await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle0', timeout: 60000 });
+    } else {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
     const label = viewport.label || `${viewport.width}px`;
     const result = await pageChecks(page, path, viewport);
     if (result.overflow > 1) problems.push(`horizontal scroll of ${result.overflow}px at ${label}`);
@@ -158,12 +173,16 @@ async function checkPage(browser, path) {
         await page.evaluate((t) => {
           document.documentElement.dataset.theme = t;
         }, theme);
-        // Let reveal animations finish so contrast is measured on final colours.
+        // Skip fades and reveals so contrast is measured on the final colours.
+        await page.addStyleTag({
+          content:
+            '*, *::before, *::after { transition: none !important; animation: none !important; }',
+        });
         await page.evaluate(() => {
           document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in'));
           window.scrollTo(0, document.body.scrollHeight);
         });
-        await new Promise((resolve) => setTimeout(resolve, 900));
+        await new Promise((resolve) => setTimeout(resolve, 300));
         for (const v of await runAxe(page)) {
           const line = `axe ${v.impact} ${v.id} (${theme}, ${label}): ${v.help} — ${v.nodes.join(' | ')}`;
           (['serious', 'critical'].includes(v.impact) ? problems : warnings).push(
@@ -177,6 +196,25 @@ async function checkPage(browser, path) {
   return [...new Set(problems)].map((problem) => `${path}: ${problem}`);
 }
 
+/** Press "Start 3D walkthrough" on the chapel page and wait for the first frame. */
+async function checkWalkthrough(browser) {
+  const path = '/projects/st-joseph';
+  const page = await browser.newPage();
+  const problems = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(`${path} (3D): ${message.text()}`);
+  });
+  page.on('pageerror', (error) => problems.push(`${path} (3D): ${error.message}`));
+  await page.setViewport({ width: 1280, height: 800 });
+  await page.goto(`${BASE}${path}`, { waitUntil: 'load' });
+  await page.click('#walkthroughStart');
+  await page
+    .waitForSelector('html.scene-ready:not(.nogl)', { timeout: 60000 })
+    .catch(() => problems.push(`${path}: the 3D walkthrough did not start`));
+  await page.close();
+  return problems;
+}
+
 async function main() {
   const server = await startServer();
   const browser = await puppeteer.launch({
@@ -186,18 +224,25 @@ async function main() {
     args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
   });
   try {
-    for (const path of pagePaths()) {
-      process.stdout.write(`${path} … `);
-      const problems = await checkPage(browser, path);
-      errors.push(...problems);
-      console.log(problems.length ? `${problems.length} problem(s)` : 'ok');
-    }
+    const queue = pagePaths();
+    const checkNext = async () => {
+      while (queue.length) {
+        const path = queue.shift();
+        const problems = await checkPage(browser, path);
+        errors.push(...problems);
+        console.log(`${path} … ${problems.length ? `\n  ✖ ${problems.join('\n  ✖ ')}` : 'ok'}`);
+      }
+    };
+    await Promise.all(Array.from({ length: PARALLEL_PAGES }, checkNext));
+    errors.push(...(await checkWalkthrough(browser)));
   } finally {
     await browser.close();
     server.kill();
   }
   if (warnings.length) {
-    console.log(`\nWarnings (${warnings.length}):\n${[...new Set(warnings)].map((w) => `  ⚠ ${w}`).join('\n')}`);
+    console.log(
+      `\nWarnings (${warnings.length}):\n${[...new Set(warnings)].map((w) => `  ⚠ ${w}`).join('\n')}`,
+    );
   }
   if (errors.length) {
     console.error(`\nProblems (${errors.length}):\n${errors.map((e) => `  ✖ ${e}`).join('\n')}`);

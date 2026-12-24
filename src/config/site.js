@@ -32,7 +32,8 @@ export const CONTACT = {
   geo: { latitude: 13.0213, longitude: 80.2231 },
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Srivari+Apartments+Saidapet+Chennai+600015',
-  mapEmbedUrl: 'https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&output=embed',
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&output=embed',
 };
 
 export const SOCIAL_PROFILES = [

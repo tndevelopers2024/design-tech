@@ -15,17 +15,17 @@ import {
   mailtoUrl,
   whatsappUrl,
 } from '../../src/config/site.js';
+import { IMPORT_MAP } from '../../src/config/vendor.js';
+import { SOCIAL_IMAGE_SIZE } from './social.mjs';
 import { escapeHtml as e, jsonLd, lines } from './html.mjs';
-import { GSAP_SCRIPTS, IMPORT_MAP } from './vendor.mjs';
 
 /** Bump when the favicon or app icons change, so browsers fetch the new files. */
 const ICON_VERSION = '22';
 
 export const DEFAULT_SOCIAL_IMAGE = {
-  path: '/assets/og-image.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'Dusk view of the Aranya House concept by Design Tech across its reflecting pool',
+  path: '/assets/og/home.jpg',
+  ...SOCIAL_IMAGE_SIZE,
+  alt: 'Design Tech: Architecture, interiors and turnkey delivery since 1991',
 };
 
 const NAV_LINKS = [
@@ -140,6 +140,7 @@ function socialMeta(page, canonical) {
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${imageUrl}" />`,
+    '<meta property="og:image:type" content="image/jpeg" />',
     `<meta property="og:image:width" content="${image.width}" />`,
     `<meta property="og:image:height" content="${image.height}" />`,
     `<meta property="og:image:alt" content="${e(image.alt)}" />`,
@@ -151,14 +152,11 @@ function socialMeta(page, canonical) {
   );
 }
 
-function walkthroughScripts() {
-  return lines(
-    `<script type="importmap">\n${JSON.stringify(IMPORT_MAP, null, 2)}\n</script>`,
-    GSAP_SCRIPTS.map(
-      ({ src, integrity }) =>
-        `<script src="${src}" integrity="${integrity}" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>`,
-    ),
-  );
+/** Lets the walkthrough modules `import 'three'`; nothing downloads until it starts. */
+function walkthroughImportMap() {
+  return `<script type="importmap">
+${JSON.stringify(IMPORT_MAP, null, 2)}
+</script>`;
 }
 
 /**
@@ -190,7 +188,7 @@ export function renderHead(page) {
     `<link rel="manifest" href="/site.webmanifest?v=${ICON_VERSION}" />`,
     canonical ? socialMeta(page, canonical) : '',
     structuredData.map(jsonLd),
-    page.walkthrough ? walkthroughScripts() : '',
+    page.walkthrough ? walkthroughImportMap() : '',
   );
 }
 
@@ -233,14 +231,17 @@ const SOCIAL_ICONS = {
 /** Social profile links (footer, and the contact page sidebar). */
 export function renderSocialLinks(extraClass = '') {
   const links = SOCIAL_PROFILES.map(
-    ({ name, url }) => `<a class="social-link" href="${e(url)}" target="_blank" rel="noopener noreferrer" aria-label="${SITE_NAME} on ${name} (opens in a new tab)">
+    ({
+      name,
+      url,
+    }) => `<a class="social-link" href="${e(url)}" target="_blank" rel="noopener noreferrer" aria-label="${SITE_NAME} on ${name} (opens in a new tab)">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     ${SOCIAL_ICONS[name]}
   </svg>
   <span>${name}</span>
 </a>`,
   );
-  return `<div class="social-links${extraClass}" aria-label="Social media">
+  return `<div class="social-links${extraClass}" role="group" aria-label="Social media">
 ${links.join('\n')}
 </div>`;
 }
@@ -291,14 +292,11 @@ function contactPanel(page) {
         ${page.enquiryPage ? enquiryButtons() : quickForm()}
       </div>
       <div class="project-contact-details">
-        <div class="studio-map map-embed">
-          <iframe
-            src="${e(CONTACT.mapEmbedUrl)}"
-            title="Map showing the ${SITE_NAME} studio in Saidapet, Chennai"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="studio-map map-embed" data-map-src="${e(CONTACT.mapEmbedUrl)}" data-map-title="Map showing the ${SITE_NAME} studio in Saidapet, Chennai">
+          <div class="map-embed-placeholder">
+            <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+            <button class="hero-btn hero-btn-secondary" type="button" data-map-load>Show the map</button>
+          </div>
         </div>
         <div>
           <h3>Visit the Chennai studio</h3>

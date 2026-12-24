@@ -56,7 +56,10 @@ export function wireNavigation() {
     if (themeMeta) themeMeta.content = THEME_COLORS[theme];
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute(
+        'aria-label',
+        isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      );
     }
     if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
   };
@@ -229,11 +232,10 @@ export function wireReveals() {
   if (!reduceMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('has-reveal');
   }
-  observeOnScroll(
-    items,
-    (el) => el.classList.add('is-in'),
-    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
-  );
+  observeOnScroll(items, (el) => el.classList.add('is-in'), {
+    threshold: 0.06,
+    rootMargin: '0px 0px -20px 0px',
+  });
 }
 
 /** Animate numeric [data-n] stat counters when they enter the viewport. */
@@ -258,4 +260,3 @@ export function wireCounters() {
 
   observeOnScroll(items, animateCount, { threshold: 0.2 });
 }
-

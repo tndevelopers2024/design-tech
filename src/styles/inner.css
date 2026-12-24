@@ -26,8 +26,19 @@ body.page-sub .sec.project-contact {
 }
 
 /* ---------- Line and square marker ---------- */
-body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
-  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div) {
+body.page-sub
+  :is(
+    .stats .stat,
+    .contact-facts .scale-item,
+    .project-facts-strip > div,
+    .typ-grid .trow,
+    .firm-body,
+    .pgrid .person,
+    .contact-block,
+    .contact-card,
+    .pager-card,
+    .philo-principles > div
+  ) {
   position: relative;
   border: 0;
   border-radius: 0;
@@ -35,8 +46,19 @@ body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip
   padding: 36px clamp(12px, 1.6vw, 24px) 0 0;
 }
 
-body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
-  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div)::before {
+body.page-sub
+  :is(
+    .stats .stat,
+    .contact-facts .scale-item,
+    .project-facts-strip > div,
+    .typ-grid .trow,
+    .firm-body,
+    .pgrid .person,
+    .contact-block,
+    .contact-card,
+    .pager-card,
+    .philo-principles > div
+  )::before {
   content: '';
   position: absolute;
   inset: 6px 0 auto 0;
@@ -45,8 +67,19 @@ body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip
   transform: none;
 }
 
-body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
-  .firm-body, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div)::after {
+body.page-sub
+  :is(
+    .stats .stat,
+    .contact-facts .scale-item,
+    .project-facts-strip > div,
+    .typ-grid .trow,
+    .firm-body,
+    .pgrid .person,
+    .contact-block,
+    .contact-card,
+    .pager-card,
+    .philo-principles > div
+  )::after {
   content: '';
   position: absolute;
   top: 0;
@@ -55,11 +88,22 @@ body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip
   height: 13px;
   border: 1px solid var(--brass);
   background: var(--surface);
-  transition: background-color .25s;
+  transition: background-color 0.25s;
 }
 
-body.page-sub :is(.stats .stat, .contact-facts .scale-item, .project-facts-strip > div, .typ-grid .trow,
-  .firm, .pgrid .person, .contact-block, .contact-card, .pager-card, .philo-principles > div):hover::after,
+body.page-sub
+  :is(
+    .stats .stat,
+    .contact-facts .scale-item,
+    .project-facts-strip > div,
+    .typ-grid .trow,
+    .firm,
+    .pgrid .person,
+    .contact-block,
+    .contact-card,
+    .pager-card,
+    .philo-principles > div
+  ):hover::after,
 body.page-sub .firm:hover .firm-body::after {
   background: var(--brass);
 }
@@ -152,7 +196,7 @@ body.page-services .sitem-body::after {
   height: 13px;
   border: 1px solid var(--brass);
   background: var(--surface);
-  transition: background-color .25s;
+  transition: background-color 0.25s;
 }
 
 body.page-services .sitem:hover .sitem-body::after {

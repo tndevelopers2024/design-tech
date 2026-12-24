@@ -21,6 +21,8 @@ import { HERO_IMAGE_SIZES, PAGES, STYLESHEETS, SUBPAGE_STYLES } from './lib/page
 import { renderFooter, renderHead, renderHeader, renderSocialLinks } from './lib/partials.mjs';
 import { renderProjectMain, renderProjectViewer } from './lib/project-page.mjs';
 import * as sections from './lib/sections.mjs';
+import { SOCIAL_IMAGE_SIZE, pageCardName, socialCards } from './lib/social.mjs';
+import { WALKTHROUGH_PROJECT_ID, WALKTHROUGH_SHELL } from './lib/walkthrough.mjs';
 import {
   DESCRIPTION_RANGE,
   TITLE_RANGE,
@@ -43,7 +45,7 @@ const REGIONS = {
   header: (page) => renderHeader(page),
   footer: (page) => renderFooter(page, { year }),
   'hero-image': (page) =>
-    `<img ${imageAttrs(page.heroImage.src, HERO_IMAGE_SIZES)} alt="${escapeHtml(page.heroImage.alt)}" fetchpriority="high" decoding="async" />`,
+    `<img ${imageAttrs(page.heroImage.src, page.heroSizes ?? HERO_IMAGE_SIZES)} alt="${escapeHtml(page.heroImage.alt)}" fetchpriority="high" decoding="async" />`,
   'case-studies-home': () => sections.renderCaseStudies('home'),
   'case-studies': () => sections.renderCaseStudies('all'),
   'services-carousel': () => sections.renderServices({ carousel: true }),
@@ -77,7 +79,7 @@ function heroPreload(page) {
   if (page.preloadFeature) {
     return preloadAttrs(sections.portfolioFeatureImage().src, HERO_IMAGE_SIZES);
   }
-  return page.heroImage && preloadAttrs(page.heroImage.src, HERO_IMAGE_SIZES);
+  return page.heroImage && preloadAttrs(page.heroImage.src, page.heroSizes ?? HERO_IMAGE_SIZES);
 }
 
 function withDefaults(page) {
@@ -86,6 +88,11 @@ function withDefaults(page) {
     stylesheets: page.styles.map((key) => STYLESHEETS[key]),
     breadcrumbTrail: page.breadcrumb ? [{ name: page.breadcrumb, path: page.path }] : null,
     preloadImage: heroPreload(page),
+    socialImage: page.card && {
+      path: `/assets/og/${pageCardName(page)}.jpg`,
+      ...SOCIAL_IMAGE_SIZE,
+      alt: `Design Tech: ${page.card.line}`,
+    },
   };
 }
 
@@ -101,16 +108,18 @@ function checkSeo(file, page) {
 function projectPage(entry) {
   const { project } = entry;
   const cover = project.images[0];
+  const walkthrough = project.id === WALKTHROUGH_PROJECT_ID;
   const page = {
+    walkthrough,
+    navSolidAt: walkthrough ? 'projectIntro' : undefined,
     path: projectPath(project.id),
     nav: 'portfolio',
     title: projectTitle(project),
     description: projectDescription(project),
     socialImage: {
       path: `/assets/og/${project.id}.jpg`,
-      width: 1200,
-      height: 630,
-      alt: cover?.alt || project.title,
+      ...SOCIAL_IMAGE_SIZE,
+      alt: `${project.title}, ${project.location}, by Design Tech`,
     },
     ogType: 'article',
     stylesheets: SUBPAGE_STYLES.map((key) => STYLESHEETS[key]),
@@ -127,6 +136,7 @@ function projectPage(entry) {
     <!-- @generated:head --><!-- @end:head -->
   </head>
   <body class="page-sub page-project" data-project-id="${escapeHtml(project.id)}">
+    ${walkthrough ? WALKTHROUGH_SHELL : ''}
     <!-- @generated:header --><!-- @end:header -->
     ${renderProjectMain(entry)}
     <!-- @generated:footer --><!-- @end:footer -->
@@ -209,8 +219,20 @@ async function main() {
     outputs.set(file, await format(file, fillRegions(html, page, file)));
   }
 
-  checkUnique('title', seoEntries.map(([file, page]) => [file, page.title]));
-  checkUnique('description', seoEntries.map(([file, page]) => [file, page.description]));
+  checkUnique(
+    'title',
+    seoEntries.map(([file, page]) => [file, page.title]),
+  );
+  checkUnique(
+    'description',
+    seoEntries.map(([file, page]) => [file, page.description]),
+  );
+
+  for (const { name } of socialCards()) {
+    if (!existsSync(join(ROOT, `assets/og/${name}.jpg`))) {
+      problems.push(`assets/og/${name}.jpg is missing: run \`npm run social\``);
+    }
+  }
 
   const htmlFiles = [...outputs.values()];
   checkFocusClasses(htmlFiles);
@@ -245,7 +267,8 @@ async function main() {
         problems.push(`${file} is out of date: run \`npm run generate\``);
       }
     }
-    for (const file of staleProjects) problems.push(`${file} has no project data: run \`npm run generate\``);
+    for (const file of staleProjects)
+      problems.push(`${file} has no project data: run \`npm run generate\``);
   } else {
     mkdirSync(projectDir, { recursive: true });
     for (const file of staleProjects) rmSync(join(ROOT, file));

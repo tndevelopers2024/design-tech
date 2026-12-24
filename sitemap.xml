@@ -41,7 +41,7 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://designtechchennai.com/projects/codissia-convention-hall</loc>
+    <loc>https://designtechchennai.com/projects/h-house</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -51,22 +51,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://designtechchennai.com/projects/krishnagiri-res</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/veltech-auditorium</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://designtechchennai.com/projects/dindigul-residence</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/institute-for-mental-health-kilpauk</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -76,17 +61,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://designtechchennai.com/projects/coimbatore-banquet-hall-resort</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://designtechchennai.com/projects/kamakshi</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/tranquil-residencia</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -96,17 +71,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://designtechchennai.com/projects/tfh-arena</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://designtechchennai.com/projects/lsh</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/lister</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -131,27 +96,62 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://designtechchennai.com/projects/qualfis</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/nandha-convention</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://designtechchennai.com/projects/h-house</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://designtechchennai.com/projects/madipakkam-courtyard</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://designtechchennai.com/projects/healthcare-interiors</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/codissia-convention-hall</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/krishnagiri-res</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/veltech-auditorium</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/institute-for-mental-health-kilpauk</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/coimbatore-banquet-hall-resort</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/tranquil-residencia</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/tfh-arena</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/lister</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/qualfis</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://designtechchennai.com/projects/nandha-convention</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

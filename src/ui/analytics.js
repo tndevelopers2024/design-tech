@@ -27,7 +27,6 @@ function isInternalTraffic() {
 
 // gtag.js expects the arguments object itself, not an array.
 function gtag() {
-  // eslint-disable-next-line prefer-rest-params
   window.dataLayer.push(arguments);
 }
 

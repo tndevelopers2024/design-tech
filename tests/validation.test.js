@@ -12,7 +12,14 @@ import {
 
 describe('isValidPhone', () => {
   it('accepts Indian mobiles with or without the country code', () => {
-    for (const phone of ['9840334666', '98403 34666', '+91 98403 34666', '+919840334666', '919840334666', '09840334666']) {
+    for (const phone of [
+      '9840334666',
+      '98403 34666',
+      '+91 98403 34666',
+      '+919840334666',
+      '919840334666',
+      '09840334666',
+    ]) {
       assert.equal(isValidPhone(phone), true, phone);
     }
   });
@@ -29,7 +36,17 @@ describe('isValidPhone', () => {
   });
 
   it('rejects short, long, lettered and empty numbers', () => {
-    for (const phone of ['', '   ', '12345', '98403346', '984033466612', 'call me', '+91 98403', '0000000000', '+0 123456789']) {
+    for (const phone of [
+      '',
+      '   ',
+      '12345',
+      '98403346',
+      '984033466612',
+      'call me',
+      '+91 98403',
+      '0000000000',
+      '+0 123456789',
+    ]) {
       assert.equal(isValidPhone(phone), false, phone);
     }
   });
@@ -66,7 +83,15 @@ describe('isValidEmail', () => {
   });
 
   it('rejects incomplete addresses', () => {
-    for (const email of ['', 'name', 'name@', '@example.com', 'name@example', 'name@example.c', 'na me@example.com']) {
+    for (const email of [
+      '',
+      'name',
+      'name@',
+      '@example.com',
+      'name@example',
+      'name@example.c',
+      'na me@example.com',
+    ]) {
       assert.equal(isValidEmail(email), false, email);
     }
   });

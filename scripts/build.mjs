@@ -10,13 +10,25 @@
  * Run `npm run generate` first if data or templates changed (`npm run check` verifies it).
  */
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
+import { SITE_URL } from '../src/config/site.js';
 import { PAGES, STYLESHEETS } from './lib/pages.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ENV_FILE = join(ROOT, '.env');
+if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
+
 const DIST = join(ROOT, 'dist');
 const PUBLIC_FILES = ['robots.txt', 'sitemap.xml', 'site.webmanifest'];
 const PUBLIC_DIRS = ['assets', 'projects'];
@@ -79,11 +91,26 @@ async function bundle() {
     format: 'esm',
     minify: true,
     target: BROWSERS,
-    // Three.js comes from the CDN through the homepage import map.
+    // Three.js comes from the CDN through the chapel page's import map.
     external: ['three', 'three/*'],
     plugins: [analyticsIds],
     logLevel: 'warning',
   });
+}
+
+/**
+ * Link previews (WhatsApp, Facebook…) can only load images from an address that is live. On
+ * Vercel that is the connected domain or, until there is one, the *.vercel.app address.
+ * Canonical links and structured data always keep the real domain.
+ */
+const LIVE_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const LIVE_URL = LIVE_HOST ? `https://${LIVE_HOST}` : SITE_URL;
+
+function useLiveAddress(html) {
+  return html.replace(
+    /(<meta\s+(?:property="og:(?:url|image)"|name="twitter:image")\s+content=")([^"]+)"/g,
+    (match, tag, url) => `${tag}${url.replace(SITE_URL, LIVE_URL)}"`,
+  );
 }
 
 /** Add ?v=<hash> to every /src/… stylesheet and script URL in the built pages. */
@@ -102,7 +129,7 @@ function versionAssetUrls() {
         return `${attr}="${url}?v=${hash(file)}"`;
       },
     );
-    writeFileSync(path, html);
+    writeFileSync(path, useLiveAddress(html));
   }
   return pages.length;
 }

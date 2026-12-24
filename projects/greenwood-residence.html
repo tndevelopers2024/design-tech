@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/greenwood-residence-completed-oblique.webp"
-      imagesrcset="/assets/images/640/greenwood-residence-completed-oblique.webp 640w, /assets/images/greenwood-residence-completed-oblique.webp 1003w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/greenwood-residence-completed-oblique.webp 640w, /assets/images/800/greenwood-residence-completed-oblique.webp 800w, /assets/images/greenwood-residence-completed-oblique.webp 1003w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -61,12 +61,10 @@
       property="og:image"
       content="https://designtechchennai.com/assets/og/greenwood-residence.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
-    />
+    <meta property="og:image:alt" content="Greenwood Residence, Navalur, Chennai, by Design Tech" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Greenwood Residence, Navalur, Chennai | Design Tech" />
     <meta
@@ -79,7 +77,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
+      content="Greenwood Residence, Navalur, Chennai, by Design Tech"
     />
     <script type="application/ld+json">
       {
@@ -148,7 +146,7 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -175,9 +173,10 @@
                   src="/assets/images/greenwood-residence-completed-oblique.webp"
                   srcset="
                     /assets/images/640/greenwood-residence-completed-oblique.webp  640w,
+                    /assets/images/800/greenwood-residence-completed-oblique.webp  800w,
                     /assets/images/greenwood-residence-completed-oblique.webp     1003w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1003"
                   height="978"
                   alt="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
@@ -190,7 +189,7 @@
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Typology</dt>
               <dd>Private residence</dd>
@@ -214,7 +213,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>02 / 11</dd>
+                <dd>02 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -264,6 +263,7 @@
                       src="/assets/images/greenwood-residence-completed-oblique.webp"
                       srcset="
                         /assets/images/640/greenwood-residence-completed-oblique.webp  640w,
+                        /assets/images/800/greenwood-residence-completed-oblique.webp  800w,
                         /assets/images/greenwood-residence-completed-oblique.webp     1003w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -289,6 +289,7 @@
                       src="/assets/images/greenwood-residence-completed-front.webp"
                       srcset="
                         /assets/images/640/greenwood-residence-completed-front.webp  640w,
+                        /assets/images/800/greenwood-residence-completed-front.webp  800w,
                         /assets/images/greenwood-residence-completed-front.webp     1003w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -314,6 +315,7 @@
                       src="/assets/images/greenwood-residence-original-render.webp"
                       srcset="
                         /assets/images/640/greenwood-residence-original-render.webp  640w,
+                        /assets/images/800/greenwood-residence-original-render.webp  800w,
                         /assets/images/greenwood-residence-original-render.webp     1080w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -339,6 +341,7 @@
                       src="/assets/images/greenwood-residence-sketch.webp"
                       srcset="
                         /assets/images/640/greenwood-residence-sketch.webp  640w,
+                        /assets/images/800/greenwood-residence-sketch.webp  800w,
                         /assets/images/greenwood-residence-sketch.webp     1080w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -363,15 +366,15 @@
       <section class="sec project-pager-sec">
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
-            <a class="pager-card pager-prev" href="/projects/codissia-convention-hall">
+            <a class="pager-card pager-prev" href="/projects/h-house">
               <span>← Previous · 01</span>
-              <b>CODISSIA Convention Hall</b>
-              <em>CODISSIA Trade Fair Complex, Coimbatore</em>
+              <b>H-House</b>
+              <em>Kelambakkam, Chennai</em>
             </a>
-            <a class="pager-card pager-next" href="/projects/krishnagiri-res">
+            <a class="pager-card pager-next" href="/projects/dindigul-residence">
               <span>Next · 03 →</span>
-              <b>Krishnagiri Residence</b>
-              <em>Krishnagiri, Tamil Nadu</em>
+              <b>Dindigul Residence</b>
+              <em>Dindigul, Tamil Nadu</em>
             </a>
           </nav>
         </div>
@@ -444,14 +447,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -503,7 +509,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

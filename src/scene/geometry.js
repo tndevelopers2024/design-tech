@@ -90,7 +90,9 @@ export function createGeometryHelpers(root, tBlob, mat) {
   }
 
   function glassPane(x0, x1, y0, y1, z, axis = 'z') {
-    const mesh = noAO(new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0), y1 - y0), mat.glass));
+    const mesh = noAO(
+      new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0), y1 - y0), mat.glass),
+    );
     if (axis === 'z') {
       mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, z);
     } else {

@@ -35,7 +35,11 @@ export async function main(walkthrough) {
   const { renderer, maxAniso } = glContext;
   const initialWidth = Math.max(1, canvas.clientWidth);
   const initialHeight = Math.max(1, canvas.clientHeight);
-  renderer.setDrawingBufferSize(initialWidth, initialHeight, getPixelRatio(initialWidth, initialHeight));
+  renderer.setDrawingBufferSize(
+    initialWidth,
+    initialHeight,
+    getPixelRatio(initialWidth, initialHeight),
+  );
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0xdde2dd, 0.0042);
@@ -46,7 +50,7 @@ export async function main(walkthrough) {
 
   const textures = await createTextures(maxAniso);
   const materials = createMaterials(textures);
-  const { mat, liveGlass, envMats, levels, reg, registerLight } = materials;
+  const { mat, liveGlass, envMats, levels, reg } = materials;
 
   const { updateSky, sunDir } = await (walkthrough.createSky ?? createSky)(scene, renderer, noAO);
   const helpers = createGeometryHelpers(root, textures.tBlob, mat);
@@ -85,10 +89,12 @@ export async function main(walkthrough) {
     renderer.setDrawingBufferSize(width, height, ratio);
     renderer.getDrawingBufferSize(bufferSize);
     composer.setSize(bufferSize.x, bufferSize.y);
-    reflector?.getRenderTarget().setSize(
-      Math.max(1, Math.round(bufferSize.x * 0.4)),
-      Math.max(1, Math.round(bufferSize.y * 0.4)),
-    );
+    reflector
+      ?.getRenderTarget()
+      .setSize(
+        Math.max(1, Math.round(bufferSize.x * 0.4)),
+        Math.max(1, Math.round(bufferSize.y * 0.4)),
+      );
   }
   sizeWalkthrough();
 
@@ -167,14 +173,17 @@ export async function main(walkthrough) {
       const dim = r.g === 'sky' ? 1 - state.dark * 0.72 : 1 + state.dark * 0.45;
       r.o[r.p] = r.b * levels[r.g] * dim;
     }
-    for (const m of envMats) m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky) * (1 - state.dark * 0.62);
+    for (const m of envMats)
+      m.envMapIntensity = m.userData.envI * (0.15 + 0.85 * levels.sky) * (1 - state.dark * 0.62);
 
     model.update({ time, dt, levels, state, camera: camP });
 
     if (reflector) {
       reflector.material.uniforms.time.value = time;
       camera.updateMatrixWorld();
-      frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      frustum.setFromProjectionMatrix(
+        viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+      );
       if (frustum.intersectsBox(poolBounds)) model.renderReflection();
     }
 
@@ -208,7 +217,6 @@ export async function main(walkthrough) {
       lastCh = ch;
       ticks.forEach((t, i) => t.classList.toggle('on', i === ch));
     }
-
   }
 
   renderer.setAnimationLoop(frame);
@@ -220,11 +228,15 @@ export async function main(walkthrough) {
 
   revealSite({ state, levels });
 
-  canvas.addEventListener('webglcontextlost', () => {
-    viewportObserver.disconnect();
-    renderer.setAnimationLoop(null);
-    enableNoGLFallback();
-  }, { once: true });
+  canvas.addEventListener(
+    'webglcontextlost',
+    () => {
+      viewportObserver.disconnect();
+      renderer.setAnimationLoop(null);
+      enableNoGLFallback();
+    },
+    { once: true },
+  );
 
   window.__dt = {
     setP: (p) => {

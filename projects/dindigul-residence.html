@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/dindigul-completed.webp"
-      imagesrcset="/assets/images/640/dindigul-completed.webp 640w, /assets/images/dindigul-completed.webp 1080w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/dindigul-completed.webp 640w, /assets/images/800/dindigul-completed.webp 800w, /assets/images/dindigul-completed.webp 1080w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -61,11 +61,12 @@
       property="og:image"
       content="https://designtechchennai.com/assets/og/dindigul-residence.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Completed street façade with white volumes, exposed brick and recessed balconies"
+      content="Dindigul Residence, Dindigul, Tamil Nadu, by Design Tech"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Dindigul Residence, Dindigul, Tamil Nadu | Design Tech" />
@@ -79,7 +80,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Completed street façade with white volumes, exposed brick and recessed balconies"
+      content="Dindigul Residence, Dindigul, Tamil Nadu, by Design Tech"
     />
     <script type="application/ld+json">
       {
@@ -148,7 +149,7 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -175,9 +176,10 @@
                   src="/assets/images/dindigul-completed.webp"
                   srcset="
                     /assets/images/640/dindigul-completed.webp  640w,
+                    /assets/images/800/dindigul-completed.webp  800w,
                     /assets/images/dindigul-completed.webp     1080w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1080"
                   height="1080"
                   alt="Completed street façade with white volumes, exposed brick and recessed balconies"
@@ -190,7 +192,7 @@
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Typology</dt>
               <dd>Private residence</dd>
@@ -214,7 +216,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>05 / 11</dd>
+                <dd>03 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -266,6 +268,7 @@
                       src="/assets/images/dindigul-completed.webp"
                       srcset="
                         /assets/images/640/dindigul-completed.webp  640w,
+                        /assets/images/800/dindigul-completed.webp  800w,
                         /assets/images/dindigul-completed.webp     1080w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -290,6 +293,7 @@
                       src="/assets/images/dindigul-concept-render.webp"
                       srcset="
                         /assets/images/640/dindigul-concept-render.webp  640w,
+                        /assets/images/800/dindigul-concept-render.webp  800w,
                         /assets/images/dindigul-concept-render.webp     1080w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -314,6 +318,7 @@
                       src="/assets/images/dindigul-comparison.webp"
                       srcset="
                         /assets/images/640/dindigul-comparison.webp  640w,
+                        /assets/images/800/dindigul-comparison.webp  800w,
                         /assets/images/dindigul-comparison.webp     1080w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -337,15 +342,15 @@
       <section class="sec project-pager-sec">
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
-            <a class="pager-card pager-prev" href="/projects/veltech-auditorium">
-              <span>← Previous · 04</span>
-              <b>Veltech University Auditorium</b>
-              <em>Veltech University, Avadi</em>
+            <a class="pager-card pager-prev" href="/projects/greenwood-residence">
+              <span>← Previous · 02</span>
+              <b>Greenwood Residence</b>
+              <em>Navalur, Chennai</em>
             </a>
-            <a class="pager-card pager-next" href="/projects/institute-for-mental-health-kilpauk">
-              <span>Next · 06 →</span>
-              <b>Institute for Mental Health</b>
-              <em>Kilpauk, Chennai</em>
+            <a class="pager-card pager-next" href="/projects/cri-pumps-factory-chinnavedampatti">
+              <span>Next · 04 →</span>
+              <b>CRI Pumps Factory Building</b>
+              <em>Chinnavedampatti, Coimbatore</em>
             </a>
           </nav>
         </div>
@@ -418,14 +423,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -477,7 +485,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

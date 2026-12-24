@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/nandha-convention-1.webp"
-      imagesrcset="/assets/images/640/nandha-convention-1.webp 640w, /assets/images/nandha-convention-1.webp 1100w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/nandha-convention-1.webp 640w, /assets/images/800/nandha-convention-1.webp 800w, /assets/images/nandha-convention-1.webp 1100w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -61,11 +61,12 @@
       property="og:image"
       content="https://designtechchennai.com/assets/og/nandha-convention.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Render of the Tex-Valley exhibition and convention centre from the daily market"
+      content="Nandha, Agasthiya &amp; Veltech Auditoria · SIDCO &amp; Tex-Valley, Erode &amp; Chennai, Tamil Nadu, by Design Tech"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nandha, Agasthiya &amp; Veltech Auditoria | Design Tech" />
@@ -79,7 +80,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Render of the Tex-Valley exhibition and convention centre from the daily market"
+      content="Nandha, Agasthiya &amp; Veltech Auditoria · SIDCO &amp; Tex-Valley, Erode &amp; Chennai, Tamil Nadu, by Design Tech"
     />
     <script type="application/ld+json">
       {
@@ -148,7 +149,7 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -178,9 +179,10 @@
                   src="/assets/images/nandha-convention-1.webp"
                   srcset="
                     /assets/images/640/nandha-convention-1.webp  640w,
+                    /assets/images/800/nandha-convention-1.webp  800w,
                     /assets/images/nandha-convention-1.webp     1100w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1100"
                   height="825"
                   alt="Render of the Tex-Valley exhibition and convention centre from the daily market"
@@ -193,7 +195,7 @@
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Nandha Auditorium</dt>
               <dd>37,920 Sq.ft (Ongoing)</dd>
@@ -217,7 +219,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>20 / 24</dd>
+                <dd>23 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -261,6 +263,7 @@
                       src="/assets/images/nandha-convention-1.webp"
                       srcset="
                         /assets/images/640/nandha-convention-1.webp  640w,
+                        /assets/images/800/nandha-convention-1.webp  800w,
                         /assets/images/nandha-convention-1.webp     1100w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -285,6 +288,7 @@
                       src="/assets/images/nandha-convention-2.webp"
                       srcset="
                         /assets/images/640/nandha-convention-2.webp   640w,
+                        /assets/images/800/nandha-convention-2.webp   800w,
                         /assets/images/1024/nandha-convention-2.webp 1024w,
                         /assets/images/nandha-convention-2.webp      1600w
                       "
@@ -308,6 +312,7 @@
                       src="/assets/images/nandha-convention-3.webp"
                       srcset="
                         /assets/images/640/nandha-convention-3.webp   640w,
+                        /assets/images/800/nandha-convention-3.webp   800w,
                         /assets/images/1024/nandha-convention-3.webp 1024w,
                         /assets/images/nandha-convention-3.webp      1600w
                       "
@@ -331,6 +336,7 @@
                       src="/assets/images/nandha-convention-4.webp"
                       srcset="
                         /assets/images/640/nandha-convention-4.webp  640w,
+                        /assets/images/800/nandha-convention-4.webp  800w,
                         /assets/images/nandha-convention-4.webp     1064w
                       "
                       sizes="(max-width: 820px) 100vw, 45vw"
@@ -355,6 +361,7 @@
                       src="/assets/images/nandha-convention-5.webp"
                       srcset="
                         /assets/images/640/nandha-convention-5.webp   640w,
+                        /assets/images/800/nandha-convention-5.webp   800w,
                         /assets/images/1024/nandha-convention-5.webp 1024w,
                         /assets/images/nandha-convention-5.webp      1600w
                       "
@@ -380,14 +387,14 @@
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
             <a class="pager-card pager-prev" href="/projects/qualfis">
-              <span>← Previous · 19</span>
+              <span>← Previous · 22</span>
               <b>Qualfis Food · South Zone &amp; Commercial Executions</b>
               <em>South India</em>
             </a>
-            <a class="pager-card pager-next" href="/projects/h-house">
-              <span>Next · 21 →</span>
-              <b>H-House</b>
-              <em>Kelambakkam, Chennai</em>
+            <a class="pager-card pager-next" href="/projects/aranya-house">
+              <span>Next · 24 →</span>
+              <b>Aranya House Concept</b>
+              <em>Chennai Context</em>
             </a>
           </nav>
         </div>
@@ -460,14 +467,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -519,7 +529,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

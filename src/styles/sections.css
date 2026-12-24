@@ -1294,8 +1294,6 @@ footer {
 
 .footer-contact-list a {
   color: var(--body-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .footer-contact-list a:hover {
@@ -1335,8 +1333,6 @@ footer {
 .footer-accent {
   font: 600 13px/1.4 var(--sans);
   color: var(--brass);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .footer-bottom {
@@ -2443,6 +2439,16 @@ footer {
     grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
     column-gap: clamp(32px, 4.5vw, 80px);
     align-items: start;
+  }
+
+  /* Held in place while scrolling steps through the projects (sizes set by showcase.js). */
+  .sw-track.is-pinned {
+    height: var(--sw-height);
+  }
+
+  .sw-track.is-pinned .showcase {
+    position: sticky;
+    top: var(--sw-top);
   }
 }
 

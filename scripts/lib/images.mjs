@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from './html.mjs';
 
 /** Widths of the smaller copies kept in assets/images/<width>/. */
-export const RESPONSIVE_WIDTHS = [640, 1024];
+export const RESPONSIVE_WIDTHS = [640, 800, 1024, 1600];
 
 const MANIFEST_URL = new URL('./image-manifest.json', import.meta.url);
 
@@ -53,7 +53,9 @@ export function imageAttrs(src, sizes) {
 export function preloadAttrs(src, sizes) {
   const { width, widths } = imageInfo(src);
   if (!widths.length) return { src };
-  const srcset = [...widths.map((w) => `${variantPath(src, w)} ${w}w`), `${src} ${width}w`].join(', ');
+  const srcset = [...widths.map((w) => `${variantPath(src, w)} ${w}w`), `${src} ${width}w`].join(
+    ', ',
+  );
   return { src, srcset, sizes };
 }
 

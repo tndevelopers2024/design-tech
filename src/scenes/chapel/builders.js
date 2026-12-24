@@ -30,7 +30,16 @@ function windowHalfWidth(win, y) {
  * LED string lights along an arch rim (as lit at night): small glowing beads following
  * the curve `outer` metres outside it, on the arch's leaning front face.
  */
-export function ledString({ halfWidth, height, power, outer, front, lean = LEAN, base = FLOOR, spacing = 0.18 }) {
+export function ledString({
+  halfWidth,
+  height,
+  power,
+  outer,
+  front,
+  lean = LEAN,
+  base = FLOOR,
+  spacing = 0.18,
+}) {
   const curve = archCurve(halfWidth + outer, height + outer, power, 400);
   const points = [];
   let carried = 0;
@@ -116,7 +125,18 @@ export function windowMask(offset = 0, width = 1024, height = 512) {
  * A thick rim following a parabolic arch: `outer`/`inner` metres either side of the curve,
  * from `back` to `front` metres along z (the arch plane leans by `lean` per metre up).
  */
-export function archBand({ halfWidth, height, power, outer, inner, back, front, lean = LEAN, base = FLOOR, steps = 120 }) {
+export function archBand({
+  halfWidth,
+  height,
+  power,
+  outer,
+  inner,
+  back,
+  front,
+  lean = LEAN,
+  base = FLOOR,
+  steps = 120,
+}) {
   const section = sectionSampler(halfWidth, height, power);
   const curve = [];
   for (let i = 0; i <= steps; i++) curve.push(section(i / steps, { x: 0, y: 0 }));
@@ -168,7 +188,8 @@ export function archCurve(halfWidth, height, power, steps = 90) {
 /** Flat polygon in an arch's leaning plane, from [x, y] points (y above the floor). */
 export function leaningPolygon(points, { depth = 0, lean = LEAN, base = FLOOR, holes = [] } = {}) {
   const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
-  for (const hole of holes) shape.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))));
+  for (const hole of holes)
+    shape.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))));
   const geometry = new THREE.ShapeGeometry(shape, 1);
   const position = geometry.attributes.position;
   const uv = geometry.attributes.uv;
@@ -177,7 +198,11 @@ export function leaningPolygon(points, { depth = 0, lean = LEAN, base = FLOOR, h
     const x = position.getX(i);
     const y = position.getY(i);
     position.setXYZ(i, x, base + y, lean * y + depth);
-    uv.setXY(i, (x - box.min.x) / (box.max.x - box.min.x), (y - box.min.y) / (box.max.y - box.min.y));
+    uv.setXY(
+      i,
+      (x - box.min.x) / (box.max.x - box.min.x),
+      (y - box.min.y) / (box.max.y - box.min.y),
+    );
   }
   geometry.computeVertexNormals();
   return geometry;
@@ -211,7 +236,10 @@ export function buildWindows(parent, { reveal, frame, glass, wood }) {
         indices.push(i, j, n + j, i, n + j, n + i);
       }
       const hood = new THREE.BufferGeometry();
-      hood.setAttribute('position', new THREE.Float32BufferAttribute([...outside, ...inside].flat(), 3));
+      hood.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute([...outside, ...inside].flat(), 3),
+      );
       hood.setIndex(indices);
       hood.computeVertexNormals();
       const hoodMesh = new THREE.Mesh(hood, reveal);
@@ -227,7 +255,10 @@ export function buildWindows(parent, { reveal, frame, glass, wood }) {
       // The inside lip covers the sampled edge of the shell opening.
       const lip = grown.map(([z, y]) => [side * (vaultX(z, y, SHELL) - 0.04), FLOOR + y, z]);
       const trim = new THREE.BufferGeometry();
-      trim.setAttribute('position', new THREE.Float32BufferAttribute([...inside, ...lip].flat(), 3));
+      trim.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute([...inside, ...lip].flat(), 3),
+      );
       trim.setIndex(indices);
       trim.computeVertexNormals();
       parent.add(new THREE.Mesh(trim, frame));
@@ -257,7 +288,7 @@ export function buildWindows(parent, { reveal, frame, glass, wood }) {
         position.setXYZ(i, side * (plane - 0.08), FLOOR + y, z);
         // Five scenes per wall in a two-row atlas. Orient each for a viewer
         // in the nave and inset the edges to keep neighbouring colours out.
-        const u = 0.5 + side * (z - win.z) / win.width;
+        const u = 0.5 + (side * (z - win.z)) / win.width;
         const v = (y - win.base) / (apex - win.base);
         const row = side > 0 ? 1 : 0;
         uv.setXY(i, (column + 0.015 + 0.97 * u) / WINDOWS.length, (row + 0.01 + 0.98 * v) / 2);

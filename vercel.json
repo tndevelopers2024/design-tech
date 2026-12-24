@@ -18,7 +18,11 @@
       "statusCode": 301
     },
     { "source": "/project", "destination": "/portfolio", "statusCode": 301 },
-    { "source": "/chapel-preview(\\.html)?", "destination": "/", "statusCode": 301 }
+    {
+      "source": "/chapel-preview(\\.html)?",
+      "destination": "/projects/st-joseph",
+      "statusCode": 301
+    }
   ],
   "headers": [
     {

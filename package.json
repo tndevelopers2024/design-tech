@@ -11,6 +11,7 @@
     "dev": "python3 serve.py",
     "generate": "node scripts/generate.mjs",
     "images": "node scripts/images.mjs",
+    "social": "node scripts/social-images.mjs",
     "build": "node scripts/build.mjs",
     "preview": "npm run build && python3 serve.py --root dist",
     "lint": "npm run lint:js && npm run lint:html && npm run format:check && npm run check",

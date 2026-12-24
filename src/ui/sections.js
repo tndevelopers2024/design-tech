@@ -26,15 +26,18 @@ function wireServicesCarousel(carousel, track) {
   let scrollTimer;
 
   const cards = [...track.children];
-  const copies = () => cards.map((card) => {
-    const copy = card.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    return copy;
-  });
+  const copies = () =>
+    cards.map((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    });
   track.prepend(...copies());
   track.append(...copies());
   // Load every card up front so none slides into view blank.
-  track.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+  track.querySelectorAll('img').forEach((img) => {
+    img.loading = 'eager';
+  });
 
   const [first, second] = cards;
   const firstCopy = track.firstElementChild;
@@ -64,10 +67,14 @@ function wireServicesCarousel(carousel, track) {
     });
   }
 
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(settleLoop, 140);
-  }, { passive: true });
+  track.addEventListener(
+    'scroll',
+    () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(settleLoop, 140);
+    },
+    { passive: true },
+  );
 
   carousel.querySelector('[data-services-previous]').onclick = () => advance(-1);
   carousel.querySelector('[data-services-next]').onclick = () => advance(1);
@@ -76,12 +83,30 @@ function wireServicesCarousel(carousel, track) {
     pause.textContent = paused ? 'Play' : 'Pause';
   };
 
-  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  ['touchend', 'touchcancel'].forEach((type) => track.addEventListener(type, () => {
-    touching = false;
-    holdUntil = performance.now() + 900;
-  }, { passive: true }));
-  track.addEventListener('wheel', () => { holdUntil = performance.now() + 900; }, { passive: true });
+  track.addEventListener(
+    'touchstart',
+    () => {
+      touching = true;
+    },
+    { passive: true },
+  );
+  ['touchend', 'touchcancel'].forEach((type) =>
+    track.addEventListener(
+      type,
+      () => {
+        touching = false;
+        holdUntil = performance.now() + 900;
+      },
+      { passive: true },
+    ),
+  );
+  track.addEventListener(
+    'wheel',
+    () => {
+      holdUntil = performance.now() + 900;
+    },
+    { passive: true },
+  );
 
   const updateMotionControl = () => {
     pause.hidden = motion.matches;

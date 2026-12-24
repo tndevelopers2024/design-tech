@@ -27,7 +27,7 @@ const SIZES = {
   caseRest: '(max-width: 820px) 50vw, 22vw',
   work: '(max-width: 820px) 100vw, 62vw',
   card: '(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw',
-  feature: '(max-width: 820px) 100vw, 50vw',
+  feature: '(max-width: 820px) calc(100vw - 32px), 50vw',
   service: '(max-width: 600px) 85vw, 420px',
   plate: '100vw',
 };
@@ -36,13 +36,15 @@ const padIndex = (n) => String(n).padStart(2, '0');
 
 /** <img> with responsive attributes, focal point class and loading hints. */
 function img(image, sizes, { lazy = true, extraClass = '', position } = {}) {
-  const classes = [extraClass, focusClass(position ?? image.coverPosition)].filter(Boolean).join(' ');
+  const classes = [extraClass, focusClass(position ?? image.coverPosition)]
+    .filter(Boolean)
+    .join(' ');
   return `<img ${imageAttrs(image.src, sizes)}${classes ? ` class="${classes}"` : ''} alt="${e(image.alt)}"${
     lazy ? ' loading="lazy"' : ' fetchpriority="high"'
   } decoding="async" />`;
 }
 
-/** Projects shown in the portfolio grid: every commission with photos, recent ones first. */
+/** Projects shown in the portfolio grid: photographed buildings first, then 3D models. */
 export function portfolioProjects() {
   return getAllPortfolioEntries().filter(({ images }) => images.length > 0);
 }
@@ -56,7 +58,9 @@ function portfolioCategories() {
 
 function caseStudy(cs) {
   const [lead, ...rest] = cs.images;
-  const meta = cs.meta.map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`);
+  const meta = cs.meta.map(
+    ([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`,
+  );
   const action = cs.id
     ? `<div class="cs-action"><a class="firm-link" href="${projectPath(cs.id)}">View project<span class="sr-only">: ${e(cs.title)}</span> <span aria-hidden="true">→</span></a></div>`
     : '';
@@ -84,7 +88,7 @@ function caseStudy(cs) {
 
 /**
  * Homepage works as one showcase: a numbered list of names, and beside it the chosen project's
- * photos (one large, one inset) with its details. src/ui/showcase.js switches on hover, focus or
+ * photos (one large, one inset) with its details. src/ui/showcase.js switches on scroll, hover, focus or
  * tap; without JavaScript every project is simply shown in turn.
  */
 function showcase(works) {
@@ -96,7 +100,8 @@ function showcase(works) {
   const stages = works.map((cs, i) => {
     const [typology, location, completed] = cs.meta.map(([, value]) => e(value));
     const photos = cs.images.map(
-      (image, n) => `<figure class="sw-photo">${img(image, SIZES.work, { position: cs.focus?.[n] ?? undefined })}</figure>`,
+      (image, n) =>
+        `<figure class="sw-photo">${img(image, SIZES.work, { position: cs.focus?.[n] ?? undefined })}</figure>`,
     );
     return `<div class="sw-stage${i === 0 ? ' is-on' : ''}" id="sw-${cs.id}">
   <div class="sw-frame">
@@ -112,14 +117,14 @@ function showcase(works) {
   </div>
 </div>`;
   });
-  return `<div class="showcase rv" data-showcase>
+  return `<div class="sw-track" data-showcase-track><div class="showcase rv" data-showcase>
   <ul class="sw-list">
     ${items.join('\n')}
   </ul>
   <div class="sw-stages">
     ${stages.join('\n')}
   </div>
-</div>`;
+</div></div>`;
 }
 
 /** Selected works on the homepage, or the case studies on the portfolio page. */
@@ -173,7 +178,7 @@ export function renderPlate() {
 /** Portfolio hero: the first project, linked to its page. Its image is the page's LCP. */
 export function renderPortfolioFeature() {
   const [project] = portfolioProjects();
-  const [image] = project.images;
+  const image = portfolioFeatureImage();
   return `<a class="folio-feature-link" href="${projectPath(project.id)}">
   <div class="folio-cover">${img(image, SIZES.feature, { lazy: false })}</div>
   <div class="folio-feature-caption">
@@ -182,9 +187,13 @@ export function renderPortfolioFeature() {
 </a>`;
 }
 
-/** Image the portfolio hero shows, so its <head> can preload it. */
+/**
+ * Image the portfolio hero shows (its <head> preloads it): the project's second photo when
+ * there is one, as the first is already on its card just below.
+ */
 export function portfolioFeatureImage() {
-  return portfolioProjects()[0].images[0];
+  const { images } = portfolioProjects()[0];
+  return images[1] ?? images[0];
 }
 
 export function renderPortfolioFilters() {

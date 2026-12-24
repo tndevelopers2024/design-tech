@@ -229,7 +229,20 @@ export function createVegetationBuilders(root, textures, mat, helpers, FL) {
   }
 
   function indoorPlant(x, z, h) {
-    lathe([[0, 0], [0.24, 0], [0.3, 0.55], [0.27, 0.55], [0.21, 0.05], [0, 0.05]], mat.concreteIn, x, FL, z);
+    lathe(
+      [
+        [0, 0],
+        [0.24, 0],
+        [0.3, 0.55],
+        [0.27, 0.55],
+        [0.21, 0.05],
+        [0, 0.05],
+      ],
+      mat.concreteIn,
+      x,
+      FL,
+      z,
+    );
     const g = new THREE.Group();
     g.position.set(x, FL + 0.5, z);
     root.add(g);

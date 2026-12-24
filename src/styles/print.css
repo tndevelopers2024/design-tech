@@ -43,6 +43,10 @@
     display: none !important;
   }
 
+  .sw-track.is-pinned {
+    height: auto;
+  }
+
   .rv {
     opacity: 1 !important;
     transform: none !important;

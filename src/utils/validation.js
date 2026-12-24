@@ -49,7 +49,9 @@ export function formatPhone(raw) {
   const indian = phone.match(INDIAN_NUMBER);
   if (!indian) return phone;
   const digits = indian[1];
-  return INDIAN_MOBILE.test(digits) ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : `+91 ${digits}`;
+  return INDIAN_MOBILE.test(digits)
+    ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`
+    : `+91 ${digits}`;
 }
 
 export function isValidEmail(raw) {

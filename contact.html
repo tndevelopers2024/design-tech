@@ -35,9 +35,9 @@
     <link
       rel="preload"
       as="image"
-      href="/assets/images/practice-interiors.webp"
-      imagesrcset="/assets/images/640/practice-interiors.webp 640w, /assets/images/1024/practice-interiors.webp 1024w, /assets/images/practice-interiors.webp 1376w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      href="/assets/images/madipakkam-courtyard-3.webp"
+      imagesrcset="/assets/images/640/madipakkam-courtyard-3.webp 640w, /assets/images/800/madipakkam-courtyard-3.webp 800w, /assets/images/1024/madipakkam-courtyard-3.webp 1024w, /assets/images/madipakkam-courtyard-3.webp 1600w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -58,12 +58,13 @@
       content="Start an architecture, interior design, or commercial build brief with Design Tech in Saidapet, Chennai or New Delhi. Call, WhatsApp, or enquire online."
     />
     <meta property="og:url" content="https://designtechchennai.com/contact" />
-    <meta property="og:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta property="og:image" content="https://designtechchennai.com/assets/og/contact.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: Tell us about your site, the spaces you need and your timeline."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Contact Architects in Saidapet Chennai | Design Tech" />
@@ -71,10 +72,10 @@
       name="twitter:description"
       content="Start an architecture, interior design, or commercial build brief with Design Tech in Saidapet, Chennai or New Delhi. Call, WhatsApp, or enquire online."
     />
-    <meta name="twitter:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta name="twitter:image" content="https://designtechchennai.com/assets/og/contact.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: Tell us about your site, the spaces you need and your timeline."
     />
     <script type="application/ld+json">
       {
@@ -173,16 +174,17 @@
             <div class="hero-banner-media">
               <!-- @generated:hero-image -->
               <img
-                src="/assets/images/practice-interiors.webp"
+                src="/assets/images/madipakkam-courtyard-3.webp"
                 srcset="
-                  /assets/images/640/practice-interiors.webp   640w,
-                  /assets/images/1024/practice-interiors.webp 1024w,
-                  /assets/images/practice-interiors.webp      1376w
+                  /assets/images/640/madipakkam-courtyard-3.webp   640w,
+                  /assets/images/800/madipakkam-courtyard-3.webp   800w,
+                  /assets/images/1024/madipakkam-courtyard-3.webp 1024w,
+                  /assets/images/madipakkam-courtyard-3.webp      1600w
                 "
-                sizes="(max-width: 820px) 100vw, 50vw"
-                width="1376"
-                height="768"
-                alt="Design Tech Chennai studio interior space"
+                sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
+                width="1600"
+                height="1056"
+                alt="White two-storey Madipakkam residence with a cantilevered car porch"
                 fetchpriority="high"
                 decoding="async"
               />
@@ -277,7 +279,7 @@
             <div class="contact-block rv">
               <h2 class="contact-kicker">04 · Follow</h2>
               <!-- @generated:social-links -->
-              <div class="social-links" aria-label="Social media">
+              <div class="social-links" role="group" aria-label="Social media">
                 <a
                   class="social-link"
                   href="https://www.instagram.com/designtech_chennai/"
@@ -466,7 +468,7 @@
               </div>
 
               <div class="dpdp-consent" id="fldConsentWrap">
-                <label class="dpdp-check-label" for="fldConsent">
+                <label class="dpdp-check-label">
                   <input
                     id="fldConsent"
                     name="consent"
@@ -582,14 +584,17 @@
             </div>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -641,7 +646,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

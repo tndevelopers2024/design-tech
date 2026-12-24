@@ -35,9 +35,9 @@
     <link
       rel="preload"
       as="image"
-      href="/assets/images/plate-material.webp"
-      imagesrcset="/assets/images/640/plate-material.webp 640w, /assets/images/1024/plate-material.webp 1024w, /assets/images/plate-material.webp 1376w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      href="/assets/images/st-joseph-1.webp"
+      imagesrcset="/assets/images/640/st-joseph-1.webp 640w, /assets/images/800/st-joseph-1.webp 800w, /assets/images/1024/st-joseph-1.webp 1024w, /assets/images/st-joseph-1.webp 1600w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -57,12 +57,13 @@
       content="Founded in 1991 in New Delhi and based in Saidapet, Chennai since 1996. Discover Design Tech&#39;s 35-year journey, values, and principal architects."
     />
     <meta property="og:url" content="https://designtechchennai.com/about" />
-    <meta property="og:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta property="og:image" content="https://designtechchennai.com/assets/og/about.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: An architecture practice founded in 1991 and based in Chennai."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Architecture Firm Since 1991 in Chennai | Design Tech" />
@@ -70,10 +71,10 @@
       name="twitter:description"
       content="Founded in 1991 in New Delhi and based in Saidapet, Chennai since 1996. Discover Design Tech&#39;s 35-year journey, values, and principal architects."
     />
-    <meta name="twitter:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta name="twitter:image" content="https://designtechchennai.com/assets/og/about.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: An architecture practice founded in 1991 and based in Chennai."
     />
     <script type="application/ld+json">
       {
@@ -166,16 +167,17 @@
             <div class="hero-banner-media">
               <!-- @generated:hero-image -->
               <img
-                src="/assets/images/plate-material.webp"
+                src="/assets/images/st-joseph-1.webp"
                 srcset="
-                  /assets/images/640/plate-material.webp   640w,
-                  /assets/images/1024/plate-material.webp 1024w,
-                  /assets/images/plate-material.webp      1376w
+                  /assets/images/640/st-joseph-1.webp   640w,
+                  /assets/images/800/st-joseph-1.webp   800w,
+                  /assets/images/1024/st-joseph-1.webp 1024w,
+                  /assets/images/st-joseph-1.webp      1600w
                 "
-                sizes="(max-width: 820px) 100vw, 50vw"
-                width="1376"
-                height="768"
-                alt="Architectural material study of stone, timber, brass, and drawings"
+                sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
+                width="1600"
+                height="900"
+                alt="St. Joseph’s Chapel in Chengalpet with its curved white arches and railed walkway"
                 fetchpriority="high"
                 decoding="async"
               />
@@ -203,7 +205,7 @@
             </p>
             <div class="studio-team rv">
               <p class="lead mt-note">
-                Our studio has eight to ten architects and brings in structural, MEP, and specialist
+                Our architects work as one studio and bring in structural, MEP, and specialist
                 consultants as needed.
               </p>
               <p class="studio-coords">13.0213° N · 80.2231° E — Saidapet, Chennai</p>
@@ -242,7 +244,7 @@
           <p class="philo-mission rv">
             Climate-responsive, functional architecture built for generations.
           </p>
-          <dl class="philo-principles rv" aria-label="Core values">
+          <dl class="philo-principles rv">
             <div>
               <dt>Responsibility</dt>
               <dd>Design for the local climate and the people who use the space.</dd>
@@ -386,14 +388,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -445,7 +450,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

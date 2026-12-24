@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/st-joseph-1.webp"
-      imagesrcset="/assets/images/640/st-joseph-1.webp 640w, /assets/images/1024/st-joseph-1.webp 1024w, /assets/images/st-joseph-1.webp 1600w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/st-joseph-1.webp 640w, /assets/images/800/st-joseph-1.webp 800w, /assets/images/1024/st-joseph-1.webp 1024w, /assets/images/st-joseph-1.webp 1600w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -61,11 +61,12 @@
     />
     <meta property="og:url" content="https://designtechchennai.com/projects/st-joseph" />
     <meta property="og:image" content="https://designtechchennai.com/assets/og/st-joseph.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="St. Joseph’s Chapel with its curved white arches, water feature and railed walkway"
+      content="St. Joseph’s Chapel &amp; Grotto, Chengalpet, Tamil Nadu, by Design Tech"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -79,7 +80,7 @@
     <meta name="twitter:image" content="https://designtechchennai.com/assets/og/st-joseph.jpg" />
     <meta
       name="twitter:image:alt"
-      content="St. Joseph’s Chapel with its curved white arches, water feature and railed walkway"
+      content="St. Joseph’s Chapel &amp; Grotto, Chengalpet, Tamil Nadu, by Design Tech"
     />
     <script type="application/ld+json">
       {
@@ -107,12 +108,45 @@
         ]
       }
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
     <!-- @end:head -->
   </head>
   <body class="page-sub page-project" data-project-id="st-joseph">
+    <canvas id="gl"></canvas>
+    <div class="veil"></div>
+    <div class="scene-loader" id="sceneLoader" role="status">
+      <span class="scene-loader-ring"></span>
+      <svg class="logo scene-loader-logo" viewBox="0 0 517 517" aria-hidden="true">
+        <path
+          class="lk"
+          fill-rule="evenodd"
+          d="M264 0H386V128H517V250H389V517H0V128H264Z M127 254H264V391H127Z"
+        />
+        <path class="lr" d="M389 250H517L389 517Z" />
+      </svg>
+      <span class="scene-loader-word"
+        ><span class="sr-only">Loading, please wait</span
+        ><span class="scene-loader-letters" aria-hidden="true"
+          ><i style="--i: 0">L</i><i style="--i: 1">o</i><i style="--i: 2">a</i
+          ><i style="--i: 3">d</i><i style="--i: 4">i</i><i style="--i: 5">n</i
+          ><i style="--i: 6">g</i><i style="--i: 7">,</i><i style="--i: 8">&nbsp;</i
+          ><i style="--i: 9">p</i><i style="--i: 10">l</i><i style="--i: 11">e</i
+          ><i style="--i: 12">a</i><i style="--i: 13">s</i><i style="--i: 14">e</i
+          ><i style="--i: 15">&nbsp;</i><i style="--i: 16">w</i><i style="--i: 17">a</i
+          ><i style="--i: 18">i</i><i style="--i: 19">t</i></span
+        ></span
+      >
+    </div>
     <!-- @generated:header -->
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="nav nav-transparent" id="nav">
+    <header class="nav nav-transparent" id="nav" data-nav-solid-at="projectIntro">
       <a class="brand" href="/">
         <svg class="logo" viewBox="0 0 517 517" aria-hidden="true">
           <use class="lk" href="/assets/favicon.svg?v=22#ink" />
@@ -148,7 +182,81 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <div class="hud" id="hud">
+        <div class="rail">
+          <div class="track"><i id="rail"></i></div>
+          <div class="ticks">
+            <span data-c="0">Exterior</span>
+            <span data-c="1">Grotto</span>
+            <span data-c="2">Interior</span>
+            <span data-c="3">Overview</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="caps" id="caps">
+        <div class="cap hero" data-k="0">
+          <div class="eb">3D walkthrough</div>
+          <div class="cap-title">St. Joseph’s Chapel</div>
+          <p>Scroll to walk through the chapel<br />and grotto at Chengalpet.</p>
+          <div class="hero-actions">
+            <a class="hero-btn hero-btn-primary" href="#projectIntro">Skip to project details</a>
+          </div>
+        </div>
+        <div class="cap" data-k="1">
+          <div class="eb">St. Joseph’s Chapel</div>
+          <div class="cap-title">An ark of refuge</div>
+          <p>
+            The chapel and grotto are drawn from Noah’s Ark,<br />a symbol of safety and salvation.
+          </p>
+        </div>
+        <div class="cap right" data-k="2">
+          <div class="eb">The grotto</div>
+          <div class="cap-title">On the water</div>
+          <p>
+            The smallest curve shelters the grotto,<br />set on water like the ark on the flood.
+          </p>
+        </div>
+        <div class="cap" data-k="3">
+          <div class="eb">Form</div>
+          <div class="cap-title">Three curves</div>
+          <p>
+            Three parabolic curves rise at different heights:<br />the outer shell, the entrance and
+            the grotto.
+          </p>
+        </div>
+        <div class="cap" data-k="4">
+          <div class="eb">Entrance</div>
+          <div class="cap-title">The only way in</div>
+          <p>The second curve frames the glass entrance,<br />the single way into the chapel.</p>
+        </div>
+        <div class="cap" data-k="6">
+          <div class="eb">Interior</div>
+          <div class="cap-title">Coloured light</div>
+          <p>
+            Pointed windows line both sides of the shell.<br />Their glass fills the nave with warm
+            light.
+          </p>
+        </div>
+        <div class="cap" data-k="8">
+          <div class="eb">Altar</div>
+          <div class="cap-title">A quiet conversation</div>
+          <p>Designed for one-to-one prayer<br />rather than for large gatherings.</p>
+        </div>
+        <div class="cap right" data-k="9">
+          <div class="eb">The vault</div>
+          <div class="cap-title">One curve overhead</div>
+          <p>The parabolic shell is both wall and roof,<br />rising in a single sweep.</p>
+        </div>
+        <div class="cap finale" data-k="13">
+          <div class="eb">Chengalpet · Completed 2016</div>
+          <div class="cap-title">St. Joseph’s Chapel</div>
+          <p>A 1,975 sq ft chapel and grotto<br />within the St. Joseph’s Church complex.</p>
+        </div>
+      </div>
+
+      <div id="story"></div>
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -166,10 +274,19 @@
                 and red mosaic.
               </p>
               <div class="hero-actions">
-                <a class="hero-btn hero-btn-primary" href="#projectGallery"
+                <button
+                  class="hero-btn hero-btn-primary"
+                  type="button"
+                  id="walkthroughStart"
+                  hidden
+                >
+                  Start 3D walkthrough
+                </button>
+                <a class="hero-btn hero-btn-secondary" href="#projectGallery"
                   >Explore the gallery <span aria-hidden="true">↓</span></a
                 >
               </div>
+              <p class="walkthrough-status" id="walkthroughStatus" role="status"></p>
             </div>
             <figure class="hero-banner-media folio-feature" id="projCover">
               <div class="folio-cover">
@@ -177,10 +294,11 @@
                   src="/assets/images/st-joseph-1.webp"
                   srcset="
                     /assets/images/640/st-joseph-1.webp   640w,
+                    /assets/images/800/st-joseph-1.webp   800w,
                     /assets/images/1024/st-joseph-1.webp 1024w,
                     /assets/images/st-joseph-1.webp      1600w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1600"
                   height="900"
                   alt="St. Joseph’s Chapel with its curved white arches, water feature and railed walkway"
@@ -190,10 +308,11 @@
               </div>
               <figcaption class="folio-feature-caption">
                 <span>Completed (Jan 2016)</span>
+                <span>3D Walkthrough</span>
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Complex Land Area</dt>
               <dd>39,320 Sq.ft</dd>
@@ -217,7 +336,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>16 / 24</dd>
+                <dd>09 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -261,6 +380,7 @@
                       src="/assets/images/st-joseph-1.webp"
                       srcset="
                         /assets/images/640/st-joseph-1.webp   640w,
+                        /assets/images/800/st-joseph-1.webp   800w,
                         /assets/images/1024/st-joseph-1.webp 1024w,
                         /assets/images/st-joseph-1.webp      1600w
                       "
@@ -287,6 +407,7 @@
                       src="/assets/images/st-joseph-2.webp"
                       srcset="
                         /assets/images/640/st-joseph-2.webp   640w,
+                        /assets/images/800/st-joseph-2.webp   800w,
                         /assets/images/1024/st-joseph-2.webp 1024w,
                         /assets/images/st-joseph-2.webp      1600w
                       "
@@ -313,6 +434,7 @@
                       src="/assets/images/st-joseph-3.webp"
                       srcset="
                         /assets/images/640/st-joseph-3.webp   640w,
+                        /assets/images/800/st-joseph-3.webp   800w,
                         /assets/images/1024/st-joseph-3.webp 1024w,
                         /assets/images/st-joseph-3.webp      1600w
                       "
@@ -336,12 +458,12 @@
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
             <a class="pager-card pager-prev" href="/projects/meenakshi">
-              <span>← Previous · 15</span>
+              <span>← Previous · 08</span>
               <b>Chennai Meenakshi Memorial Hospital (Phase I)</b>
               <em>Chennai, Tamil Nadu</em>
             </a>
             <a class="pager-card pager-next" href="/projects/sacred-heart">
-              <span>Next · 17 →</span>
+              <span>Next · 10 →</span>
               <b>Sacred Heart Shrine &amp; St. Patrick’s Church</b>
               <em>Egmore &amp; St. Thomas Mount, Chennai</em>
             </a>
@@ -416,14 +538,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -475,7 +600,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

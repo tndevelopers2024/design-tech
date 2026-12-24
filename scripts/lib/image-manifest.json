@@ -1,97 +1,74 @@
 {
-  "/assets/images/aranya-portfolio-axial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-portfolio-cantilever.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-portfolio-site.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/aranya-portfolio-threshold.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
   "/assets/images/codissia-convention-existing-and-concept.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-convention-facade-comparison.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-convention-facade-proposal.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-convention-floor-plans.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-convention-site-plan.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-convention-terrace-comparison.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-trade-fair-hall-a.webp": {
     "width": 1080,
     "height": 566,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-trade-fair-press-clipping.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/codissia-trade-fair-pyramid-entrance.webp": {
     "width": 1080,
     "height": 566,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/coimbatore-banquet-resort-arrival.webp": {
@@ -99,6 +76,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -107,6 +85,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -115,7 +94,18 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
+    ]
+  },
+  "/assets/images/cri-pumps-banner.webp": {
+    "width": 2880,
+    "height": 2136,
+    "widths": [
+      640,
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/cri-pumps-construction.webp": {
@@ -123,6 +113,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -131,6 +122,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -139,6 +131,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -147,6 +140,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -155,6 +149,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -162,21 +157,24 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/dindigul-completed.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/dindigul-concept-render.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/footer-plaster.webp": {
@@ -188,7 +186,8 @@
     "width": 1086,
     "height": 1448,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/founders.webp": {
@@ -200,28 +199,32 @@
     "width": 1003,
     "height": 978,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/greenwood-residence-completed-oblique.webp": {
     "width": 1003,
     "height": 978,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/greenwood-residence-original-render.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/greenwood-residence-sketch.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/h-house-1.webp": {
@@ -229,6 +232,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -237,6 +241,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -245,6 +250,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -253,6 +259,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -261,6 +268,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -274,6 +282,7 @@
     "height": 800,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -282,6 +291,7 @@
     "height": 980,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -290,6 +300,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -298,6 +309,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -306,6 +318,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -314,6 +327,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -321,7 +335,8 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/kilpauk-imh-octagonal-concept.webp": {
@@ -329,6 +344,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -336,7 +352,8 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/kilpauk-imh-site-option-2.webp": {
@@ -344,6 +361,7 @@
     "height": 1440,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -351,7 +369,8 @@
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-aerial.webp": {
@@ -363,56 +382,64 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-floor-plans-board.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-front.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-garden.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-isometric-terraces.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-overhead.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-sections-board.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-site-board.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/krishnagiri-site.webp": {
@@ -424,7 +451,8 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/lister-1.webp": {
@@ -432,6 +460,7 @@
     "height": 1131,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -440,6 +469,7 @@
     "height": 1184,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -448,6 +478,7 @@
     "height": 1131,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -456,6 +487,7 @@
     "height": 720,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -469,6 +501,7 @@
     "height": 1056,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -477,6 +510,7 @@
     "height": 914,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -485,6 +519,7 @@
     "height": 1131,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -493,14 +528,21 @@
     "height": 1131,
     "widths": [
       640,
+      800,
       1024
     ]
+  },
+  "/assets/images/meenakshi-reception.webp": {
+    "width": 522,
+    "height": 294,
+    "widths": []
   },
   "/assets/images/nandha-convention-1.webp": {
     "width": 1100,
     "height": 825,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/nandha-convention-2.webp": {
@@ -508,6 +550,7 @@
     "height": 783,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -516,6 +559,7 @@
     "height": 751,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -523,7 +567,8 @@
     "width": 1064,
     "height": 709,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/nandha-convention-5.webp": {
@@ -531,46 +576,7 @@
     "height": 1131,
     "widths": [
       640,
-      1024
-    ]
-  },
-  "/assets/images/plate-material.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/plate-pavilion.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/practice-architecture.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/practice-commercial.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/practice-interiors.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
+      800,
       1024
     ]
   },
@@ -578,14 +584,16 @@
     "width": 1000,
     "height": 1240,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/press-natural-lighting.webp": {
     "width": 1000,
     "height": 1315,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/qualfis-1.webp": {
@@ -593,6 +601,7 @@
     "height": 900,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -601,6 +610,7 @@
     "height": 900,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -609,6 +619,7 @@
     "height": 1075,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -617,6 +628,7 @@
     "height": 1170,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -625,6 +637,7 @@
     "height": 1055,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -638,6 +651,7 @@
     "height": 1185,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -646,7 +660,9 @@
     "height": 1080,
     "widths": [
       640,
-      1024
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/render-1.webp": {
@@ -654,7 +670,9 @@
     "height": 1080,
     "widths": [
       640,
-      1024
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/render-2.webp": {
@@ -662,7 +680,9 @@
     "height": 1080,
     "widths": [
       640,
-      1024
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/render-3.webp": {
@@ -670,7 +690,9 @@
     "height": 1080,
     "widths": [
       640,
-      1024
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/render-4.webp": {
@@ -678,7 +700,9 @@
     "height": 1080,
     "widths": [
       640,
-      1024
+      800,
+      1024,
+      1600
     ]
   },
   "/assets/images/sacred-heart-1.webp": {
@@ -686,6 +710,7 @@
     "height": 1063,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -694,6 +719,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -704,125 +730,39 @@
       640
     ]
   },
-  "/assets/images/service-architecture-daylight.webp": {
+  "/assets/images/service-construction-site.webp": {
     "width": 1600,
-    "height": 900,
+    "height": 1600,
     "widths": [
       640,
+      800,
       1024
     ]
   },
-  "/assets/images/service-architecture-editorial.webp": {
-    "width": 1600,
-    "height": 900,
+  "/assets/images/service-consultancy-codissia.webp": {
+    "width": 720,
+    "height": 720,
+    "widths": []
+  },
+  "/assets/images/service-project-management-site.webp": {
+    "width": 960,
+    "height": 960,
     "widths": [
       640,
-      1024
+      800
     ]
   },
-  "/assets/images/service-architecture-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
-  },
-  "/assets/images/service-construction-editorial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-construction-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
-  },
-  "/assets/images/service-consultancy-editorial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-consultancy-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
-  },
-  "/assets/images/service-consultancy.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-interiors-editorial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-interiors-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
-  },
-  "/assets/images/service-pm-editorial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-pm-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
-  },
-  "/assets/images/service-pm.webp": {
-    "width": 1376,
-    "height": 768,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-renovation-editorial.webp": {
-    "width": 1600,
-    "height": 900,
-    "widths": [
-      640,
-      1024
-    ]
-  },
-  "/assets/images/service-renovation-premium.webp": {
-    "width": 1024,
-    "height": 1280,
-    "widths": [
-      640
-    ]
+  "/assets/images/service-renovation-site.webp": {
+    "width": 720,
+    "height": 720,
+    "widths": []
   },
   "/assets/images/st-joseph-1.webp": {
     "width": 1600,
     "height": 900,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -831,6 +771,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -839,6 +780,7 @@
     "height": 1200,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -847,6 +789,7 @@
     "height": 1065,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -855,6 +798,7 @@
     "height": 1065,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -863,6 +807,7 @@
     "height": 1065,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -871,6 +816,7 @@
     "height": 1067,
     "widths": [
       640,
+      800,
       1024
     ]
   },
@@ -878,98 +824,112 @@
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-campus-at-sunset.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-community-module.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-concept-masterplan.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-cottages-aerial.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-daytime-masterplan.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-entrance.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-environmental-strategies.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-housing-cluster.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-night-masterplan.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/tranquil-residencia-typical-block.webp": {
     "width": 1080,
     "height": 1080,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-aerial-approach.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-circulation-study.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-concept-development.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-concept.webp": {
@@ -981,7 +941,8 @@
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-masterplan.webp": {
@@ -993,21 +954,24 @@
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-site-ground-plans.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-site-location.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-siteplan.webp": {
@@ -1019,14 +983,16 @@
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   },
   "/assets/images/veltech-zoning-overlay.webp": {
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      800
     ]
   }
 }

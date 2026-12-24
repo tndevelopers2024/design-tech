@@ -16,20 +16,20 @@
 }
 
 @media (min-width: 960px) {
-  .page-home .cap:not(.finale) {
+  .has-walkthrough .cap:not(.finale) {
     --caption-width: min(38vw, 510px);
   }
 }
 
 /* White header while the 3D scene is behind it. Not while it loads or without WebGL: the page is plain then. */
-:root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) {
+:root.scene-ready:not(.nogl) .has-walkthrough .nav-transparent:not(.is-scrolled) {
   color: var(--foreground);
   top: calc(12px + var(--safe-top));
   background: transparent;
 }
 
 :root.scene-ready:not(.nogl)
-  .page-home
+  .has-walkthrough
   .nav-transparent:not(.is-scrolled)
   :is(.brand, .nav-actions) {
   padding: 10px 18px;
@@ -39,13 +39,13 @@
   box-shadow: var(--shadow-soft);
 }
 
-:root.scene-ready:not(.nogl) .page-home .nav-transparent:not(.is-scrolled) .menu-btn {
+:root.scene-ready:not(.nogl) .has-walkthrough .nav-transparent:not(.is-scrolled) .menu-btn {
   background: transparent;
 }
 
 /* Inside the chapel in light mode the frosted card is pale, so keep dark lettering. */
 :root:not([data-theme='dark']).scene-ready.scene-pale:not(.nogl)
-  .page-home
+  .has-walkthrough
   .nav-transparent:not(.is-scrolled) {
   --foreground: #151513;
   --line: rgba(21, 21, 19, 0.45);
@@ -53,7 +53,7 @@
 }
 
 :root.scene-ready.scene-pale:not(.nogl)
-  .page-home
+  .has-walkthrough
   .nav-transparent:not(.is-scrolled)
   :is(.brand, .nav-actions) {
   border-color: var(--cap-border);
@@ -363,15 +363,15 @@
   background: var(--brass);
 }
 
-.cap h2,
-.cap.hero h1 {
+.cap .cap-title,
+.cap.hero .cap-title {
   font: 400 clamp(30px, 3.2vw, 48px)/1.14 var(--heading);
   letter-spacing: -0.01em;
   margin: 18px 0 16px;
 }
 
-.cap h2 i,
-.cap.hero h1 i {
+.cap .cap-title i,
+.cap.hero .cap-title i {
   font-style: normal;
 }
 
@@ -390,7 +390,7 @@
   bottom: calc(clamp(100px, 15vh, 160px) + var(--safe-bottom));
 }
 
-.cap.hero h1 {
+.cap.hero .cap-title {
   font-size: clamp(32px, 3.4vw, 50px);
   line-height: 1.14;
   margin: 0 0 20px;
@@ -534,6 +534,8 @@
   }
 }
 
+/* The walkthrough stays out of the page until it is started (see src/ui/project.js). */
+body:not(.has-walkthrough) :is(#gl, #hud, #story, #caps, .veil, .scene-loader),
 .nogl :is(#gl, #hud, #story, .veil) {
   display: none;
 }

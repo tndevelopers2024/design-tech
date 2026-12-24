@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="/assets/images/sacred-heart-1.webp"
-      imagesrcset="/assets/images/640/sacred-heart-1.webp 640w, /assets/images/1024/sacred-heart-1.webp 1024w, /assets/images/sacred-heart-1.webp 1600w"
-      imagesizes="(max-width: 820px) 100vw, 50vw"
+      imagesrcset="/assets/images/640/sacred-heart-1.webp 640w, /assets/images/800/sacred-heart-1.webp 800w, /assets/images/1024/sacred-heart-1.webp 1024w, /assets/images/sacred-heart-1.webp 1600w"
+      imagesizes="(max-width: 820px) calc(100vw - 32px), 50vw"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -61,11 +61,12 @@
     />
     <meta property="og:url" content="https://designtechchennai.com/projects/sacred-heart" />
     <meta property="og:image" content="https://designtechchennai.com/assets/og/sacred-heart.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="St. Patrick’s Church at St. Thomas Mount seen from the side of its entrance"
+      content="Sacred Heart Shrine &amp; St. Patrick’s Church, Egmore &amp; St. Thomas Mount, Chennai, by Design Tech"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -79,7 +80,7 @@
     <meta name="twitter:image" content="https://designtechchennai.com/assets/og/sacred-heart.jpg" />
     <meta
       name="twitter:image:alt"
-      content="St. Patrick’s Church at St. Thomas Mount seen from the side of its entrance"
+      content="Sacred Heart Shrine &amp; St. Patrick’s Church, Egmore &amp; St. Thomas Mount, Chennai, by Design Tech"
     />
     <script type="application/ld+json">
       {
@@ -148,7 +149,7 @@
     </nav>
     <!-- @end:header -->
     <main id="main" tabindex="-1">
-      <section class="sec page-hero project-hero">
+      <section class="sec page-hero project-hero" id="projectIntro">
         <div class="wrap">
           <div class="hero-banner">
             <div class="hero-banner-copy">
@@ -175,10 +176,11 @@
                   src="/assets/images/sacred-heart-1.webp"
                   srcset="
                     /assets/images/640/sacred-heart-1.webp   640w,
+                    /assets/images/800/sacred-heart-1.webp   800w,
                     /assets/images/1024/sacred-heart-1.webp 1024w,
                     /assets/images/sacred-heart-1.webp      1600w
                   "
-                  sizes="(max-width: 820px) 100vw, 50vw"
+                  sizes="(max-width: 820px) calc(100vw - 32px), 50vw"
                   width="1600"
                   height="1063"
                   alt="St. Patrick’s Church at St. Thomas Mount seen from the side of its entrance"
@@ -191,7 +193,7 @@
               </figcaption>
             </figure>
           </div>
-          <dl class="project-facts-strip" aria-label="Project specifications">
+          <dl class="project-facts-strip">
             <div>
               <dt>Shrine Land Area</dt>
               <dd>2,200 Sq.m</dd>
@@ -215,7 +217,7 @@
             <dl class="project-meta-list">
               <div>
                 <dt>Index</dt>
-                <dd>17 / 24</dd>
+                <dd>10 / 24</dd>
               </div>
               <div>
                 <dt>Typology</dt>
@@ -259,6 +261,7 @@
                       src="/assets/images/sacred-heart-1.webp"
                       srcset="
                         /assets/images/640/sacred-heart-1.webp   640w,
+                        /assets/images/800/sacred-heart-1.webp   800w,
                         /assets/images/1024/sacred-heart-1.webp 1024w,
                         /assets/images/sacred-heart-1.webp      1600w
                       "
@@ -284,6 +287,7 @@
                       src="/assets/images/sacred-heart-2.webp"
                       srcset="
                         /assets/images/640/sacred-heart-2.webp   640w,
+                        /assets/images/800/sacred-heart-2.webp   800w,
                         /assets/images/1024/sacred-heart-2.webp 1024w,
                         /assets/images/sacred-heart-2.webp      1600w
                       "
@@ -331,12 +335,12 @@
         <div class="wrap">
           <nav class="project-pager" aria-label="Browse commissions">
             <a class="pager-card pager-prev" href="/projects/st-joseph">
-              <span>← Previous · 16</span>
+              <span>← Previous · 09</span>
               <b>St. Joseph’s Chapel &amp; Grotto</b>
               <em>Chengalpet, Tamil Nadu</em>
             </a>
             <a class="pager-card pager-next" href="/projects/ransar">
-              <span>Next · 18 →</span>
+              <span>Next · 11 →</span>
               <b>Ransar Industries / CRI Pumps (Units 1 &amp; 2)</b>
               <em>Keeranatham &amp; Kurumpapalayam, Coimbatore</em>
             </a>
@@ -411,14 +415,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -470,7 +477,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

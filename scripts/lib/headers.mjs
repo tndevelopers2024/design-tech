@@ -2,13 +2,13 @@
  * Hosting configuration written by `npm run generate`: vercel.json (Vercel) and _headers
  * (the same headers for Netlify or Cloudflare Pages). Edit this file, not the outputs.
  *
- * The Content-Security-Policy allows only this site, the pinned CDN paths of the homepage
- * libraries, Google Tag Manager / Analytics (loaded only after cookie consent), FormSubmit
+ * The Content-Security-Policy allows only this site, the pinned CDN paths of the
+ * walkthrough libraries, Google Tag Manager / Analytics (loaded only after cookie consent), FormSubmit
  * (enquiry form) and the Google Maps embed. Inline scripts are allowed by their SHA-256
  * hash, which the generator reads from the finished pages.
  */
 import { SITE_HOST } from '../../src/config/site.js';
-import { GSAP_BASE, THREE_BASE } from './vendor.mjs';
+import { GSAP_BASE, THREE_BASE } from '../../src/config/vendor.js';
 
 const GOOGLE_TAGS = ['https://www.googletagmanager.com', 'https://tagmanager.google.com'];
 const ANALYTICS_ENDPOINTS = [
@@ -56,12 +56,7 @@ function contentSecurityPolicy(scriptHashes, { preview }) {
       ...extra('img'),
     ],
     'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com', ...extra('font')],
-    'connect-src': [
-      "'self'",
-      'https://formsubmit.co',
-      ...ANALYTICS_ENDPOINTS,
-      ...extra('connect'),
-    ],
+    'connect-src': ["'self'", 'https://formsubmit.co', ...ANALYTICS_ENDPOINTS, ...extra('connect')],
     'frame-src': ['https://www.google.com', ...extra('frame')],
     'frame-ancestors': ["'self'"],
     'form-action': ["'self'"],
@@ -97,7 +92,10 @@ const DAY = 86400;
 const CACHE_RULES = [
   { source: '/src/(.*)', value: `public, max-age=${YEAR}, immutable` },
   { source: '/assets/fonts/(.*)', value: `public, max-age=${YEAR}, immutable` },
-  { source: '/assets/images/(.*)', value: `public, max-age=${MONTH}, stale-while-revalidate=${DAY}` },
+  {
+    source: '/assets/images/(.*)',
+    value: `public, max-age=${MONTH}, stale-while-revalidate=${DAY}`,
+  },
   { source: '/assets/og/(.*)', value: `public, max-age=${MONTH}, stale-while-revalidate=${DAY}` },
   {
     source: '/assets/:file([^/]+)',
@@ -129,8 +127,8 @@ export function vercelConfig(scriptHashes) {
         statusCode: 301,
       },
       { source: '/project', destination: '/portfolio', statusCode: 301 },
-      // The chapel walkthrough was previewed here for client approval; it is now the homepage.
-      { source: '/chapel-preview(\\.html)?', destination: '/', statusCode: 301 },
+      // The chapel walkthrough was previewed here for client approval; it now opens the project page.
+      { source: '/chapel-preview(\\.html)?', destination: '/projects/st-joseph', statusCode: 301 },
     ],
     headers: [
       { source: '/(.*)', headers: SECURITY_HEADERS },

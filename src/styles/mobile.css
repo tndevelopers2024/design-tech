@@ -77,8 +77,23 @@ html {
     display: none;
   }
 
-  .cap.hero h1 {
+  .cap.hero .cap-title {
     margin-bottom: 12px;
+  }
+}
+
+/* Phones, upright or sideways: running text is never smaller than 16px. */
+@media (max-width: 820px), (pointer: coarse) {
+  .page-hero .page-hero-lead,
+  .sitem .sitem-body > p,
+  .team-card p:not(.team-role),
+  .sw-card > p,
+  .press-body p:not(.press-meta),
+  .philo-principles dd,
+  .contact-form .fld-note,
+  .contact-form .dpdp-check-label,
+  .project-contact-details .map-embed-placeholder p {
+    font-size: 16px;
   }
 }
 
@@ -91,7 +106,13 @@ html {
   .footer-bottom-meta a,
   .project-contact-details a {
     display: inline-block;
-    padding-block: 14px;
+    min-width: 44px;
+    padding-block: 16px;
+    margin-block: -16px;
+  }
+
+  .footer-bottom-meta .footer-link-button {
+    min-height: 44px;
     margin-block: -14px;
   }
 
@@ -129,6 +150,16 @@ html {
     display: inline-block;
     padding-block: 11px;
     margin-block: -11px;
+  }
+
+  .sw-card .firm-link {
+    padding-block: 17px;
+    margin-block: -17px;
+  }
+
+  .contact-form .dpdp-check-label,
+  .quick-consent {
+    min-height: 44px;
   }
 
   .quick-consent input {

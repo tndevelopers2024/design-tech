@@ -57,10 +57,9 @@ export function wireConsent() {
   const dialog = document.getElementById('consentDialog');
   const form = dialog?.querySelector('form');
 
-  dialog?.querySelector('[data-consent-option="analytics"]')?.toggleAttribute(
-    'hidden',
-    !analyticsConfigured(),
-  );
+  dialog
+    ?.querySelector('[data-consent-option="analytics"]')
+    ?.toggleAttribute('hidden', !analyticsConfigured());
   if (banner && analyticsConfigured() && !getConsent()) banner.hidden = false;
 
   const choose = (choice) => {

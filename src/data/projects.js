@@ -98,73 +98,73 @@ export const SERVICES = [
     index: '01',
     title: 'Architecture',
     description: 'Context-responsive buildings and master planning.',
-    image: '/assets/images/service-architecture-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/h-house-1.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-architecture-premium.webp',
-      alt: 'South Indian courtyard residence with a limestone roof and teak screen mirrored in a still pool at golden hour',
+      src: '/assets/images/h-house-2.webp',
+      alt: 'Stone entrance of H-House under a steep pitched roof',
     },
-    alt: 'Limestone courtyard residence with timber fins and a reflecting pool beneath a rain tree',
+    alt: 'Rear lawn of H-House with its stone wall and upper-floor glazing',
   },
   {
     index: '02',
     title: 'Interior Design',
     description: 'Bespoke spatial planning, joinery, and finishes.',
-    image: '/assets/images/service-interiors-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/h-house-5.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-interiors-premium.webp',
-      alt: 'Double-height living room with teak panelling, a stone sculpture in a lit niche and an ivory sofa',
+      src: '/assets/images/h-house-5.webp',
+      alt: 'Open-to-sky bathroom at H-House with a slate wall and a tree',
     },
-    alt: 'Sunlit living room with teak joinery, linen seating, and a view into a planted courtyard',
+    alt: 'Open-to-sky bathroom at H-House with a slate wall and a tree',
   },
   {
     index: '03',
     title: 'Project Management',
     description: 'Schedule, cost, and site execution control.',
-    image: '/assets/images/service-pm-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/service-project-management-site.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-pm-premium.webp',
-      alt: 'Two architects in white hard hats reviewing a drawing and a tablet on a construction site',
+      src: '/assets/images/service-project-management-site.webp',
+      alt: 'Design review on site beside a hospital CT scan area under refurbishment',
     },
-    alt: 'Two site managers in hard hats and safety vests reviewing plans beneath a concrete colonnade',
+    alt: 'Design review on site beside a hospital CT scan area under refurbishment',
   },
   {
     index: '04',
     title: 'Construction',
     description: 'Turnkey civil and interior build delivery.',
-    image: '/assets/images/service-construction-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/service-construction-site.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-construction-premium.webp',
-      alt: 'Tall concrete columns and brick lattice walls going up under a timber ceiling, with a mason at work',
+      src: '/assets/images/service-construction-site.webp',
+      alt: 'Workers fixing formwork and reinforcement on an upper floor under a crane',
     },
-    alt: 'Pavilion under construction with board-formed columns, brick infill, and metal scaffolding',
+    alt: 'Workers fixing formwork and reinforcement on an upper floor under a crane',
   },
   {
     index: '05',
     title: 'Renovation',
     description: 'Adaptive reuse preserving structure and light.',
-    image: '/assets/images/service-renovation-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/service-renovation-site.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-renovation-premium.webp',
-      alt: 'Restored Chettinad veranda with carved teak pillars, patterned floor tiles and a brass bowl of flowers',
+      src: '/assets/images/service-renovation-site.webp',
+      alt: 'New concrete frame and steel canopy being added to an existing building',
     },
-    alt: 'Restored Tamil courtyard veranda with carved teak columns and patterned floor tiles',
+    alt: 'New concrete frame and steel canopy being added to an existing building',
   },
   {
     index: '06',
     title: 'Consultancy',
     description: 'Advisory across structural and MEP planning.',
-    image: '/assets/images/service-consultancy-editorial.webp',
-    // Tall version for the arched cards on the homepage.
+    image: '/assets/images/service-consultancy-codissia.webp',
+    // Photo for the arched cards on the homepage.
     card: {
-      src: '/assets/images/service-consultancy-premium.webp',
-      alt: 'Two designers pointing out details on a scale model beside material samples and drawings',
+      src: '/assets/images/service-consultancy-codissia.webp',
+      alt: 'Hall B entrance of the CODISSIA Trade Fair Complex in Coimbatore',
     },
-    alt: 'Two designers reviewing a scale model, technical drawings, and material samples',
+    alt: 'Hall B entrance of the CODISSIA Trade Fair Complex in Coimbatore',
   },
 ];
 
@@ -181,40 +181,64 @@ export const PROJECT_CATEGORIES = [
 const HOME_PICKS = [
   {
     id: 'codissia',
-    meta: [['Typology', 'Convention & exhibition'], ['Location', 'Coimbatore, Tamil Nadu'], ['Completed', 'Phase I, 2000']],
+    meta: [
+      ['Typology', 'Convention & exhibition'],
+      ['Location', 'Coimbatore, Tamil Nadu'],
+      ['Completed', 'Phase I, 2000'],
+    ],
     body: 'A pillar-free exhibition hall, entered in the Limca Book of Records.',
     images: ['codissia-trade-fair-pyramid-entrance', 'codissia-trade-fair-hall-a'],
     focus: ['0% 50%', '0% 50%'],
   },
   {
     id: 'kamakshi',
-    meta: [['Typology', 'Super-speciality hospital'], ['Location', 'Pallikaranai, Chennai'], ['Completed', 'Phase I, 2013']],
+    meta: [
+      ['Typology', 'Super-speciality hospital'],
+      ['Location', 'Pallikaranai, Chennai'],
+      ['Completed', 'Phase I, 2013'],
+    ],
     body: 'A 140-bed first phase, with a 430-bed expansion designed around a daylit courtyard.',
     images: ['kamakshi-exterior-night', 'kamakshi-exterior-day'],
     focus: [null, '25% 50%'],
   },
   {
     id: 'greenwood-residence',
-    meta: [['Typology', 'Private residence'], ['Location', 'Navalur, Chennai'], ['Completed', '2014']],
+    meta: [
+      ['Typology', 'Private residence'],
+      ['Location', 'Navalur, Chennai'],
+      ['Completed', '2014'],
+    ],
     body: 'Crisp white volumes with exposed brick and shaded balconies.',
     images: ['greenwood-residence-completed-front', 'greenwood-residence-completed-oblique'],
     focus: ['center 66%', 'center 22%'],
   },
   {
     id: 'st-joseph',
-    meta: [['Typology', 'Sacred architecture'], ['Location', 'Chengalpet, Tamil Nadu'], ['Completed', 'January 2016']],
+    meta: [
+      ['Typology', 'Sacred architecture'],
+      ['Location', 'Chengalpet, Tamil Nadu'],
+      ['Completed', 'January 2016'],
+    ],
     body: 'Three nested concrete arches shelter the chapel entrance and a grotto above cascading water.',
     images: ['st-joseph-1', 'st-joseph-3'],
   },
   {
     id: 'cri-pumps-factory-chinnavedampatti',
-    meta: [['Typology', 'Industrial factory'], ['Location', 'Chinnavedampatti, Coimbatore'], ['Completed', 'February 2006']],
+    meta: [
+      ['Typology', 'Industrial factory'],
+      ['Location', 'Chinnavedampatti, Coimbatore'],
+      ['Completed', 'February 2006'],
+    ],
     body: 'Service drives connect dedicated machine shops with areas for storage and dispatch.',
     images: ['cri-pumps-exterior', 'cri-pumps-construction'],
   },
   {
     id: 'madipakkam-courtyard',
-    meta: [['Typology', 'Private residences'], ['Location', 'Madipakkam, Chennai & Coimbatore'], ['Completed', '2024']],
+    meta: [
+      ['Typology', 'Private residences'],
+      ['Location', 'Madipakkam, Chennai & Coimbatore'],
+      ['Completed', '2024'],
+    ],
     body: 'A climate-responsive courtyard home in Madipakkam, alongside private homes and renovations in Coimbatore.',
     images: ['madipakkam-courtyard-1', 'madipakkam-courtyard-3'],
   },
@@ -229,7 +253,8 @@ export const FEATURED_PROJECTS = [
     location: 'Coimbatore, Tamil Nadu',
     status: 'Phase I completed in January 2000',
     badge: 'Limca Book of Records',
-    summary: 'Designed and executed by Design Tech, the Coimbatore trade fair complex has a 5 lakh sq ft master plan. Its 2 lakh sq ft first phase was completed in January 2000 and includes a pillar-free exhibition hall.',
+    summary:
+      'Designed and executed by Design Tech, the Coimbatore trade fair complex has a 5 lakh sq ft master plan. Its 2 lakh sq ft first phase was completed in January 2000 and includes a pillar-free exhibition hall.',
     facts: [
       { label: 'Master Plan', value: '5 lakh sq ft' },
       { label: 'Phase I Built-up Area', value: '2 lakh sq ft' },
@@ -243,9 +268,18 @@ export const FEATURED_PROJECTS = [
       ],
     },
     images: [
-      { src: '/assets/images/codissia-trade-fair-pyramid-entrance.webp', alt: 'Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks' },
-      { src: '/assets/images/codissia-trade-fair-hall-a.webp', alt: 'Exterior photograph of Hall A viewed from the landscaped pedestrian approach' },
-      { src: '/assets/images/codissia-trade-fair-press-clipping.webp', alt: 'Press clipping dated 19 August 2007 covering the pillar-free hall and its Limca Book of Records recognition' },
+      {
+        src: '/assets/images/codissia-trade-fair-pyramid-entrance.webp',
+        alt: 'Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks',
+      },
+      {
+        src: '/assets/images/codissia-trade-fair-hall-a.webp',
+        alt: 'Exterior photograph of Hall A viewed from the landscaped pedestrian approach',
+      },
+      {
+        src: '/assets/images/codissia-trade-fair-press-clipping.webp',
+        alt: 'Press clipping dated 19 August 2007 covering the pillar-free hall and its Limca Book of Records recognition',
+      },
     ],
   },
   {
@@ -270,7 +304,8 @@ export const FEATURED_PROJECTS = [
     title: 'Dr. Kamakshi Memorial Hospital (Phase I & II)',
     location: 'Pallikaranai, Chennai',
     status: 'Phase I completed in 2013',
-    summary: 'Phase I of the hospital was completed in 2013 with 140 beds and 8,000 m² of built-up area on a 2.7-acre site in Pallikaranai. The Phase II expansion was designed for 430 beds.',
+    summary:
+      'Phase I of the hospital was completed in 2013 with 140 beds and 8,000 m² of built-up area on a 2.7-acre site in Pallikaranai. The Phase II expansion was designed for 430 beds.',
     facts: [
       { label: 'Site Area', value: '2.7 acres' },
       { label: 'Phase I', value: '140 beds · 8,000 m²' },
@@ -284,10 +319,22 @@ export const FEATURED_PROJECTS = [
       ],
     },
     images: [
-      { src: '/assets/images/kamakshi-exterior-night.webp', alt: 'Night photograph of the hospital showing the illuminated façade' },
-      { src: '/assets/images/kamakshi-exterior-day.webp', alt: 'Daytime photograph of the completed hospital frontage in Pallikaranai' },
-      { src: '/assets/images/kamakshi-phase-one-interiors.webp', alt: 'Phase I interiors showing a circulation core, scan room, waiting area and general ward' },
-      { src: '/assets/images/kamakshi-phase-two-render.webp', alt: 'Aerial architectural render of the Phase II expansion' },
+      {
+        src: '/assets/images/kamakshi-exterior-night.webp',
+        alt: 'Night photograph of the hospital showing the illuminated façade',
+      },
+      {
+        src: '/assets/images/kamakshi-exterior-day.webp',
+        alt: 'Daytime photograph of the completed hospital frontage in Pallikaranai',
+      },
+      {
+        src: '/assets/images/kamakshi-phase-one-interiors.webp',
+        alt: 'Phase I interiors showing a circulation core, scan room, waiting area and general ward',
+      },
+      {
+        src: '/assets/images/kamakshi-phase-two-render.webp',
+        alt: 'Aerial architectural render of the Phase II expansion',
+      },
     ],
   },
   {
@@ -342,6 +389,7 @@ export const FEATURED_PROJECTS = [
     title: 'St. Joseph’s Chapel & Grotto',
     location: 'Chengalpet, Tamil Nadu',
     status: 'Completed (Jan 2016)',
+    badge: '3D Walkthrough',
     summary:
       'Abstracted from Noah’s Ark through three nested parabolic concrete shells—housing the outer shell, entrance arch, and a grotto set over a cascading water feature—aligned on a red-marble Eucharist axis with stained glass and blue, purple, and red mosaic.',
     facts: [
@@ -427,16 +475,46 @@ export const FEATURED_PROJECTS = [
       ],
     },
     images: [
-      { src: '/assets/images/krishnagiri-overhead.webp', alt: 'Overhead render showing the tiled roofs, courtyard and riverbank' },
-      { src: '/assets/images/krishnagiri-arrival.webp', alt: 'Arrival view with a shaded sit-out and terracotta roof' },
-      { src: '/assets/images/krishnagiri-garden.webp', alt: 'Garden-facing view of the sloping roofs and sheltered veranda' },
-      { src: '/assets/images/krishnagiri-waterside.webp', alt: 'Waterside view showing the stepped terraces and raised deck' },
-      { src: '/assets/images/krishnagiri-front.webp', alt: 'Front elevation with a deep sit-out beneath the tiled roof' },
-      { src: '/assets/images/krishnagiri-aerial-terraces.webp', alt: 'Aerial render of the radial farmhouse showing its flat roof terraces and riverside setting' },
-      { src: '/assets/images/krishnagiri-isometric-terraces.webp', alt: 'Isometric render showing the circular core, brick walls and stepped outdoor terraces' },
-      { src: '/assets/images/krishnagiri-site-board.webp', alt: 'Site plan showing the contoured riverfront plot, farmhouse and six-metre approach road' },
-      { src: '/assets/images/krishnagiri-sections-board.webp', alt: 'Two architectural sections through the farmhouse showing the roof slopes, terraces and floor levels' },
-      { src: '/assets/images/krishnagiri-floor-plans-board.webp', alt: 'Ground and terrace floor plans showing the radial layout around the central core' },
+      {
+        src: '/assets/images/krishnagiri-overhead.webp',
+        alt: 'Overhead render showing the tiled roofs, courtyard and riverbank',
+      },
+      {
+        src: '/assets/images/krishnagiri-arrival.webp',
+        alt: 'Arrival view with a shaded sit-out and terracotta roof',
+      },
+      {
+        src: '/assets/images/krishnagiri-garden.webp',
+        alt: 'Garden-facing view of the sloping roofs and sheltered veranda',
+      },
+      {
+        src: '/assets/images/krishnagiri-waterside.webp',
+        alt: 'Waterside view showing the stepped terraces and raised deck',
+      },
+      {
+        src: '/assets/images/krishnagiri-front.webp',
+        alt: 'Front elevation with a deep sit-out beneath the tiled roof',
+      },
+      {
+        src: '/assets/images/krishnagiri-aerial-terraces.webp',
+        alt: 'Aerial render of the radial farmhouse showing its flat roof terraces and riverside setting',
+      },
+      {
+        src: '/assets/images/krishnagiri-isometric-terraces.webp',
+        alt: 'Isometric render showing the circular core, brick walls and stepped outdoor terraces',
+      },
+      {
+        src: '/assets/images/krishnagiri-site-board.webp',
+        alt: 'Site plan showing the contoured riverfront plot, farmhouse and six-metre approach road',
+      },
+      {
+        src: '/assets/images/krishnagiri-sections-board.webp',
+        alt: 'Two architectural sections through the farmhouse showing the roof slopes, terraces and floor levels',
+      },
+      {
+        src: '/assets/images/krishnagiri-floor-plans-board.webp',
+        alt: 'Ground and terrace floor plans showing the radial layout around the central core',
+      },
     ],
     facts: [
       { label: 'Typology', value: 'Farmhouse Retreat' },
@@ -521,11 +599,26 @@ const RECENT_PROJECTS = [
         alt: 'Proposed convention hall entrance with a broad canopy, wood-toned cladding and a full-height glazed façade',
         coverPosition: 'center 70%',
       },
-      { src: '/assets/images/codissia-convention-existing-and-concept.webp', alt: 'Existing Hall F entrance and an annotated concept overlay showing the proposed canopy, angled columns and glazing' },
-      { src: '/assets/images/codissia-convention-facade-comparison.webp', alt: 'Existing side canopy above a rendering of the proposed façade, entrance and landscaped approach' },
-      { src: '/assets/images/codissia-convention-terrace-comparison.webp', alt: 'Existing terrace beams above a rendering of the proposed terrace seating, stepped planters and warm strip lighting' },
-      { src: '/assets/images/codissia-convention-site-plan.webp', alt: 'CODISSIA site plan showing the existing exhibition halls and proposed food court and landscape' },
-      { src: '/assets/images/codissia-convention-floor-plans.webp', alt: 'Proposed ground, first and terrace floor plans showing the circular layout, dining space and convention seating' },
+      {
+        src: '/assets/images/codissia-convention-existing-and-concept.webp',
+        alt: 'Existing Hall F entrance and an annotated concept overlay showing the proposed canopy, angled columns and glazing',
+      },
+      {
+        src: '/assets/images/codissia-convention-facade-comparison.webp',
+        alt: 'Existing side canopy above a rendering of the proposed façade, entrance and landscaped approach',
+      },
+      {
+        src: '/assets/images/codissia-convention-terrace-comparison.webp',
+        alt: 'Existing terrace beams above a rendering of the proposed terrace seating, stepped planters and warm strip lighting',
+      },
+      {
+        src: '/assets/images/codissia-convention-site-plan.webp',
+        alt: 'CODISSIA site plan showing the existing exhibition halls and proposed food court and landscape',
+      },
+      {
+        src: '/assets/images/codissia-convention-floor-plans.webp',
+        alt: 'Proposed ground, first and terrace floor plans showing the circular layout, dining space and convention seating',
+      },
     ],
   },
   {
@@ -550,10 +643,22 @@ const RECENT_PROJECTS = [
       ],
     },
     images: [
-      { src: '/assets/images/greenwood-residence-completed-oblique.webp', alt: 'Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees' },
-      { src: '/assets/images/greenwood-residence-completed-front.webp', alt: 'Front photograph of the completed residence showing its terraces and brick-panelled façade' },
-      { src: '/assets/images/greenwood-residence-original-render.webp', alt: 'Original exterior rendering with dark façade frames, brick infill and glass balcony railings' },
-      { src: '/assets/images/greenwood-residence-sketch.webp', alt: 'Architectural perspective sketch of Greenwood Residence showing the entrance and stacked balconies' },
+      {
+        src: '/assets/images/greenwood-residence-completed-oblique.webp',
+        alt: 'Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees',
+      },
+      {
+        src: '/assets/images/greenwood-residence-completed-front.webp',
+        alt: 'Front photograph of the completed residence showing its terraces and brick-panelled façade',
+      },
+      {
+        src: '/assets/images/greenwood-residence-original-render.webp',
+        alt: 'Original exterior rendering with dark façade frames, brick infill and glass balcony railings',
+      },
+      {
+        src: '/assets/images/greenwood-residence-sketch.webp',
+        alt: 'Architectural perspective sketch of Greenwood Residence showing the entrance and stacked balconies',
+      },
     ],
   },
 ];
@@ -567,7 +672,8 @@ const EXTRA_PROJECT_ENTRIES = [
     location: 'Malaysia',
     status: 'Proposal completed in March 2019',
     badge: 'Design proposal',
-    summary: 'A senior living community proposal in Malaysia that brings together independent cottages, assisted living, landscaped walking routes and spaces for social activities.',
+    summary:
+      'A senior living community proposal in Malaysia that brings together independent cottages, assisted living, landscaped walking routes and spaces for social activities.',
     facts: [
       { label: 'Master Plan', value: '36 acres' },
       { label: 'Proposal Completed', value: 'March 2019' },
@@ -581,17 +687,51 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/tranquil-residencia-daytime-masterplan.webp', alt: 'Daytime aerial render of the senior living master plan, showing housing clusters around a central pavilion', coverPosition: 'center 82%' },
-      { src: '/assets/images/tranquil-residencia-night-masterplan.webp', alt: 'Nighttime aerial render showing illuminated residential clusters and pathways' },
-      { src: '/assets/images/tranquil-residencia-entrance.webp', alt: 'Proposed entrance with a curved gateway and landscaped pedestrian approach' },
-      { src: '/assets/images/tranquil-residencia-cottages-aerial.webp', alt: 'Aerial render of individual cottages, water and shared outdoor spaces' },
-      { src: '/assets/images/tranquil-residencia-campus-at-sunset.webp', alt: 'Sunset render showing cottages, circular housing blocks and shared domed pavilions' },
-      { src: '/assets/images/tranquil-residencia-housing-cluster.webp', alt: 'Aerial render of three circular residential blocks linked by a shared pavilion' },
-      { src: '/assets/images/tranquil-residencia-concept-masterplan.webp', alt: '36-acre master plan and concept diagrams showing the development of circular housing blocks' },
-      { src: '/assets/images/tranquil-residencia-community-module.webp', alt: 'Diagrams mapping housing clusters, assisted living, gardens and community amenities' },
-      { src: '/assets/images/tranquil-residencia-typical-block.webp', alt: 'Typical residential block plan, unit layout and section through the courtyard' },
-      { src: '/assets/images/tranquil-residencia-accessible-cottage.webp', alt: 'Cottage layout showing ramp access, grab bars and wheelchair-clearance features' },
-      { src: '/assets/images/tranquil-residencia-environmental-strategies.webp', alt: 'Environmental design board showing terrace gardens, solar panels, greywater reuse and greenhouse farming' },
+      {
+        src: '/assets/images/tranquil-residencia-daytime-masterplan.webp',
+        alt: 'Daytime aerial render of the senior living master plan, showing housing clusters around a central pavilion',
+        coverPosition: 'center 82%',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-night-masterplan.webp',
+        alt: 'Nighttime aerial render showing illuminated residential clusters and pathways',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-entrance.webp',
+        alt: 'Proposed entrance with a curved gateway and landscaped pedestrian approach',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-cottages-aerial.webp',
+        alt: 'Aerial render of individual cottages, water and shared outdoor spaces',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-campus-at-sunset.webp',
+        alt: 'Sunset render showing cottages, circular housing blocks and shared domed pavilions',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-housing-cluster.webp',
+        alt: 'Aerial render of three circular residential blocks linked by a shared pavilion',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-concept-masterplan.webp',
+        alt: '36-acre master plan and concept diagrams showing the development of circular housing blocks',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-community-module.webp',
+        alt: 'Diagrams mapping housing clusters, assisted living, gardens and community amenities',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-typical-block.webp',
+        alt: 'Typical residential block plan, unit layout and section through the courtyard',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-accessible-cottage.webp',
+        alt: 'Cottage layout showing ramp access, grab bars and wheelchair-clearance features',
+      },
+      {
+        src: '/assets/images/tranquil-residencia-environmental-strategies.webp',
+        alt: 'Environmental design board showing terrace gardens, solar panels, greywater reuse and greenhouse farming',
+      },
     ],
   },
   {
@@ -602,7 +742,8 @@ const EXTRA_PROJECT_ENTRIES = [
     location: 'Coimbatore, Tamil Nadu',
     status: 'Design proposal',
     badge: 'Design proposal',
-    summary: 'A proposal for a banquet hall and resort on an 8.3-acre site in Coimbatore, with 100,000 sq ft of built-up area and landscaped spaces for events and relaxation.',
+    summary:
+      'A proposal for a banquet hall and resort on an 8.3-acre site in Coimbatore, with 100,000 sq ft of built-up area and landscaped spaces for events and relaxation.',
     facts: [
       { label: 'Site Area', value: '8.3 acres' },
       { label: 'Built-up Area', value: '100,000 sq ft' },
@@ -616,9 +757,19 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/coimbatore-banquet-resort-courtyard.webp', alt: 'Banquet hall render showing patterned brickwork, a covered walkway and reflecting pools', coverPosition: 'center 0%' },
-      { src: '/assets/images/coimbatore-banquet-resort-arrival.webp', alt: 'Proposed arrival court with a screened canopy, glazed façade and landscaped water features' },
-      { src: '/assets/images/coimbatore-banquet-resort-site-plan.webp', alt: 'Site plan showing the banquet and dining halls, grand lawn, open-air theatre, resort and parking' },
+      {
+        src: '/assets/images/coimbatore-banquet-resort-courtyard.webp',
+        alt: 'Banquet hall render showing patterned brickwork, a covered walkway and reflecting pools',
+        coverPosition: 'center 0%',
+      },
+      {
+        src: '/assets/images/coimbatore-banquet-resort-arrival.webp',
+        alt: 'Proposed arrival court with a screened canopy, glazed façade and landscaped water features',
+      },
+      {
+        src: '/assets/images/coimbatore-banquet-resort-site-plan.webp',
+        alt: 'Site plan showing the banquet and dining halls, grand lawn, open-air theatre, resort and parking',
+      },
     ],
   },
   {
@@ -629,7 +780,8 @@ const EXTRA_PROJECT_ENTRIES = [
     location: 'Chinnavedampatti, Coimbatore',
     status: 'Completed (February 2006)',
     badge: 'Completed (2006)',
-    summary: 'Completed in February 2006, the factory was planned around dedicated machine shops, administrative offices and spaces for storage and dispatch.',
+    summary:
+      'Completed in February 2006, the factory was planned around dedicated machine shops, administrative offices and spaces for storage and dispatch.',
     facts: [
       { label: 'Typology', value: 'Industrial factory' },
       { label: 'Completion', value: 'February 2006' },
@@ -643,11 +795,27 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/cri-pumps-exterior.webp', alt: 'Exterior view of the factory with a truck approach and landscaped frontage', coverPosition: 'center 5%' },
-      { src: '/assets/images/cri-pumps-construction.webp', alt: 'Entrance sketch and site photographs showing the factory frontage and service drive' },
-      { src: '/assets/images/cri-pumps-entrance-renders.webp', alt: 'Renderings of the factory entry, canopy and internal drive' },
-      { src: '/assets/images/cri-pumps-machine-shop-renders.webp', alt: 'Renderings of the machine shops, tool room and access routes' },
-      { src: '/assets/images/cri-pumps-site-plan.webp', alt: 'Colour-coded site plan showing machine shops, the administration block, storage and site circulation' },
+      {
+        src: '/assets/images/cri-pumps-exterior.webp',
+        alt: 'Exterior view of the factory with a truck approach and landscaped frontage',
+        coverPosition: 'center 5%',
+      },
+      {
+        src: '/assets/images/cri-pumps-construction.webp',
+        alt: 'Entrance sketch and site photographs showing the factory frontage and service drive',
+      },
+      {
+        src: '/assets/images/cri-pumps-entrance-renders.webp',
+        alt: 'Renderings of the factory entry, canopy and internal drive',
+      },
+      {
+        src: '/assets/images/cri-pumps-machine-shop-renders.webp',
+        alt: 'Renderings of the machine shops, tool room and access routes',
+      },
+      {
+        src: '/assets/images/cri-pumps-site-plan.webp',
+        alt: 'Colour-coded site plan showing machine shops, the administration block, storage and site circulation',
+      },
     ],
   },
   {
@@ -658,7 +826,8 @@ const EXTRA_PROJECT_ENTRIES = [
     location: 'Kilpauk, Chennai',
     status: 'Design proposal',
     badge: 'Design proposal',
-    summary: 'A proposal for a 1,000-bed mental health campus on 25 acres in Kilpauk. Hexagonal ward clusters connect landscaped courtyards, sensory gardens and therapy rooms while preserving patient privacy.',
+    summary:
+      'A proposal for a 1,000-bed mental health campus on 25 acres in Kilpauk. Hexagonal ward clusters connect landscaped courtyards, sensory gardens and therapy rooms while preserving patient privacy.',
     facts: [
       { label: 'Site Area', value: '25 acres' },
       { label: 'Proposed Capacity', value: '1,000 beds' },
@@ -673,12 +842,31 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/kilpauk-imh-courtyard-render.webp', alt: 'Aerial render of the proposed ward cluster with terracotta roofs around landscaped courtyards', coverPosition: 'center 56%' },
-      { src: '/assets/images/kilpauk-imh-entrance-render.webp', alt: 'Front aerial render showing the main entrance and radiating ward wings' },
-      { src: '/assets/images/kilpauk-imh-hexagonal-concept.webp', alt: 'Hexagonal ward concept showing a central courtyard, therapy rooms and the cluster plan' },
-      { src: '/assets/images/kilpauk-imh-site-option-1.webp', alt: 'Site plan option 1 showing the 1,000-bed layout, sensory gardens and central monitoring' },
-      { src: '/assets/images/kilpauk-imh-octagonal-concept.webp', alt: 'Alternative octagonal ward concept with indoor and outdoor therapy zones' },
-      { src: '/assets/images/kilpauk-imh-site-option-2.webp', alt: 'Alternative site plan option 2 showing 1,008 beds and a different ward-cluster arrangement' },
+      {
+        src: '/assets/images/kilpauk-imh-courtyard-render.webp',
+        alt: 'Aerial render of the proposed ward cluster with terracotta roofs around landscaped courtyards',
+        coverPosition: 'center 56%',
+      },
+      {
+        src: '/assets/images/kilpauk-imh-entrance-render.webp',
+        alt: 'Front aerial render showing the main entrance and radiating ward wings',
+      },
+      {
+        src: '/assets/images/kilpauk-imh-hexagonal-concept.webp',
+        alt: 'Hexagonal ward concept showing a central courtyard, therapy rooms and the cluster plan',
+      },
+      {
+        src: '/assets/images/kilpauk-imh-site-option-1.webp',
+        alt: 'Site plan option 1 showing the 1,000-bed layout, sensory gardens and central monitoring',
+      },
+      {
+        src: '/assets/images/kilpauk-imh-octagonal-concept.webp',
+        alt: 'Alternative octagonal ward concept with indoor and outdoor therapy zones',
+      },
+      {
+        src: '/assets/images/kilpauk-imh-site-option-2.webp',
+        alt: 'Alternative site plan option 2 showing 1,008 beds and a different ward-cluster arrangement',
+      },
     ],
   },
   {
@@ -689,7 +877,8 @@ const EXTRA_PROJECT_ENTRIES = [
     location: 'Dindigul, Tamil Nadu',
     status: 'Completed (2024)',
     badge: 'Completed (2024)',
-    summary: 'Completed in 2024, this residence pairs clean white forms with exposed brick and earthy textures.',
+    summary:
+      'Completed in 2024, this residence pairs clean white forms with exposed brick and earthy textures.',
     facts: [
       { label: 'Typology', value: 'Private residence' },
       { label: 'Completion', value: '2024' },
@@ -702,9 +891,18 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/dindigul-completed.webp', alt: 'Completed street façade with white volumes, exposed brick and recessed balconies' },
-      { src: '/assets/images/dindigul-concept-render.webp', alt: 'Concept render showing the white façade, brickwork and shaded balconies' },
-      { src: '/assets/images/dindigul-comparison.webp', alt: 'Comparison board pairing the completed 2024 residence with an exterior render' },
+      {
+        src: '/assets/images/dindigul-completed.webp',
+        alt: 'Completed street façade with white volumes, exposed brick and recessed balconies',
+      },
+      {
+        src: '/assets/images/dindigul-concept-render.webp',
+        alt: 'Concept render showing the white façade, brickwork and shaded balconies',
+      },
+      {
+        src: '/assets/images/dindigul-comparison.webp',
+        alt: 'Comparison board pairing the completed 2024 residence with an exterior render',
+      },
     ],
   },
   {
@@ -729,15 +927,43 @@ const EXTRA_PROJECT_ENTRIES = [
       ],
     },
     images: [
-      { src: '/assets/images/veltech-section-render.webp', alt: 'Cross-section of the seating decks and double-height stage above an exterior render of the auditorium', coverPosition: 'center 100%' },
-      { src: '/assets/images/veltech-upper-floor-plans.webp', alt: 'First-floor and balcony plans showing layered seating, lobbies and circulation' },
-      { src: '/assets/images/veltech-site-ground-plans.webp', alt: 'Site and ground-floor plans showing the plaza, food court, parking and auditorium layout' },
-      { src: '/assets/images/veltech-concept-development.webp', alt: 'Early roof sketches and digital massing studies of the auditorium' },
-      { src: '/assets/images/veltech-exterior-views.webp', alt: 'Exterior renders showing the sweeping roof and the main entrance' },
-      { src: '/assets/images/veltech-aerial-approach.webp', alt: 'Aerial and street-level renders of the auditorium and landscaped approach' },
-      { src: '/assets/images/veltech-circulation-study.webp', alt: 'Campus diagram showing sun path, airflow, and pedestrian and vehicle routes' },
-      { src: '/assets/images/veltech-site-location.webp', alt: 'Aerial map outlining the proposed auditorium site off Chennai Outer Ring Road' },
-      { src: '/assets/images/veltech-zoning-overlay.webp', alt: 'Zoning map showing the auditorium, plaza, food court, parking and landscape' },
+      {
+        src: '/assets/images/veltech-section-render.webp',
+        alt: 'Cross-section of the seating decks and double-height stage above an exterior render of the auditorium',
+        coverPosition: 'center 100%',
+      },
+      {
+        src: '/assets/images/veltech-upper-floor-plans.webp',
+        alt: 'First-floor and balcony plans showing layered seating, lobbies and circulation',
+      },
+      {
+        src: '/assets/images/veltech-site-ground-plans.webp',
+        alt: 'Site and ground-floor plans showing the plaza, food court, parking and auditorium layout',
+      },
+      {
+        src: '/assets/images/veltech-concept-development.webp',
+        alt: 'Early roof sketches and digital massing studies of the auditorium',
+      },
+      {
+        src: '/assets/images/veltech-exterior-views.webp',
+        alt: 'Exterior renders showing the sweeping roof and the main entrance',
+      },
+      {
+        src: '/assets/images/veltech-aerial-approach.webp',
+        alt: 'Aerial and street-level renders of the auditorium and landscaped approach',
+      },
+      {
+        src: '/assets/images/veltech-circulation-study.webp',
+        alt: 'Campus diagram showing sun path, airflow, and pedestrian and vehicle routes',
+      },
+      {
+        src: '/assets/images/veltech-site-location.webp',
+        alt: 'Aerial map outlining the proposed auditorium site off Chennai Outer Ring Road',
+      },
+      {
+        src: '/assets/images/veltech-zoning-overlay.webp',
+        alt: 'Zoning map showing the auditorium, plaza, food court, parking and landscape',
+      },
     ],
   },
   {
@@ -762,7 +988,6 @@ const EXTRA_PROJECT_ENTRIES = [
     title: 'Aranya House Concept',
     location: 'Chennai Context',
     status: 'Interactive 3D Architectural Prototype',
-    badge: '3D Walkthrough',
     summary:
       'A 640 m² two-level concept residence imagined for the Design Tech interactive experience. Deep white concrete frames hold glowing rooms stacked and shifted around a long reflecting pool, oak soffits, honed marble floors, and a cantilevered stair.',
     facts: [
@@ -771,11 +996,26 @@ const EXTRA_PROJECT_ENTRIES = [
       { label: 'Palette', value: 'Concrete · Oak · Marble' },
     ],
     images: [
-      { src: '/assets/images/render-0.webp', alt: 'Axial twilight view of Aranya House across the front reflecting pool' },
-      { src: '/assets/images/render-1.webp', alt: 'Oblique exterior view showing cantilevered suite box and stone plinth' },
-      { src: '/assets/images/render-2.webp', alt: 'Close-up of white concrete overhang, slatted oak louvers, and warm lighting' },
-      { src: '/assets/images/render-3.webp', alt: 'Side flank wall and recessed canopy soffit in daylight-twilight transition' },
-      { src: '/assets/images/render-4.webp', alt: 'Aerial view of Aranya House green roof, causeway, and landscape' },
+      {
+        src: '/assets/images/render-0.webp',
+        alt: 'Axial twilight view of Aranya House across the front reflecting pool',
+      },
+      {
+        src: '/assets/images/render-1.webp',
+        alt: 'Oblique exterior view showing cantilevered suite box and stone plinth',
+      },
+      {
+        src: '/assets/images/render-2.webp',
+        alt: 'Close-up of white concrete overhang, slatted oak louvers, and warm lighting',
+      },
+      {
+        src: '/assets/images/render-3.webp',
+        alt: 'Side flank wall and recessed canopy soffit in daylight-twilight transition',
+      },
+      {
+        src: '/assets/images/render-4.webp',
+        alt: 'Aerial view of Aranya House green roof, causeway, and landscape',
+      },
     ],
   },
 ];
@@ -794,24 +1034,58 @@ const PRACTICE_OVERRIDES = {
   qualfis: { type: 'Commercial', practice: 'DC Executions · Commercial' },
 };
 
-/** Return all portfolio commissions and case studies with normalized metadata and images. */
-export function getAllPortfolioEntries({ includeArchive = true } = {}) {
+/** Project that opens the portfolio: first in the list and in the page banner. */
+const LEAD_PROJECT_ID = 'h-house';
+
+/** Projects shown with 3D models rather than photos of the finished building; listed last. */
+const MODEL_PROJECT_IDS = new Set([
+  'codissia-convention-hall',
+  'krishnagiri-res',
+  'veltech-auditorium',
+  'institute-for-mental-health-kilpauk',
+  'coimbatore-banquet-hall-resort',
+  'tranquil-residencia',
+  'tfh-arena',
+  'lister',
+  'qualfis',
+  'nandha-convention',
+  'aranya-house',
+]);
+
+/** All portfolio projects with normalized metadata and images: photographed buildings, then models. */
+export function getAllPortfolioEntries() {
   const caseById = new Map(CASE_STUDIES.filter((cs) => cs.id).map((cs) => [cs.id, cs]));
   const archive = [...FEATURED_PROJECTS, ...EXTRA_PROJECT_ENTRIES];
-  const recentIds = ['krishnagiri-res', 'veltech-auditorium', 'dindigul-residence', 'institute-for-mental-health-kilpauk', 'cri-pumps-factory-chinnavedampatti', 'coimbatore-banquet-hall-resort', 'kamakshi', 'tranquil-residencia', 'codissia'];
-  const combined = [
+  const recentIds = [
+    'krishnagiri-res',
+    'veltech-auditorium',
+    'dindigul-residence',
+    'institute-for-mental-health-kilpauk',
+    'cri-pumps-factory-chinnavedampatti',
+    'coimbatore-banquet-hall-resort',
+    'kamakshi',
+    'tranquil-residencia',
+    'codissia',
+  ];
+  const entries = [
     ...RECENT_PROJECTS,
     ...recentIds.flatMap((id) => archive.filter((project) => project.id === id)),
-    ...(includeArchive ? archive.filter(({ id }) => !recentIds.includes(id)) : []),
+    ...archive.filter(({ id }) => !recentIds.includes(id)),
+  ];
+  const combined = [
+    ...entries.filter(({ id }) => id === LEAD_PROJECT_ID),
+    ...entries.filter(({ id }) => id !== LEAD_PROJECT_ID && !MODEL_PROJECT_IDS.has(id)),
+    ...entries.filter(({ id }) => MODEL_PROJECT_IDS.has(id)),
   ];
 
   return combined.map((entry, idx) => {
     const cs = caseById.get(entry.id);
     const images = entry.images || cs?.images || PROJECT_PHOTOS[entry.id] || [];
-    const enquiry = PRACTICE_OVERRIDES[entry.id] || CATEGORY_ENQUIRY_MAP[entry.category] || {
-      type: 'Other',
-      practice: 'Design Tech · Architecture',
-    };
+    const enquiry = PRACTICE_OVERRIDES[entry.id] ||
+      CATEGORY_ENQUIRY_MAP[entry.category] || {
+        type: 'Other',
+        practice: 'Design Tech · Architecture',
+      };
     return {
       ...entry,
       indexLabel: String(idx + 1).padStart(2, '0'),
@@ -826,8 +1100,7 @@ export function getAllPortfolioEntries({ includeArchive = true } = {}) {
 
 /** Look up a single project entry by slug id along with previous and next entries. */
 export function getProjectById(id) {
-  const listed = getAllPortfolioEntries({ includeArchive: false });
-  const entries = listed.some((entry) => entry.id === id) ? listed : getAllPortfolioEntries();
+  const entries = getAllPortfolioEntries();
   const idx = entries.findIndex((item) => item.id === id);
   const currentIdx = idx >= 0 ? idx : entries.findIndex(({ id }) => id === FEATURED_PROJECTS[0].id);
   return {
@@ -845,7 +1118,9 @@ export function getHomeWorks() {
       ...pick,
       num: String(i + 1).padStart(2, '0'),
       title: project.title,
-      images: pick.images.map((name) => project.images.find(({ src }) => src.endsWith(`/${name}.webp`))),
+      images: pick.images.map((name) =>
+        project.images.find(({ src }) => src.endsWith(`/${name}.webp`)),
+      ),
     };
   });
 }

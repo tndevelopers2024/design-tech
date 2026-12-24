@@ -32,6 +32,14 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/cri-pumps-banner.webp"
+      imagesrcset="/assets/images/640/cri-pumps-banner.webp 640w, /assets/images/800/cri-pumps-banner.webp 800w, /assets/images/1024/cri-pumps-banner.webp 1024w, /assets/images/1600/cri-pumps-banner.webp 1600w, /assets/images/cri-pumps-banner.webp 2880w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="/src/styles/main.css" />
     <link rel="stylesheet" href="/src/styles/pages.css" />
     <link rel="stylesheet" href="/src/styles/mobile.css" />
@@ -48,15 +56,16 @@
     />
     <meta
       property="og:description"
-      content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991. Explore the St. Joseph’s Chapel 3D walkthrough."
+      content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991. See completed hospitals, homes, factories and chapels."
     />
     <meta property="og:url" content="https://designtechchennai.com/" />
-    <meta property="og:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta property="og:image" content="https://designtechchennai.com/assets/og/home.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: Architecture, interiors and turnkey delivery since 1991."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -65,12 +74,12 @@
     />
     <meta
       name="twitter:description"
-      content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991. Explore the St. Joseph’s Chapel 3D walkthrough."
+      content="Architecture, interior design, and turnkey project management across South India and New Delhi since 1991. See completed hospitals, homes, factories and chapels."
     />
-    <meta name="twitter:image" content="https://designtechchennai.com/assets/og-image.jpg" />
+    <meta name="twitter:image" content="https://designtechchennai.com/assets/og/home.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Dusk view of the Aranya House concept by Design Tech across its reflecting pool"
+      content="Design Tech: Architecture, interiors and turnkey delivery since 1991."
     />
     <script type="application/ld+json">
       {
@@ -82,7 +91,7 @@
             "name": "Design Tech",
             "url": "https://designtechchennai.com/",
             "logo": "https://designtechchennai.com/assets/design-tech-logo.jpg",
-            "image": "https://designtechchennai.com/assets/og-image.jpg",
+            "image": "https://designtechchennai.com/assets/og/home.jpg",
             "foundingDate": "1991",
             "email": "designtechennai@gmail.com",
             "telephone": "+91-44-4201-0687",
@@ -130,58 +139,10 @@
         ]
       }
     </script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-      }
-    </script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-      integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-      defer
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
-      integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-      defer
-    ></script>
     <!-- @end:head -->
   </head>
 
   <body class="page-home">
-    <canvas id="gl"></canvas>
-    <div class="veil"></div>
-    <div class="scene-loader" id="sceneLoader" role="status">
-      <span class="scene-loader-ring"></span>
-      <svg class="logo scene-loader-logo" viewBox="0 0 517 517" aria-hidden="true">
-        <path
-          class="lk"
-          fill-rule="evenodd"
-          d="M264 0H386V128H517V250H389V517H0V128H264Z M127 254H264V391H127Z"
-        />
-        <path class="lr" d="M389 250H517L389 517Z" />
-      </svg>
-      <span class="scene-loader-word"
-        ><span class="sr-only">Loading, please wait</span
-        ><span class="scene-loader-letters" aria-hidden="true"
-          ><i style="--i: 0">L</i><i style="--i: 1">o</i><i style="--i: 2">a</i
-          ><i style="--i: 3">d</i><i style="--i: 4">i</i><i style="--i: 5">n</i
-          ><i style="--i: 6">g</i><i style="--i: 7">,</i><i style="--i: 8">&nbsp;</i
-          ><i style="--i: 9">p</i><i style="--i: 10">l</i><i style="--i: 11">e</i
-          ><i style="--i: 12">a</i><i style="--i: 13">s</i><i style="--i: 14">e</i
-          ><i style="--i: 15">&nbsp;</i><i style="--i: 16">w</i><i style="--i: 17">a</i
-          ><i style="--i: 18">i</i><i style="--i: 19">t</i></span
-        ></span
-      >
-    </div>
-
     <!-- @generated:header -->
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="nav nav-transparent" id="nav" data-nav-solid-at="studio">
@@ -221,113 +182,43 @@
     <!-- @end:header -->
 
     <main id="main" tabindex="-1">
-      <div class="hud" id="hud">
-        <div class="rail">
-          <div class="track"><i id="rail"></i></div>
-          <div class="ticks">
-            <span data-c="0">Exterior</span>
-            <span data-c="1">Grotto</span>
-            <span data-c="2">Interior</span>
-            <span data-c="3">Overview</span>
-          </div>
-        </div>
-      </div>
-
-      <section class="sec page-hero home-hero" aria-labelledby="homeHeroTitle">
-        <div class="wrap">
-          <div class="hero-banner">
-            <div class="hero-banner-copy">
-              <div class="hero-crumb">Est. 1991 · 35 Years · New Delhi → Chennai</div>
-              <!-- Shown only when the 3D walkthrough cannot run; the walkthrough caption holds the page's <h1>. -->
-              <p class="h1 page-hero-title" id="homeHeroTitle" role="heading" aria-level="1">
-                Building your<br /><i>dreams</i> into reality.
-              </p>
-              <p class="lead page-hero-lead">Architecture · Interior Design · Project Management</p>
-              <div class="hero-actions">
-                <a class="hero-btn hero-btn-primary" href="/portfolio">View Portfolio</a>
-                <a class="hero-btn hero-btn-secondary" href="#studio">About the Studio</a>
-              </div>
-            </div>
-            <div class="hero-banner-media">
-              <!-- Lazy on purpose: this fallback image is hidden while the 3D walkthrough runs. -->
-              <img
-                src="/assets/images/st-joseph-1.webp"
-                width="1600"
-                height="900"
-                alt="St. Joseph’s Chapel in Chengalpet, its three white parabolic arches beside the grotto"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="caps" id="caps">
-        <div class="cap hero" data-k="0">
-          <div class="eb">Design Tech</div>
-          <h1>Ideas into reality</h1>
-          <p>
-            Architecture, interiors, and turnkey delivery.<br />We see each project from concept to
+      <section class="home-banner" aria-labelledby="homeHeroTitle">
+        <!-- @generated:hero-image -->
+        <img
+          src="/assets/images/cri-pumps-banner.webp"
+          srcset="
+            /assets/images/640/cri-pumps-banner.webp   640w,
+            /assets/images/800/cri-pumps-banner.webp   800w,
+            /assets/images/1024/cri-pumps-banner.webp 1024w,
+            /assets/images/1600/cri-pumps-banner.webp 1600w,
+            /assets/images/cri-pumps-banner.webp      2880w
+          "
+          sizes="100vw"
+          width="2880"
+          height="2136"
+          alt="CRI Pumps factory building at Chinnavedampatti, Coimbatore, with terracotta louvres and a pitched roof"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <!-- @end:hero-image -->
+        <div class="home-banner-copy">
+          <p class="home-banner-crumb">Est. 1991 · New Delhi → Chennai</p>
+          <h1 id="homeHeroTitle">Ideas into reality</h1>
+          <p class="home-banner-lead">
+            Architecture, interiors, and turnkey delivery. We see each project from concept to
             completion.
           </p>
           <div class="hero-actions">
             <a class="hero-btn hero-btn-primary" href="/portfolio">View Portfolio</a>
+            <a class="hero-btn hero-btn-secondary" href="/projects/st-joseph"
+              >Explore a chapel in 3D</a
+            >
           </div>
         </div>
-        <div class="cap" data-k="1">
-          <div class="eb">St. Joseph’s Chapel</div>
-          <h2>An ark of refuge</h2>
-          <p>
-            The chapel and grotto are drawn from Noah’s Ark,<br />a symbol of safety and salvation.
-          </p>
-        </div>
-        <div class="cap right" data-k="2">
-          <div class="eb">The grotto</div>
-          <h2>On the water</h2>
-          <p>
-            The smallest curve shelters the grotto,<br />set on water like the ark on the flood.
-          </p>
-        </div>
-        <div class="cap" data-k="3">
-          <div class="eb">Form</div>
-          <h2>Three curves</h2>
-          <p>
-            Three parabolic curves rise at different heights:<br />the outer shell, the entrance and
-            the grotto.
-          </p>
-        </div>
-        <div class="cap" data-k="4">
-          <div class="eb">Entrance</div>
-          <h2>The only way in</h2>
-          <p>The second curve frames the glass entrance,<br />the single way into the chapel.</p>
-        </div>
-        <div class="cap" data-k="6">
-          <div class="eb">Interior</div>
-          <h2>Coloured light</h2>
-          <p>
-            Pointed windows line both sides of the shell.<br />Their glass fills the nave with warm
-            light.
-          </p>
-        </div>
-        <div class="cap" data-k="8">
-          <div class="eb">Altar</div>
-          <h2>A quiet conversation</h2>
-          <p>Designed for one-to-one prayer<br />rather than for large gatherings.</p>
-        </div>
-        <div class="cap right" data-k="9">
-          <div class="eb">The vault</div>
-          <h2>One curve overhead</h2>
-          <p>The parabolic shell is both wall and roof,<br />rising in a single sweep.</p>
-        </div>
-        <div class="cap finale" data-k="13">
-          <div class="eb">Chengalpet · Completed 2016</div>
-          <h2>St. Joseph’s Chapel</h2>
-          <p>A 1,975 sq ft chapel and grotto<br />within the St. Joseph’s Church complex.</p>
-        </div>
-      </div>
-
-      <div id="story"></div>
+        <a class="home-banner-credit" href="/projects/cri-pumps-factory-chinnavedampatti"
+          >CRI Pumps Factory, Coimbatore</a
+        >
+      </section>
 
       <section class="sec studio studio-home" id="studio" aria-labelledby="studioTitle">
         <div class="wrap">
@@ -394,15 +285,17 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-architecture-premium.webp"
+                  src="/assets/images/h-house-2.webp"
                   srcset="
-                    /assets/images/640/service-architecture-premium.webp  640w,
-                    /assets/images/service-architecture-premium.webp     1024w
+                    /assets/images/640/h-house-2.webp   640w,
+                    /assets/images/800/h-house-2.webp   800w,
+                    /assets/images/1024/h-house-2.webp 1024w,
+                    /assets/images/h-house-2.webp      1600w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="South Indian courtyard residence with a limestone roof and teak screen mirrored in a still pool at golden hour"
+                  width="1600"
+                  height="1200"
+                  alt="Stone entrance of H-House under a steep pitched roof"
                   loading="lazy"
                   decoding="async"
                 />
@@ -416,15 +309,17 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-interiors-premium.webp"
+                  src="/assets/images/h-house-5.webp"
                   srcset="
-                    /assets/images/640/service-interiors-premium.webp  640w,
-                    /assets/images/service-interiors-premium.webp     1024w
+                    /assets/images/640/h-house-5.webp   640w,
+                    /assets/images/800/h-house-5.webp   800w,
+                    /assets/images/1024/h-house-5.webp 1024w,
+                    /assets/images/h-house-5.webp      1600w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="Double-height living room with teak panelling, a stone sculpture in a lit niche and an ivory sofa"
+                  width="1600"
+                  height="1200"
+                  alt="Open-to-sky bathroom at H-House with a slate wall and a tree"
                   loading="lazy"
                   decoding="async"
                 />
@@ -438,15 +333,16 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-pm-premium.webp"
+                  src="/assets/images/service-project-management-site.webp"
                   srcset="
-                    /assets/images/640/service-pm-premium.webp  640w,
-                    /assets/images/service-pm-premium.webp     1024w
+                    /assets/images/640/service-project-management-site.webp 640w,
+                    /assets/images/800/service-project-management-site.webp 800w,
+                    /assets/images/service-project-management-site.webp     960w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="Two architects in white hard hats reviewing a drawing and a tablet on a construction site"
+                  width="960"
+                  height="960"
+                  alt="Design review on site beside a hospital CT scan area under refurbishment"
                   loading="lazy"
                   decoding="async"
                 />
@@ -460,15 +356,17 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-construction-premium.webp"
+                  src="/assets/images/service-construction-site.webp"
                   srcset="
-                    /assets/images/640/service-construction-premium.webp  640w,
-                    /assets/images/service-construction-premium.webp     1024w
+                    /assets/images/640/service-construction-site.webp   640w,
+                    /assets/images/800/service-construction-site.webp   800w,
+                    /assets/images/1024/service-construction-site.webp 1024w,
+                    /assets/images/service-construction-site.webp      1600w
                   "
                   sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="Tall concrete columns and brick lattice walls going up under a timber ceiling, with a mason at work"
+                  width="1600"
+                  height="1600"
+                  alt="Workers fixing formwork and reinforcement on an upper floor under a crane"
                   loading="lazy"
                   decoding="async"
                 />
@@ -482,15 +380,10 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-renovation-premium.webp"
-                  srcset="
-                    /assets/images/640/service-renovation-premium.webp  640w,
-                    /assets/images/service-renovation-premium.webp     1024w
-                  "
-                  sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="Restored Chettinad veranda with carved teak pillars, patterned floor tiles and a brass bowl of flowers"
+                  src="/assets/images/service-renovation-site.webp"
+                  width="720"
+                  height="720"
+                  alt="New concrete frame and steel canopy being added to an existing building"
                   loading="lazy"
                   decoding="async"
                 />
@@ -504,15 +397,10 @@
             <article class="sitem">
               <figure class="sitem-media">
                 <img
-                  src="/assets/images/service-consultancy-premium.webp"
-                  srcset="
-                    /assets/images/640/service-consultancy-premium.webp  640w,
-                    /assets/images/service-consultancy-premium.webp     1024w
-                  "
-                  sizes="(max-width: 600px) 85vw, 420px"
-                  width="1024"
-                  height="1280"
-                  alt="Two designers pointing out details on a scale model beside material samples and drawings"
+                  src="/assets/images/service-consultancy-codissia.webp"
+                  width="720"
+                  height="720"
+                  alt="Hall B entrance of the CODISSIA Trade Fair Complex in Coimbatore"
                   loading="lazy"
                   decoding="async"
                 />
@@ -591,7 +479,7 @@
         <div class="wrap">
           <div class="clients-head">
             <div class="label rv">Trusted By</div>
-            <h2 class="h1 rv" id="clientsTitle">Our clients</h2>
+            <h2 class="h1 rv" id="clientsTitle">A few of our clients</h2>
             <p class="lead rv">
               Industrial leaders, institutions, healthcare providers and commercial enterprises we
               have partnered with across India.
@@ -601,7 +489,7 @@
             <ul class="clients-grid">
               <li class="client-card">
                 <img
-                  src="/assets/clients/cri-pumps.gif"
+                  src="/assets/clients/cri-pumps.webp"
                   alt="C.R.I. Pumps"
                   width="270"
                   height="67"
@@ -611,7 +499,7 @@
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/sakthi-masala.png"
+                  src="/assets/clients/sakthi-masala.webp"
                   alt="Qualfis Industries (Sakthi Masala)"
                   width="166"
                   height="110"
@@ -621,40 +509,40 @@
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/codissia.png"
+                  src="/assets/clients/codissia.webp"
                   alt="CODISSIA"
-                  width="695"
-                  height="179"
+                  width="600"
+                  height="155"
                   loading="lazy"
                   decoding="async"
                 />
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/suguna-chicken.png"
+                  src="/assets/clients/suguna-chicken.webp"
                   alt="Suguna Chicken"
-                  width="2000"
-                  height="912"
+                  width="526"
+                  height="240"
                   loading="lazy"
                   decoding="async"
                 />
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/veltech-institutions.png"
+                  src="/assets/clients/veltech-institutions.webp"
                   alt="Veltech Institutions"
-                  width="1189"
-                  height="455"
+                  width="600"
+                  height="230"
                   loading="lazy"
                   decoding="async"
                 />
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/tagore-institutions.png"
+                  src="/assets/clients/tagore-institutions.webp"
                   alt="Tagore Institutions"
-                  width="2772"
-                  height="500"
+                  width="600"
+                  height="108"
                   loading="lazy"
                   decoding="async"
                 />
@@ -671,17 +559,17 @@
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/kamakshi-hospital.png"
+                  src="/assets/clients/kamakshi-hospital.webp"
                   alt="Dr. Kamakshi Memorial Hospital"
-                  width="1102"
-                  height="248"
+                  width="600"
+                  height="135"
                   loading="lazy"
                   decoding="async"
                 />
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/chennai-meenakshi-hospital.png"
+                  src="/assets/clients/chennai-meenakshi-hospital.webp"
                   alt="Chennai Meenakshi Multispeciality Hospital"
                   width="350"
                   height="130"
@@ -691,10 +579,10 @@
               </li>
               <li class="client-card">
                 <img
-                  src="/assets/clients/essvee-daikin.jpg"
+                  src="/assets/clients/essvee-daikin.webp"
                   alt="Essvee Daikin"
-                  width="2559"
-                  height="907"
+                  width="600"
+                  height="213"
                   loading="lazy"
                   decoding="async"
                 />
@@ -747,445 +635,470 @@
 
         <div class="wrap home-works">
           <!-- @generated:case-studies-home -->
-          <div class="showcase rv" data-showcase>
-            <ul class="sw-list">
-              <li class="sw-item is-on">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="true"
-                    aria-controls="sw-codissia"
-                  >
-                    <span class="sw-num" aria-hidden="true">01</span
-                    ><span>CODISSIA Trade Fair Complex</span>
-                  </button>
-                </h3>
-              </li>
-              <li class="sw-item">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="false"
-                    aria-controls="sw-kamakshi"
-                  >
-                    <span class="sw-num" aria-hidden="true">02</span
-                    ><span>Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span>
-                  </button>
-                </h3>
-              </li>
-              <li class="sw-item">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="false"
-                    aria-controls="sw-greenwood-residence"
-                  >
-                    <span class="sw-num" aria-hidden="true">03</span
-                    ><span>Greenwood Residence</span>
-                  </button>
-                </h3>
-              </li>
-              <li class="sw-item">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="false"
-                    aria-controls="sw-st-joseph"
-                  >
-                    <span class="sw-num" aria-hidden="true">04</span
-                    ><span>St. Joseph’s Chapel &amp; Grotto</span>
-                  </button>
-                </h3>
-              </li>
-              <li class="sw-item">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="false"
-                    aria-controls="sw-cri-pumps-factory-chinnavedampatti"
-                  >
-                    <span class="sw-num" aria-hidden="true">05</span
-                    ><span>CRI Pumps Factory Building</span>
-                  </button>
-                </h3>
-              </li>
-              <li class="sw-item">
-                <h3>
-                  <button
-                    class="sw-name"
-                    type="button"
-                    aria-pressed="false"
-                    aria-controls="sw-madipakkam-courtyard"
-                  >
-                    <span class="sw-num" aria-hidden="true">06</span
-                    ><span>Courtyard Residence &amp; Coimbatore Homes</span>
-                  </button>
-                </h3>
-              </li>
-            </ul>
-            <div class="sw-stages">
-              <div class="sw-stage is-on" id="sw-codissia">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/codissia-trade-fair-pyramid-entrance.webp"
-                      srcset="
-                        /assets/images/640/codissia-trade-fair-pyramid-entrance.webp  640w,
-                        /assets/images/codissia-trade-fair-pyramid-entrance.webp     1080w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1080"
-                      height="566"
-                      class="focus-0-50"
-                      alt="Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/codissia-trade-fair-hall-a.webp"
-                      srcset="
-                        /assets/images/640/codissia-trade-fair-hall-a.webp  640w,
-                        /assets/images/codissia-trade-fair-hall-a.webp     1080w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1080"
-                      height="566"
-                      class="focus-0-50"
-                      alt="Exterior photograph of Hall A viewed from the landscaped pedestrian approach"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a class="sw-open" href="/projects/codissia" tabindex="-1" aria-hidden="true"></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only"
-                      >Show the other photo of CODISSIA Trade Fair Complex large</span
+          <div class="sw-track" data-showcase-track>
+            <div class="showcase rv" data-showcase>
+              <ul class="sw-list">
+                <li class="sw-item is-on">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="true"
+                      aria-controls="sw-codissia"
                     >
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">CODISSIA Trade Fair Complex</p>
-                  <p class="sw-facts">
-                    Convention &amp; exhibition<br />Coimbatore, Tamil Nadu<br />Completed Phase I,
-                    2000
-                  </p>
-                  <p>A pillar-free exhibition hall, entered in the Limca Book of Records.</p>
-                  <a class="firm-link" href="/projects/codissia"
-                    >View project<span class="sr-only">: CODISSIA Trade Fair Complex</span>
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="sw-stage" id="sw-kamakshi">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/kamakshi-exterior-night.webp"
-                      srcset="
-                        /assets/images/640/kamakshi-exterior-night.webp   640w,
-                        /assets/images/1024/kamakshi-exterior-night.webp 1024w,
-                        /assets/images/kamakshi-exterior-night.webp      1440w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1440"
-                      height="980"
-                      alt="Night photograph of the hospital showing the illuminated façade"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/kamakshi-exterior-day.webp"
-                      srcset="
-                        /assets/images/640/kamakshi-exterior-day.webp   640w,
-                        /assets/images/1024/kamakshi-exterior-day.webp 1024w,
-                        /assets/images/kamakshi-exterior-day.webp      1440w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1440"
-                      height="800"
-                      class="focus-25-50"
-                      alt="Daytime photograph of the completed hospital frontage in Pallikaranai"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a class="sw-open" href="/projects/kamakshi" tabindex="-1" aria-hidden="true"></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only"
-                      >Show the other photo of Dr. Kamakshi Memorial Hospital (Phase I &amp; II)
-                      large</span
+                      <span class="sw-num" aria-hidden="true">01</span
+                      ><span>CODISSIA Trade Fair Complex</span>
+                    </button>
+                  </h3>
+                </li>
+                <li class="sw-item">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="sw-kamakshi"
                     >
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</p>
-                  <p class="sw-facts">
-                    Super-speciality hospital<br />Pallikaranai, Chennai<br />Completed Phase I,
-                    2013
-                  </p>
-                  <p>
-                    A 140-bed first phase, with a 430-bed expansion designed around a daylit
-                    courtyard.
-                  </p>
-                  <a class="firm-link" href="/projects/kamakshi"
-                    >View project<span class="sr-only"
-                      >: Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span
+                      <span class="sw-num" aria-hidden="true">02</span
+                      ><span>Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span>
+                    </button>
+                  </h3>
+                </li>
+                <li class="sw-item">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="sw-greenwood-residence"
                     >
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="sw-stage" id="sw-greenwood-residence">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/greenwood-residence-completed-front.webp"
-                      srcset="
-                        /assets/images/640/greenwood-residence-completed-front.webp  640w,
-                        /assets/images/greenwood-residence-completed-front.webp     1003w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1003"
-                      height="978"
-                      class="focus-center-66"
-                      alt="Front photograph of the completed residence showing its terraces and brick-panelled façade"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/greenwood-residence-completed-oblique.webp"
-                      srcset="
-                        /assets/images/640/greenwood-residence-completed-oblique.webp  640w,
-                        /assets/images/greenwood-residence-completed-oblique.webp     1003w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1003"
-                      height="978"
-                      class="focus-center-22"
-                      alt="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a
-                    class="sw-open"
-                    href="/projects/greenwood-residence"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  ></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only">Show the other photo of Greenwood Residence large</span>
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">Greenwood Residence</p>
-                  <p class="sw-facts">
-                    Private residence<br />Navalur, Chennai<br />Completed 2014
-                  </p>
-                  <p>Crisp white volumes with exposed brick and shaded balconies.</p>
-                  <a class="firm-link" href="/projects/greenwood-residence"
-                    >View project<span class="sr-only">: Greenwood Residence</span>
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="sw-stage" id="sw-st-joseph">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/st-joseph-1.webp"
-                      srcset="
-                        /assets/images/640/st-joseph-1.webp   640w,
-                        /assets/images/1024/st-joseph-1.webp 1024w,
-                        /assets/images/st-joseph-1.webp      1600w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1600"
-                      height="900"
-                      alt="St. Joseph’s Chapel with its curved white arches, water feature and railed walkway"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/st-joseph-3.webp"
-                      srcset="
-                        /assets/images/640/st-joseph-3.webp   640w,
-                        /assets/images/1024/st-joseph-3.webp 1024w,
-                        /assets/images/st-joseph-3.webp      1600w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1600"
-                      height="1200"
-                      alt="Interior and exterior photographs of St. Joseph’s Chapel"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a
-                    class="sw-open"
-                    href="/projects/st-joseph"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  ></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only"
-                      >Show the other photo of St. Joseph’s Chapel &amp; Grotto large</span
+                      <span class="sw-num" aria-hidden="true">03</span
+                      ><span>Greenwood Residence</span>
+                    </button>
+                  </h3>
+                </li>
+                <li class="sw-item">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="sw-st-joseph"
                     >
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">St. Joseph’s Chapel &amp; Grotto</p>
-                  <p class="sw-facts">
-                    Sacred architecture<br />Chengalpet, Tamil Nadu<br />Completed January 2016
-                  </p>
-                  <p>
-                    Three nested concrete arches shelter the chapel entrance and a grotto above
-                    cascading water.
-                  </p>
-                  <a class="firm-link" href="/projects/st-joseph"
-                    >View project<span class="sr-only">: St. Joseph’s Chapel &amp; Grotto</span>
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="sw-stage" id="sw-cri-pumps-factory-chinnavedampatti">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/cri-pumps-exterior.webp"
-                      srcset="
-                        /assets/images/640/cri-pumps-exterior.webp   640w,
-                        /assets/images/1024/cri-pumps-exterior.webp 1024w,
-                        /assets/images/cri-pumps-exterior.webp      1440w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1440"
-                      height="1440"
-                      class="focus-center-5"
-                      alt="Exterior view of the factory with a truck approach and landscaped frontage"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/cri-pumps-construction.webp"
-                      srcset="
-                        /assets/images/640/cri-pumps-construction.webp   640w,
-                        /assets/images/1024/cri-pumps-construction.webp 1024w,
-                        /assets/images/cri-pumps-construction.webp      1440w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1440"
-                      height="1440"
-                      alt="Entrance sketch and site photographs showing the factory frontage and service drive"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a
-                    class="sw-open"
-                    href="/projects/cri-pumps-factory-chinnavedampatti"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  ></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only"
-                      >Show the other photo of CRI Pumps Factory Building large</span
+                      <span class="sw-num" aria-hidden="true">04</span
+                      ><span>St. Joseph’s Chapel &amp; Grotto</span>
+                    </button>
+                  </h3>
+                </li>
+                <li class="sw-item">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="sw-cri-pumps-factory-chinnavedampatti"
                     >
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">CRI Pumps Factory Building</p>
-                  <p class="sw-facts">
-                    Industrial factory<br />Chinnavedampatti, Coimbatore<br />Completed February
-                    2006
-                  </p>
-                  <p>
-                    Service drives connect dedicated machine shops with areas for storage and
-                    dispatch.
-                  </p>
-                  <a class="firm-link" href="/projects/cri-pumps-factory-chinnavedampatti"
-                    >View project<span class="sr-only">: CRI Pumps Factory Building</span>
-                    <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </div>
-              <div class="sw-stage" id="sw-madipakkam-courtyard">
-                <div class="sw-frame">
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/madipakkam-courtyard-1.webp"
-                      srcset="
-                        /assets/images/640/madipakkam-courtyard-1.webp   640w,
-                        /assets/images/1024/madipakkam-courtyard-1.webp 1024w,
-                        /assets/images/madipakkam-courtyard-1.webp      1600w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1600"
-                      height="720"
-                      alt="Residential courtyard garden with a lit shrine and stepping stones at dusk"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <figure class="sw-photo">
-                    <img
-                      src="/assets/images/madipakkam-courtyard-3.webp"
-                      srcset="
-                        /assets/images/640/madipakkam-courtyard-3.webp   640w,
-                        /assets/images/1024/madipakkam-courtyard-3.webp 1024w,
-                        /assets/images/madipakkam-courtyard-3.webp      1600w
-                      "
-                      sizes="(max-width: 820px) 100vw, 62vw"
-                      width="1600"
-                      height="1056"
-                      alt="White two-storey residence with a cantilevered car porch"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <a
-                    class="sw-open"
-                    href="/projects/madipakkam-courtyard"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  ></a>
-                  <button class="sw-swap" type="button" aria-pressed="false">
-                    <span class="sr-only"
-                      >Show the other photo of Courtyard Residence &amp; Coimbatore Homes
-                      large</span
+                      <span class="sw-num" aria-hidden="true">05</span
+                      ><span>CRI Pumps Factory Building</span>
+                    </button>
+                  </h3>
+                </li>
+                <li class="sw-item">
+                  <h3>
+                    <button
+                      class="sw-name"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="sw-madipakkam-courtyard"
                     >
-                  </button>
-                </div>
-                <div class="sw-card">
-                  <p class="sw-card-title">Courtyard Residence &amp; Coimbatore Homes</p>
-                  <p class="sw-facts">
-                    Private residences<br />Madipakkam, Chennai &amp; Coimbatore<br />Completed 2024
-                  </p>
-                  <p>
-                    A climate-responsive courtyard home in Madipakkam, alongside private homes and
-                    renovations in Coimbatore.
-                  </p>
-                  <a class="firm-link" href="/projects/madipakkam-courtyard"
-                    >View project<span class="sr-only"
-                      >: Courtyard Residence &amp; Coimbatore Homes</span
+                      <span class="sw-num" aria-hidden="true">06</span
+                      ><span>Courtyard Residence &amp; Coimbatore Homes</span>
+                    </button>
+                  </h3>
+                </li>
+              </ul>
+              <div class="sw-stages">
+                <div class="sw-stage is-on" id="sw-codissia">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/codissia-trade-fair-pyramid-entrance.webp"
+                        srcset="
+                          /assets/images/640/codissia-trade-fair-pyramid-entrance.webp  640w,
+                          /assets/images/800/codissia-trade-fair-pyramid-entrance.webp  800w,
+                          /assets/images/codissia-trade-fair-pyramid-entrance.webp     1080w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1080"
+                        height="566"
+                        class="focus-0-50"
+                        alt="Exterior photograph showing the pyramidal entrance, stepped approach and landscaped banks"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/codissia-trade-fair-hall-a.webp"
+                        srcset="
+                          /assets/images/640/codissia-trade-fair-hall-a.webp  640w,
+                          /assets/images/800/codissia-trade-fair-hall-a.webp  800w,
+                          /assets/images/codissia-trade-fair-hall-a.webp     1080w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1080"
+                        height="566"
+                        class="focus-0-50"
+                        alt="Exterior photograph of Hall A viewed from the landscaped pedestrian approach"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/codissia"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only"
+                        >Show the other photo of CODISSIA Trade Fair Complex large</span
+                      >
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">CODISSIA Trade Fair Complex</p>
+                    <p class="sw-facts">
+                      Convention &amp; exhibition<br />Coimbatore, Tamil Nadu<br />Completed Phase
+                      I, 2000
+                    </p>
+                    <p>A pillar-free exhibition hall, entered in the Limca Book of Records.</p>
+                    <a class="firm-link" href="/projects/codissia"
+                      >View project<span class="sr-only">: CODISSIA Trade Fair Complex</span>
+                      <span aria-hidden="true">→</span></a
                     >
-                    <span aria-hidden="true">→</span></a
-                  >
+                  </div>
+                </div>
+                <div class="sw-stage" id="sw-kamakshi">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/kamakshi-exterior-night.webp"
+                        srcset="
+                          /assets/images/640/kamakshi-exterior-night.webp   640w,
+                          /assets/images/800/kamakshi-exterior-night.webp   800w,
+                          /assets/images/1024/kamakshi-exterior-night.webp 1024w,
+                          /assets/images/kamakshi-exterior-night.webp      1440w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1440"
+                        height="980"
+                        alt="Night photograph of the hospital showing the illuminated façade"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/kamakshi-exterior-day.webp"
+                        srcset="
+                          /assets/images/640/kamakshi-exterior-day.webp   640w,
+                          /assets/images/800/kamakshi-exterior-day.webp   800w,
+                          /assets/images/1024/kamakshi-exterior-day.webp 1024w,
+                          /assets/images/kamakshi-exterior-day.webp      1440w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1440"
+                        height="800"
+                        class="focus-25-50"
+                        alt="Daytime photograph of the completed hospital frontage in Pallikaranai"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/kamakshi"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only"
+                        >Show the other photo of Dr. Kamakshi Memorial Hospital (Phase I &amp; II)
+                        large</span
+                      >
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</p>
+                    <p class="sw-facts">
+                      Super-speciality hospital<br />Pallikaranai, Chennai<br />Completed Phase I,
+                      2013
+                    </p>
+                    <p>
+                      A 140-bed first phase, with a 430-bed expansion designed around a daylit
+                      courtyard.
+                    </p>
+                    <a class="firm-link" href="/projects/kamakshi"
+                      >View project<span class="sr-only"
+                        >: Dr. Kamakshi Memorial Hospital (Phase I &amp; II)</span
+                      >
+                      <span aria-hidden="true">→</span></a
+                    >
+                  </div>
+                </div>
+                <div class="sw-stage" id="sw-greenwood-residence">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/greenwood-residence-completed-front.webp"
+                        srcset="
+                          /assets/images/640/greenwood-residence-completed-front.webp  640w,
+                          /assets/images/800/greenwood-residence-completed-front.webp  800w,
+                          /assets/images/greenwood-residence-completed-front.webp     1003w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1003"
+                        height="978"
+                        class="focus-center-66"
+                        alt="Front photograph of the completed residence showing its terraces and brick-panelled façade"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/greenwood-residence-completed-oblique.webp"
+                        srcset="
+                          /assets/images/640/greenwood-residence-completed-oblique.webp  640w,
+                          /assets/images/800/greenwood-residence-completed-oblique.webp  800w,
+                          /assets/images/greenwood-residence-completed-oblique.webp     1003w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1003"
+                        height="978"
+                        class="focus-center-22"
+                        alt="Street-side photograph of the completed Greenwood Residence, with white walls and exposed brick behind a row of trees"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/greenwood-residence"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only">Show the other photo of Greenwood Residence large</span>
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">Greenwood Residence</p>
+                    <p class="sw-facts">
+                      Private residence<br />Navalur, Chennai<br />Completed 2014
+                    </p>
+                    <p>Crisp white volumes with exposed brick and shaded balconies.</p>
+                    <a class="firm-link" href="/projects/greenwood-residence"
+                      >View project<span class="sr-only">: Greenwood Residence</span>
+                      <span aria-hidden="true">→</span></a
+                    >
+                  </div>
+                </div>
+                <div class="sw-stage" id="sw-st-joseph">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/st-joseph-1.webp"
+                        srcset="
+                          /assets/images/640/st-joseph-1.webp   640w,
+                          /assets/images/800/st-joseph-1.webp   800w,
+                          /assets/images/1024/st-joseph-1.webp 1024w,
+                          /assets/images/st-joseph-1.webp      1600w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1600"
+                        height="900"
+                        alt="St. Joseph’s Chapel with its curved white arches, water feature and railed walkway"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/st-joseph-3.webp"
+                        srcset="
+                          /assets/images/640/st-joseph-3.webp   640w,
+                          /assets/images/800/st-joseph-3.webp   800w,
+                          /assets/images/1024/st-joseph-3.webp 1024w,
+                          /assets/images/st-joseph-3.webp      1600w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1600"
+                        height="1200"
+                        alt="Interior and exterior photographs of St. Joseph’s Chapel"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/st-joseph"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only"
+                        >Show the other photo of St. Joseph’s Chapel &amp; Grotto large</span
+                      >
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">St. Joseph’s Chapel &amp; Grotto</p>
+                    <p class="sw-facts">
+                      Sacred architecture<br />Chengalpet, Tamil Nadu<br />Completed January 2016
+                    </p>
+                    <p>
+                      Three nested concrete arches shelter the chapel entrance and a grotto above
+                      cascading water.
+                    </p>
+                    <a class="firm-link" href="/projects/st-joseph"
+                      >View project<span class="sr-only">: St. Joseph’s Chapel &amp; Grotto</span>
+                      <span aria-hidden="true">→</span></a
+                    >
+                  </div>
+                </div>
+                <div class="sw-stage" id="sw-cri-pumps-factory-chinnavedampatti">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/cri-pumps-exterior.webp"
+                        srcset="
+                          /assets/images/640/cri-pumps-exterior.webp   640w,
+                          /assets/images/800/cri-pumps-exterior.webp   800w,
+                          /assets/images/1024/cri-pumps-exterior.webp 1024w,
+                          /assets/images/cri-pumps-exterior.webp      1440w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1440"
+                        height="1440"
+                        class="focus-center-5"
+                        alt="Exterior view of the factory with a truck approach and landscaped frontage"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/cri-pumps-construction.webp"
+                        srcset="
+                          /assets/images/640/cri-pumps-construction.webp   640w,
+                          /assets/images/800/cri-pumps-construction.webp   800w,
+                          /assets/images/1024/cri-pumps-construction.webp 1024w,
+                          /assets/images/cri-pumps-construction.webp      1440w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1440"
+                        height="1440"
+                        alt="Entrance sketch and site photographs showing the factory frontage and service drive"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/cri-pumps-factory-chinnavedampatti"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only"
+                        >Show the other photo of CRI Pumps Factory Building large</span
+                      >
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">CRI Pumps Factory Building</p>
+                    <p class="sw-facts">
+                      Industrial factory<br />Chinnavedampatti, Coimbatore<br />Completed February
+                      2006
+                    </p>
+                    <p>
+                      Service drives connect dedicated machine shops with areas for storage and
+                      dispatch.
+                    </p>
+                    <a class="firm-link" href="/projects/cri-pumps-factory-chinnavedampatti"
+                      >View project<span class="sr-only">: CRI Pumps Factory Building</span>
+                      <span aria-hidden="true">→</span></a
+                    >
+                  </div>
+                </div>
+                <div class="sw-stage" id="sw-madipakkam-courtyard">
+                  <div class="sw-frame">
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/madipakkam-courtyard-1.webp"
+                        srcset="
+                          /assets/images/640/madipakkam-courtyard-1.webp   640w,
+                          /assets/images/800/madipakkam-courtyard-1.webp   800w,
+                          /assets/images/1024/madipakkam-courtyard-1.webp 1024w,
+                          /assets/images/madipakkam-courtyard-1.webp      1600w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1600"
+                        height="720"
+                        alt="Residential courtyard garden with a lit shrine and stepping stones at dusk"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <figure class="sw-photo">
+                      <img
+                        src="/assets/images/madipakkam-courtyard-3.webp"
+                        srcset="
+                          /assets/images/640/madipakkam-courtyard-3.webp   640w,
+                          /assets/images/800/madipakkam-courtyard-3.webp   800w,
+                          /assets/images/1024/madipakkam-courtyard-3.webp 1024w,
+                          /assets/images/madipakkam-courtyard-3.webp      1600w
+                        "
+                        sizes="(max-width: 820px) 100vw, 62vw"
+                        width="1600"
+                        height="1056"
+                        alt="White two-storey residence with a cantilevered car porch"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <a
+                      class="sw-open"
+                      href="/projects/madipakkam-courtyard"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    ></a>
+                    <button class="sw-swap" type="button" aria-pressed="false">
+                      <span class="sr-only"
+                        >Show the other photo of Courtyard Residence &amp; Coimbatore Homes
+                        large</span
+                      >
+                    </button>
+                  </div>
+                  <div class="sw-card">
+                    <p class="sw-card-title">Courtyard Residence &amp; Coimbatore Homes</p>
+                    <p class="sw-facts">
+                      Private residences<br />Madipakkam, Chennai &amp; Coimbatore<br />Completed
+                      2024
+                    </p>
+                    <p>
+                      A climate-responsive courtyard home in Madipakkam, alongside private homes and
+                      renovations in Coimbatore.
+                    </p>
+                    <a class="firm-link" href="/projects/madipakkam-courtyard"
+                      >View project<span class="sr-only"
+                        >: Courtyard Residence &amp; Coimbatore Homes</span
+                      >
+                      <span aria-hidden="true">→</span></a
+                    >
+                  </div>
                 </div>
               </div>
             </div>
@@ -1332,14 +1245,17 @@
             </form>
           </div>
           <div class="project-contact-details">
-            <div class="studio-map map-embed">
-              <iframe
-                src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
-                title="Map showing the Design Tech studio in Saidapet, Chennai"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div
+              class="studio-map map-embed"
+              data-map-src="https://www.google.com/maps?q=Srivari+Apartments+Saidapet+Chennai+600015&amp;output=embed"
+              data-map-title="Map showing the Design Tech studio in Saidapet, Chennai"
+            >
+              <div class="map-embed-placeholder">
+                <p>The map comes from Google Maps, which may set cookies when it loads.</p>
+                <button class="hero-btn hero-btn-secondary" type="button" data-map-load>
+                  Show the map
+                </button>
+              </div>
             </div>
             <div>
               <h3>Visit the Chennai studio</h3>
@@ -1391,7 +1307,7 @@
           <p class="footer-link-wrap">
             <a class="footer-accent" href="/contact">Contact our team</a>
           </p>
-          <div class="social-links footer-socials" aria-label="Social media">
+          <div class="social-links footer-socials" role="group" aria-label="Social media">
             <a
               class="social-link"
               href="https://www.instagram.com/designtech_chennai/"

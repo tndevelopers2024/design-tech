@@ -43,7 +43,10 @@ export function halfWidth(s) {
 
 /** Ridge height at s: rises towards the front, curving down to the ground at the rear tip. */
 export function ridge(s) {
-  return (REAR_HEIGHT + (FRONT_HEIGHT - REAR_HEIGHT) * s) * Math.sqrt(Math.max(0, 1 - Math.pow(1 - s, 7)));
+  return (
+    (REAR_HEIGHT + (FRONT_HEIGHT - REAR_HEIGHT) * s) *
+    Math.sqrt(Math.max(0, 1 - Math.pow(1 - s, 7)))
+  );
 }
 
 /** z of a vault point at s and height y (the front plane leans forward). */
@@ -110,7 +113,9 @@ export function inWindow(win, z, y) {
   const radius = win.width;
   const offset = radius - half;
   const dy = y - win.spring;
-  return Math.hypot(z - (win.z + offset), dy) <= radius && Math.hypot(z - (win.z - offset), dy) <= radius;
+  return (
+    Math.hypot(z - (win.z + offset), dy) <= radius && Math.hypot(z - (win.z - offset), dy) <= radius
+  );
 }
 
 /** Outline of a window, as [z, y] points from the left sill round to the right sill. */

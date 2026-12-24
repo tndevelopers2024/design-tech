@@ -7,6 +7,12 @@ import { projectPath } from '../../src/config/site.js';
 import { escapeHtml, lines } from './html.mjs';
 import { focusClass, imageAttrs } from './images.mjs';
 import { HERO_IMAGE_SIZES } from './pages.mjs';
+import {
+  WALKTHROUGH_PROJECT_ID,
+  WALKTHROUGH_START,
+  WALKTHROUGH_STATUS,
+  WALKTHROUGH_STORY,
+} from './walkthrough.mjs';
 
 const PRACTICE_DETAILS = {
   'Design Tech · Architecture': {
@@ -70,7 +76,9 @@ function cover(project) {
 }
 
 function definitionList(rows) {
-  return rows.map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('\n');
+  return rows
+    .map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`)
+    .join('\n');
 }
 
 function narrative(project) {
@@ -109,7 +117,10 @@ function specSheet(project) {
     <p class="lead">${e(practice.lead)}</p>
     <ul class="project-cap-list">
       ${practice.capabilities
-        .map((item, idx) => `<li><span>${String(idx + 1).padStart(2, '0')}</span><b>${e(item)}</b></li>`)
+        .map(
+          (item, idx) =>
+            `<li><span>${String(idx + 1).padStart(2, '0')}</span><b>${e(item)}</b></li>`,
+        )
         .join('\n')}
     </ul>
     <dl class="project-delivery-grid">
@@ -127,15 +138,16 @@ function actions(project) {
   const enquiryHref = `/contact?type=${encodeURIComponent(project.enquiryType)}&practice=${encodeURIComponent(project.practiceScope)}#enquiry`;
   return lines(
     `<a class="cta" href="${e(enquiryHref)}"><span>Enquire about a similar project</span></a>`,
-    project.id === 'aranya-house'
-      ? '<a class="cta cta-ghost" href="/"><span>Launch 3D Walkthrough</span></a>'
-      : '',
     `<a class="folio-link" href="/portfolio?cat=${encodeURIComponent(project.category)}#commissions">Browse this category</a>`,
   );
 }
 
 function pager(prev, next) {
-  const card = (entry, className, label) => `<a class="pager-card ${className}" href="${projectPath(entry.id)}">
+  const card = (
+    entry,
+    className,
+    label,
+  ) => `<a class="pager-card ${className}" href="${projectPath(entry.id)}">
     <span>${label}</span>
     <b>${e(entry.title)}</b>
     <em>${e(entry.location)}</em>
@@ -167,6 +179,7 @@ function viewer(project) {
 /** Main content of a project page (between the generated header and footer). */
 export function renderProjectMain({ project, prev, next, total }) {
   const hasImages = project.images.length > 0;
+  const walkthrough = project.id === WALKTHROUGH_PROJECT_ID;
   const dossier = [
     ['Index', `${project.indexLabel} / ${String(total).padStart(2, '0')}`],
     ['Typology', project.categoryLabel],
@@ -176,7 +189,8 @@ export function renderProjectMain({ project, prev, next, total }) {
   ];
 
   return `<main id="main" tabindex="-1">
-  <section class="sec page-hero project-hero">
+  ${walkthrough ? WALKTHROUGH_STORY : ''}
+  <section class="sec page-hero project-hero" id="projectIntro">
     <div class="wrap">
       <div class="hero-banner">
         <div class="hero-banner-copy">
@@ -189,14 +203,16 @@ export function renderProjectMain({ project, prev, next, total }) {
           <p class="project-place">${e(project.location)}</p>
           <p class="lead page-hero-lead">${e(project.summary)}</p>
           <div class="hero-actions">
-            <a class="hero-btn hero-btn-primary" href="${hasImages ? '#projectGallery' : '#projectDetailsTitle'}">${
+            ${walkthrough ? WALKTHROUGH_START : ''}
+            <a class="hero-btn ${walkthrough ? 'hero-btn-secondary' : 'hero-btn-primary'}" href="${hasImages ? '#projectGallery' : '#projectDetailsTitle'}">${
               hasImages ? 'Explore the gallery' : 'View project details'
             } <span aria-hidden="true">↓</span></a>
           </div>
+          ${walkthrough ? WALKTHROUGH_STATUS : ''}
         </div>
         ${cover(project)}
       </div>
-      <dl class="project-facts-strip" aria-label="Project specifications">
+      <dl class="project-facts-strip">
         ${definitionList(project.facts.map((fact) => [fact.label, fact.value]))}
       </dl>
     </div>

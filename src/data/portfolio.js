@@ -1,13 +1,13 @@
 export const ARCHITECTURAL_PLATES = [
   {
-    src: '/assets/images/plate-pavilion.webp',
-    caption: 'Studio vision piece',
-    line: 'A pavilion of stone, concrete and light',
+    src: '/assets/images/madipakkam-courtyard-1.webp',
+    caption: 'Courtyard Residence, Madipakkam',
+    line: 'A garden court of stone, water and light',
   },
 ];
 
 /**
- * Completed buildings shown below the homepage walkthrough, in order. `image` is a photo of that project in
+ * Completed buildings shown below the homepage banner, in order. `image` is a photo of that project in
  * assets/images; `title` and `location` override the project's own when set. To swap a
  * photo or a building, edit this list and run `npm run generate`.
  */
@@ -24,25 +24,45 @@ export const HOME_SLIDES = [
 ];
 
 export const TYPOLOGIES = [
-  ['Independent Houses', 'Custom villas and courtyard residences crafted for climate and terrain.', 'Residential'],
-  ['Convention & Exhibition', 'Column-free exhibition halls and large-span convention complexes.', 'Civic · Commercial'],
+  [
+    'Independent Houses',
+    'Custom villas and courtyard residences crafted for climate and terrain.',
+    'Residential',
+  ],
+  [
+    'Convention & Exhibition',
+    'Column-free exhibition halls and large-span convention complexes.',
+    'Civic · Commercial',
+  ],
   ['Auditoria', 'Performance and assembly halls tuned for acoustics and sightlines.', 'Cultural'],
   ['Indoor Stadium', 'Long-span athletic arenas and spectator facilities.', 'Sport'],
-  ['Schools & Colleges', 'Institutional buildings and cohesive campus master plans.', 'Institutional'],
-  ['Churches & Temples', 'Sacred spaces shaped by natural light, water, and acoustics.', 'Religious'],
-  ['Hospitals', 'Super-speciality hospitals designed for daylight and clinical flow.', 'Healthcare'],
-  ['Commercial & Industrial', 'Offices, factories, and turnkey workplaces built for efficiency.', 'Workplace · Industrial'],
+  [
+    'Schools & Colleges',
+    'Institutional buildings and cohesive campus master plans.',
+    'Institutional',
+  ],
+  [
+    'Churches & Temples',
+    'Sacred spaces shaped by natural light, water, and acoustics.',
+    'Religious',
+  ],
+  [
+    'Hospitals',
+    'Super-speciality hospitals designed for daylight and clinical flow.',
+    'Healthcare',
+  ],
+  [
+    'Commercial & Industrial',
+    'Offices, factories, and turnkey workplaces built for efficiency.',
+    'Workplace · Industrial',
+  ],
   ['Crematorium', 'Civic sanctuaries composed with landscape restraint and ventilation.', 'Civic'],
-  ['Product & Master Plans', 'From 1:1 bespoke furniture detailing to 53-acre campus plans.', 'Object · Masterplan'],
+  [
+    'Product & Master Plans',
+    'From 1:1 bespoke furniture detailing to 53-acre campus plans.',
+    'Object · Masterplan',
+  ],
 ];
 
 /** Practice options in the enquiry form ("Not sure" lets the studio decide). */
 export const PRACTICE_SCOPES = ['Architecture', 'Interiors', 'Commercial', 'Not sure'];
-
-/** Walkthrough chapters: scroll position (camera key), number and name shown in the rail. */
-export const CHAPTERS = [
-  [0, '01', 'Exterior'],
-  [5.5, '02', 'Interior'],
-  [10.5, '03', 'Upper Suite'],
-  [14.5, '04', 'Overview'],
-];

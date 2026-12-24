@@ -11,7 +11,11 @@ export function wireQuickForm() {
   if (!form) return;
   const { name, phone, consent, message } = form.elements;
   const fields = { name, phone, consent };
-  const errorIds = { name: 'quickNameError', phone: 'quickPhoneError', consent: 'quickConsentError' };
+  const errorIds = {
+    name: 'quickNameError',
+    phone: 'quickPhoneError',
+    consent: 'quickConsentError',
+  };
 
   const showError = (key, text = '') => {
     if (text) fields[key].setAttribute('aria-invalid', 'true');
@@ -40,7 +44,12 @@ export function wireQuickForm() {
     }
 
     const subject = `Project enquiry from ${values.name}`;
-    const text = [`Name: ${values.name}`, `Phone: ${formatPhone(values.phone)}`, '', message.value.trim()]
+    const text = [
+      `Name: ${values.name}`,
+      `Phone: ${formatPhone(values.phone)}`,
+      '',
+      message.value.trim(),
+    ]
       .join('\n')
       .trim();
     const byEmail = event.submitter?.value === 'email';

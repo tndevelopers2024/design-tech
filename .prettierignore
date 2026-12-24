@@ -1,0 +1,5 @@
+dist/
+assets/
+package-lock.json
+# Written by scripts/images.mjs
+scripts/lib/image-manifest.json

@@ -9,6 +9,8 @@ sent with "no-store" so edits show on reload.
 """
 
 import argparse
+import gzip
+import io
 import json
 import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +20,7 @@ from urllib.parse import parse_qs, urlsplit
 PROJECT = Path(__file__).resolve().parent
 CONFIG = json.loads((PROJECT / "vercel.json").read_text(encoding="utf-8"))
 HOSTS = ("localhost", "127.0.0.1")
+COMPRESSED = {".html", ".css", ".js", ".svg", ".json", ".xml", ".webmanifest"}
 
 
 def source_regex(source):
@@ -71,7 +74,22 @@ class PreviewHandler(SimpleHTTPRequestHandler):
                 self.send_header("Location", target)
                 self.end_headers()
                 return None
+        path = Path(self.translate_path(self.path))
+        if not self.dev and path.suffix in COMPRESSED and path.is_file():
+            if "gzip" in self.headers.get("Accept-Encoding", ""):
+                return self.send_compressed(path)
         return super().send_head()
+
+    def send_compressed(self, path):
+        """Compress text files as Vercel does, so speed tests of the build are realistic."""
+        body = gzip.compress(path.read_bytes())
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(str(path)))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        return io.BytesIO(body)
 
     def translate_path(self, path):
         target = Path(super().translate_path(path))
