@@ -2081,17 +2081,14 @@ footer {
   text-align: center;
 }
 
-.team-mark {
-  display: grid;
-  place-items: center;
-  width: min(240px, 70%);
+.team-photo {
+  display: block;
+  width: min(300px, 80%);
+  height: auto;
   aspect-ratio: 3 / 4;
   margin-bottom: 12px;
-  border: 1px solid var(--brass-border);
   border-radius: var(--radius);
-  background: var(--surface-elevated);
-  font: 400 48px/1 var(--heading);
-  color: var(--brass);
+  object-fit: cover;
 }
 
 .team-card h3 {
